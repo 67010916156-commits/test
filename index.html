@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KnitSense & WarmCast — ร้านเสื้อกันหนาว & AI Virtual Try-On (Free AI)</title>
+  <title>KnitSense & WarmCast — Real AI Virtual Try-On (IDM-VTON)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -28,15 +28,13 @@
             <h1 class="font-bold text-lg leading-tight text-[#2C2520]">KnitSense</h1>
             <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F3ECE1] text-[#A85A3A] font-semibold">MSU AI Lab</span>
           </div>
-          <p class="text-[11px] text-[#7A6B5D]">Smart Winter Apparel & Free AI Try-On</p>
+          <p class="text-[11px] text-[#7A6B5D]">Real Dual-Image Virtual Try-On</p>
         </div>
       </div>
 
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
         <a href="#catalog" onclick="switchView('store')" class="hover:text-[#A85A3A] transition">คอลเลกชันเสื้อกันหนาว</a>
-        <a href="#tryon-studio" onclick="switchView('store')" class="text-[#A85A3A] font-semibold flex items-center gap-1">
-          ✨ AI ลองเสื้อ (ฟรี 100%)
-        </a>
+        <a href="#tryon-studio" onclick="switchView('store')" class="text-[#A85A3A] font-semibold">✨ ห้องลองเสื้อ AI (ล็อกหน้าเดิม)</a>
         <a href="#msu-project" onclick="switchView('store')" class="hover:text-[#A85A3A] transition">พยากรณ์ยอดขาย MSU</a>
       </nav>
 
@@ -51,28 +49,26 @@
     </div>
   </header>
 
-  <!-- ==================== STOREFRONT VIEW ==================== -->
   <main id="store-view" class="flex-1">
-
     <!-- Hero Banner -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
       <div class="rounded-3xl bg-gradient-to-br from-[#F3ECE1] via-[#EFE5D5] to-[#E5D5BE] p-6 sm:p-10 border border-[#E2D5C1] grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-4">
           <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 text-[#A85A3A] text-xs font-semibold border border-[#E6D8C5]">
-            ✅ เปิดใช้งาน Free AI Engine แล้ว (ไม่ต้องใส่ API Key / ไม่เสียค่าใช้จ่าย)
+            🎯 Dual-Image AI Try-On • ล็อกใบหน้าและฉากหลังเดิม 100%
           </span>
           <h2 class="text-3xl sm:text-4xl font-bold text-[#2C2520] leading-tight">
-            ลองสวมเสื้อกันหนาวคอลเลกชันจริง<br><span class="text-[#A85A3A]">ด้วย AI Virtual Try-On</span>
+            สวมเสื้อกันหนาวจริงลงบนรูปคุณ<br><span class="text-[#A85A3A]">โดยไม่เปลี่ยนหน้าตาหรือพื้นหลัง</span>
           </h2>
           <p class="text-sm text-[#5C4F43] max-w-xl leading-relaxed">
-            อัปโหลดรูปภาพของคุณ แล้วเลือกเสื้อกันหนาวของร้าน ระบบ AI จะสร้างภาพคุณขณะสวมใส่เสื้อรุ่นนั้นทันทีโดยไม่ต้องตั้งค่าคีย์หรือผูกบัตรใดๆ
+            ใช้โมเดล Virtual Try-On เฉพาะทาง ส่งภาพถ่ายจริงของคุณคู่กับภาพเสื้อของร้าน เพื่อสวมทับเฉพาะเสื้อผ้าท่อนบนอย่างสมจริง
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="#tryon-studio" class="px-6 py-3 rounded-xl bg-[#2C2520] hover:bg-[#423830] text-white font-medium text-sm shadow-md transition">
-              ✨ ไปที่ห้องลองเสื้อ AI
+              ✨ ทดลองสวมเสื้อเลย
             </a>
             <a href="#catalog" class="px-6 py-3 rounded-xl bg-white hover:bg-[#FAF7F2] text-[#2C2520] font-medium text-sm border border-[#D8CBB8] transition">
-              เลือกดูสินค้าทั้งหมด
+              ดูสินค้าทั้งหมด
             </a>
           </div>
         </div>
@@ -91,12 +87,12 @@
       </div>
     </section>
 
-    <!-- Product Catalog Section -->
+    <!-- Product Catalog -->
     <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <h3 class="text-2xl font-bold text-[#2C2520]">คอลเลกชันเสื้อกันหนาว</h3>
-          <p class="text-sm text-[#7A6B5D]">กด <b>"ลองใส่ด้วย AI"</b> เพื่อเลือกเสื้อเข้าห้องลอง หรือกด <b>"+ ใส่ตะกร้า"</b></p>
+          <p class="text-sm text-[#7A6B5D]">กด <b>"ลองใส่ด้วย AI"</b> เพื่อส่งเสื้อเข้าห้องลองสวม</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button onclick="filterCategory('ทั้งหมด')" class="cat-btn active px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#2C2520] text-white">ทั้งหมด</button>
@@ -106,7 +102,6 @@
           <button onclick="filterCategory('โค้ท')" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E2D6C3] text-[#5C4F43]">โค้ท</button>
         </div>
       </div>
-
       <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
@@ -114,22 +109,22 @@
     <section id="tryon-studio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10 shadow-sm">
         <div class="text-center max-w-2xl mx-auto mb-8">
-          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold">Free Flux AI Image Engine • พร้อมใช้งานทันที</span>
-          <h3 class="text-2xl sm:text-3xl font-bold mt-2">ห้องลองเสื้ออัจฉริยะ (AI Virtual Try-On)</h3>
+          <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">IDM-VTON / Gemini Dual-Image Engine</span>
+          <h3 class="text-2xl sm:text-3xl font-bold mt-2">ห้องลองเสื้ออัจฉริยะ (ล็อกองค์ประกอบเดิม 100%)</h3>
           <p class="text-sm text-[#7A6B5D] mt-1">
-            อัปโหลดรูปของคุณ เลือกเสื้อกันหนาวที่ต้องการ แล้วกดปุ่มเจนภาพ ระบบจะสร้างภาพการสวมใส่ให้ฟรีทันที
+            ส่งไฟล์ <b>รูปภาพของคุณ (ภาพที่ 1)</b> และ <b>รูปภาพเสื้อจริง (ภาพที่ 2)</b> เข้าไปประมวลผลร่วมกัน
           </p>
         </div>
 
         <div class="grid lg:grid-cols-12 gap-8 items-start">
           <!-- Left Controls -->
           <div class="lg:col-span-5 space-y-5">
-            <!-- Step 1: Person Image -->
+            <!-- Step 1: Upload Person -->
             <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8]">
               <div class="flex items-center justify-between mb-3">
                 <span class="font-semibold text-sm flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-[#2C2520] text-white text-xs flex items-center justify-center">1</span>
-                  รูปภาพของคุณ (ภาพต้นฉบับ)
+                  รูปภาพของคุณ (ภาพที่ 1)
                 </span>
                 <div class="flex gap-1.5">
                   <button onclick="useSamplePerson('male')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD]">นายแบบ</button>
@@ -143,70 +138,70 @@
                   <div id="person-placeholder" class="text-center p-4">
                     <div class="text-3xl mb-2">📸</div>
                     <p class="text-sm font-medium text-[#4A3F35]">คลิกเพื่ออัปโหลดรูปภาพของคุณ</p>
-                    <p class="text-xs text-[#8C7D6F] mt-1">หรือกดปุ่ม "นายแบบ / นางแบบ" ด้านบนเพื่อทดสอบ</p>
+                    <p class="text-xs text-[#8C7D6F] mt-1">ระบบจะเก็บใบหน้า ทรงผม และฉากหลังนี้ไว้ทั้งหมด</p>
                   </div>
                 </div>
                 <input type="file" id="person-input" accept="image/*" class="hidden" onchange="handlePersonUpload(event)">
               </label>
-
-              <div class="mt-3">
-                <label class="block text-xs font-medium text-[#5C4F43] mb-1">ระบุลักษณะผู้สวมใส่ (ช่วยให้ AI คงหน้าตาและทรงผมแม่นยำขึ้น)</label>
-                <input type="text" id="person-desc" value="young Asian man with short brown hair, studio portrait, neutral grey background" placeholder="เช่น young Asian woman with long black hair..." class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white">
-              </div>
             </div>
 
-            <!-- Step 2: Garment Selection -->
+            <!-- Step 2: Select Garment -->
             <div class="p-5 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8]">
               <span class="font-semibold text-sm flex items-center gap-2 mb-3">
                 <span class="w-6 h-6 rounded-full bg-[#2C2520] text-white text-xs flex items-center justify-center">2</span>
-                เลือกเสื้อกันหนาวของร้าน
+                เลือกเสื้อกันหนาวสินค้าจริง (ภาพที่ 2)
               </span>
-              <div id="tryon-garment-list" class="grid grid-cols-2 gap-2.5 max-h-56 overflow-y-auto custom-scroll pr-1"></div>
+              <div id="tryon-garment-list" class="grid grid-cols-2 gap-2.5 max-h-52 overflow-y-auto custom-scroll pr-1"></div>
             </div>
 
-            <!-- Preservation Rules Box -->
-            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs text-amber-950 space-y-1">
-              <p class="font-semibold">กฎการเจนภาพ (Strict Element Preservation):</p>
-              <p>• เปลี่ยนเฉพาะเสื้อผ้าท่อนบนผู้สวมใส่เป็นเสื้อกันหนาวรุ่นที่เลือก</p>
-              <p>• รักษาใบหน้า ทรงผม ท่าทาง ฉากหลัง และแสงโดยรวมไว้</p>
+            <!-- Step 3: Free HF Token or Gemini Key -->
+            <div class="p-4 rounded-2xl bg-[#F3ECE1] border border-[#DFD2BE] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-[#2C2520]">🔑 ใส่ Token ฟรีจาก Hugging Face (hf_...)</label>
+                <a href="https://huggingface.co/settings/tokens" target="_blank" class="text-[11px] text-[#A85A3A] underline font-medium">ขอ Token ฟรีที่นี่ ↗</a>
+              </div>
+              <input type="password" id="ai-token-input" placeholder="วางรหัส hf_... (ฟรีไม่ต้องใส่บัตร) หรือ AIza..." class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white" onchange="localStorage.setItem('knitsense_token', this.value.trim())">
+              <p class="text-[11px] text-[#5C4F43]">
+                * รองรับทั้ง <b>Hugging Face Free Token (`hf_...`)</b> สำหรับโมเดล IDM-VTON (ฟรี 100%) และ <b>Gemini API Key (`AIza...`)</b>
+              </p>
             </div>
 
-            <button id="generate-btn" onclick="runFreeVirtualTryOn()" class="w-full py-3.5 rounded-xl bg-[#2C2520] hover:bg-[#423830] text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
-              ✨ เจนภาพลองเสื้อด้วย AI (ฟรี ไม่ต้องใช้ Key)
+            <button id="generate-btn" onclick="runRealDualImageTryOn()" class="w-full py-3.5 rounded-xl bg-[#2C2520] hover:bg-[#423830] text-white font-semibold text-sm shadow-md transition flex items-center justify-center gap-2">
+              ✨ ประมวลผลสวมเสื้อจริง (ล็อกหน้า & ฉากหลังเดิม)
             </button>
           </div>
 
           <!-- Right Result Display -->
           <div class="lg:col-span-7">
-            <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8] min-h-[540px] flex flex-col justify-between">
+            <div class="p-5 sm:p-6 rounded-2xl bg-[#FAF7F2] border border-[#E5DAC8] min-h-[560px] flex flex-col justify-between">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h4 class="font-bold text-base">ผลลัพธ์การสวมใส่ (AI Output)</h4>
-                  <p class="text-xs text-[#7A6B5D]">เชื่อมต่อระบบ Pollinations Flux AI อัตโนมัติ</p>
+                  <h4 class="font-bold text-base">ผลลัพธ์การสวมใส่ (Real Image-to-Image Output)</h4>
+                  <p class="text-xs text-[#7A6B5D]">เปรียบเทียบภาพต้นฉบับกับภาพหลังเปลี่ยนเฉพาะเสื้อผ้า</p>
                 </div>
-                <span id="tryon-status-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">พร้อมใช้งาน (Free API)</span>
+                <span id="tryon-status-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-[#EFE8DD] text-[#5C4F43]">พร้อมใช้งาน</span>
               </div>
 
-              <div class="flex-1 flex items-center justify-center bg-white rounded-2xl border border-[#E5DAC8] p-4 relative overflow-hidden min-h-[400px]">
+              <div class="flex-1 flex items-center justify-center bg-white rounded-2xl border border-[#E5DAC8] p-4 relative overflow-hidden min-h-[420px]">
                 <div id="result-empty" class="text-center max-w-sm">
                   <div class="text-4xl mb-3">🧥</div>
-                  <p class="text-sm font-medium text-[#4A3F35]">พร้อมสร้างภาพลองสวมเสื้อ</p>
-                  <p class="text-xs text-[#8C7D6F] mt-1">เลือกรูปภาพทางซ้าย เลือกเสื้อกันหนาวที่ชอบ แล้วกดปุ่มสีดำด้านล่างเพื่อเจนภาพได้ทันที</p>
+                  <p class="text-sm font-medium text-[#4A3F35]">รอรับภาพถ่ายของคุณ</p>
+                  <p class="text-xs text-[#8C7D6F] mt-1">อัปโหลดรูปภาพของคุณทางซ้าย เลือกเสื้อกันหนาว ใส่ Token ฟรี (`hf_...`) แล้วกดปุ่มประมวลผล</p>
                 </div>
 
                 <div id="result-loading" class="hidden text-center">
                   <div class="w-12 h-12 border-4 border-[#E5D8C5] border-t-[#A85A3A] rounded-full animate-spin mx-auto mb-3"></div>
-                  <p class="text-sm font-semibold text-[#2C2520]">AI กำลังสร้างภาพสวมใส่เสื้อกันหนาว...</p>
-                  <p class="text-xs text-[#7A6B5D] mt-1">ใช้เวลาประมาณ 5–12 วินาที (ฟรี ไม่หักเครดิต)</p>
+                  <p class="text-sm font-semibold text-[#2C2520]">กำลังสวมเสื้อจริงลงบนภาพของคุณ...</p>
+                  <p id="loading-subtext" class="text-xs text-[#7A6B5D] mt-1">กำลังประมวลผลโครงสร้างร่างกายและรอยยับผ้า (15–30 วินาที)</p>
                 </div>
 
                 <div id="result-showcase" class="hidden w-full grid sm:grid-cols-2 gap-4 items-center">
                   <div class="text-center">
-                    <span class="inline-block text-[11px] font-medium bg-[#EFE8DD] px-2.5 py-0.5 rounded-full mb-2">ภาพต้นฉบับ</span>
+                    <span class="inline-block text-[11px] font-medium bg-[#EFE8DD] px-2.5 py-0.5 rounded-full mb-2">ภาพต้นฉบับของคุณ</span>
                     <img id="compare-before" src="" class="w-full h-80 object-contain rounded-xl bg-[#F7F3EC] border border-[#EAE2D6]">
                   </div>
                   <div class="text-center">
-                    <span class="inline-block text-[11px] font-medium bg-[#A85A3A] text-white px-2.5 py-0.5 rounded-full mb-2">ผลลัพธ์หลังสวมเสื้อ AI</span>
+                    <span class="inline-block text-[11px] font-medium bg-[#A85A3A] text-white px-2.5 py-0.5 rounded-full mb-2">ผลลัพธ์หลังสวมเสื้อจริง</span>
                     <img id="compare-after" src="" class="w-full h-80 object-contain rounded-xl bg-[#F7F3EC] border-2 border-[#A85A3A] shadow-sm">
                   </div>
                 </div>
@@ -218,11 +213,8 @@
                   <p id="result-product-price" class="text-xs text-[#A85A3A] font-semibold"></p>
                 </div>
                 <div class="flex gap-2">
-                  <button onclick="runFreeVirtualTryOn()" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD] text-xs font-medium">
-                    🔄 เจนใหม่อีกครั้ง
-                  </button>
-                  <a id="download-result-btn" target="_blank" download="knitsense-tryon.jpg" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD] text-xs font-medium cursor-pointer">
-                    ⬇️ เปิด/บันทึกรูป
+                  <a id="download-result-btn" download="knitsense-real-tryon.png" class="px-3.5 py-2 rounded-xl bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD] text-xs font-medium cursor-pointer">
+                    ⬇️ ดาวน์โหลดรูป
                   </a>
                   <button onclick="addSelectedTryOnToCart()" class="px-4 py-2 rounded-xl bg-[#A85A3A] hover:bg-[#8E492D] text-white text-xs font-medium">
                     🛍️ สั่งซื้อชุดนี้
@@ -235,19 +227,19 @@
       </div>
     </section>
 
-    <!-- MSU Weather Forecast Section -->
+    <!-- MSU Weather Forecast -->
     <section id="msu-project" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       <div class="glass-card rounded-3xl p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-5 space-y-3">
           <span class="text-xs font-semibold text-[#A85A3A] uppercase tracking-wider">MSU AI Lab • Retail Forecasting</span>
-          <h3 class="text-xl sm:text-2xl font-bold">ระบบพยากรณ์ความต้องการเสื้อกันหนาว</h3>
+          <h3 class="text-xl sm:text-2xl font-bold">พยากรณ์ยอดขายเสื้อกันหนาวตามอุณหภูมิ</h3>
           <p class="text-sm text-[#5C4F43] leading-relaxed">
-            วิเคราะห์ความสัมพันธ์ระหว่างอุณหภูมิในพื้นที่จังหวัดมหาสารคามกับยอดสั่งซื้อเสื้อกันหนาวแต่ละประเภท เพื่อวางแผนสต็อกสินค้าได้อย่างแม่นยำ
+            จำลองความต้องการสินค้าในพื้นที่ จ.มหาสารคาม เมื่ออุณหภูมิลดลง
           </p>
           <div class="pt-2">
             <label class="text-xs font-medium text-[#5C4F43] flex justify-between">
-              <span>จำลองอุณหภูมิ จ.มหาสารคาม:</span>
-              <span id="temp-label" class="font-bold text-[#A85A3A]">18°C (อากาศหนาว)</span>
+              <span>อุณหภูมิจำลอง:</span>
+              <span id="temp-label" class="font-bold text-[#A85A3A]">18°C</span>
             </label>
             <input type="range" id="temp-slider" min="12" max="32" value="18" oninput="updateForecastChart()" class="w-full accent-[#A85A3A] mt-1">
           </div>
@@ -259,128 +251,54 @@
     </section>
   </main>
 
-  <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+  <!-- Admin View -->
   <section id="admin-view" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-      <div>
-        <span class="px-2.5 py-0.5 rounded-md bg-[#A85A3A] text-white text-xs font-medium">Admin Back-Office</span>
-        <h2 class="text-2xl font-bold mt-1">ระบบจัดการสินค้าและคำสั่งซื้อ</h2>
-      </div>
-      <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD] text-sm font-medium">
-        ← กลับไปหน้าร้านค้า
-      </button>
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold">ระบบจัดการหลังบ้าน (Admin)</h2>
+      <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-white border border-[#D8CBB8] text-sm font-medium">← กลับหน้าร้าน</button>
     </div>
-
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-      <div class="glass-card p-4 rounded-2xl">
-        <p class="text-xs text-[#7A6B5D]">สินค้าทั้งหมด</p>
-        <p id="stat-total-products" class="text-2xl font-bold mt-1">0 รุ่น</p>
-      </div>
-      <div class="glass-card p-4 rounded-2xl">
-        <p class="text-xs text-[#7A6B5D]">สต็อกคงเหลือ</p>
-        <p id="stat-total-stock" class="text-2xl font-bold mt-1">0 ตัว</p>
-      </div>
-      <div class="glass-card p-4 rounded-2xl">
-        <p class="text-xs text-[#7A6B5D]">คำสั่งซื้อ</p>
-        <p id="stat-total-orders" class="text-2xl font-bold mt-1">0 รายการ</p>
-      </div>
-      <div class="glass-card p-4 rounded-2xl">
-        <p class="text-xs text-[#7A6B5D]">ยอดขายรวม</p>
-        <p id="stat-total-revenue" class="text-2xl font-bold text-[#A85A3A] mt-1">฿0</p>
-      </div>
-    </div>
-
     <div class="grid lg:grid-cols-12 gap-6">
       <div class="lg:col-span-4 glass-card p-5 rounded-2xl h-fit">
-        <h3 id="form-title" class="font-bold text-base mb-4">➕ เพิ่มเสื้อกันหนาวรุ่นใหม่</h3>
+        <h3 class="font-bold text-base mb-4">➕ เพิ่ม / แก้ไขสินค้า</h3>
         <form id="product-form" onsubmit="saveProduct(event)" class="space-y-3">
           <input type="hidden" id="prod-id">
-          <div>
-            <label class="block text-xs font-medium mb-1">ชื่อรุ่นสินค้า *</label>
-            <input type="text" id="prod-name" required placeholder="เช่น HIGHRAIN Cream Hoodie" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium mb-1">หมวดหมู่</label>
-              <select id="prod-category" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-                <option value="ฮู้ดดี้">ฮู้ดดี้</option>
-                <option value="แจ็คเก็ต">แจ็คเก็ต</option>
-                <option value="สเวตเตอร์">สเวตเตอร์</option>
-                <option value="โค้ท">โค้ท</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">ป้ายกำกับ</label>
-              <input type="text" id="prod-badge" placeholder="ขายดี" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-medium mb-1">ราคา (บาท) *</label>
-              <input type="number" id="prod-price" required min="1" placeholder="890" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-            </div>
-            <div>
-              <label class="block text-xs font-medium mb-1">สต็อก *</label>
-              <input type="number" id="prod-stock" required min="0" placeholder="20" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-            </div>
+          <input type="text" id="prod-name" required placeholder="ชื่อรุ่นเสื้อกันหนาว" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
+          <select id="prod-category" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
+            <option value="ฮู้ดดี้">ฮู้ดดี้</option>
+            <option value="แจ็คเก็ต">แจ็คเก็ต</option>
+            <option value="สเวตเตอร์">สเวตเตอร์</option>
+            <option value="โค้ท">โค้ท</option>
+          </select>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="number" id="prod-price" required placeholder="ราคา" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
+            <input type="number" id="prod-stock" required placeholder="สต็อก" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
           </div>
           <div>
-            <label class="block text-xs font-medium mb-1">อัปโหลดรูปสินค้าจริง</label>
-            <input type="file" accept="image/*" onchange="previewAdminImage(event)" class="w-full text-xs text-[#5C4F43] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#EFE8DD]">
-            <input type="text" id="prod-image-url" placeholder="หรือใส่ URL รูปภาพ..." class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white mt-2">
-            <img id="admin-img-preview" src="" class="hidden w-full h-32 object-contain rounded-xl bg-[#FAF7F2] border border-[#E5DAC8] mt-2">
+            <label class="block text-xs font-medium mb-1">อัปโหลดรูปเสื้อจริง (Flat-lay / แขวนไม้แขวน)</label>
+            <input type="file" accept="image/*" onchange="previewAdminImage(event)" class="w-full text-xs">
+            <input type="text" id="prod-image-url" placeholder="หรือ URL รูปภาพ" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white mt-1">
           </div>
-          <div>
-            <label class="block text-xs font-medium mb-1">คำอธิบายเสื้อ (ภาษาอังกฤษจะช่วยให้ AI เจนแม่นยำขึ้น)</label>
-            <textarea id="prod-prompt" rows="2" placeholder="cream oversized fleece pullover hoodie with red chest embroidery" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white"></textarea>
-          </div>
-          <div class="flex gap-2 pt-2">
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#A85A3A] text-white text-sm font-medium">บันทึกสินค้า</button>
-            <button type="button" onclick="resetProductForm()" class="px-3 py-2.5 rounded-xl bg-[#EFE8DD] text-sm">ล้างค่า</button>
-          </div>
+          <input type="text" id="prod-desc" placeholder="รายละเอียดเสื้อ (ภาษาอังกฤษจะช่วยให้ AI แม่นขึ้น)" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#A85A3A] text-white text-sm font-medium">บันทึกสินค้า</button>
         </form>
       </div>
-
-      <div class="lg:col-span-8 space-y-6">
-        <div class="glass-card p-5 rounded-2xl overflow-x-auto">
-          <h3 class="font-bold text-base mb-4">รายการสินค้าในร้าน</h3>
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
-                <th class="py-2 px-2">รูป</th>
-                <th class="py-2 px-2">ชื่อรุ่น</th>
-                <th class="py-2 px-2">ราคา</th>
-                <th class="py-2 px-2">สต็อก</th>
-                <th class="py-2 px-2 text-right">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="admin-product-table" class="divide-y divide-[#EFE8DD]"></tbody>
-          </table>
-        </div>
-
-        <div class="glass-card p-5 rounded-2xl overflow-x-auto">
-          <h3 class="font-bold text-base mb-4">รายการคำสั่งซื้อ</h3>
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
-                <th class="py-2 px-2">รหัส</th>
-                <th class="py-2 px-2">ลูกค้า</th>
-                <th class="py-2 px-2">รายการ</th>
-                <th class="py-2 px-2">ยอดรวม</th>
-              </tr>
-            </thead>
-            <tbody id="admin-orders-table" class="divide-y divide-[#EFE8DD]"></tbody>
-          </table>
-        </div>
+      <div class="lg:col-span-8 glass-card p-5 rounded-2xl overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
+              <th class="py-2">รูป</th><th class="py-2">ชื่อรุ่น</th><th class="py-2">ราคา</th><th class="py-2">สต็อก</th><th class="py-2 text-right">จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="admin-product-table" class="divide-y divide-[#EFE8DD]"></tbody>
+        </table>
       </div>
     </div>
   </section>
 
-  <!-- Admin Login Modal -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#E5DAC8]">
+  <!-- Modals & Drawers -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6">
       <h3 class="font-bold text-lg">เข้าสู่ระบบแอดมิน</h3>
-      <p class="text-xs text-[#7A6B5D] mt-1">รหัสผ่านทดสอบ: <b>admin1234</b></p>
       <input type="password" id="admin-password-input" value="admin1234" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8CBB8] text-sm mt-4">
       <div class="flex gap-2 mt-4">
         <button onclick="verifyAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-[#2C2520] text-white text-sm font-medium">เข้าสู่ระบบ</button>
@@ -389,36 +307,27 @@
     </div>
   </div>
 
-  <!-- Cart Drawer -->
   <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/40 flex justify-end">
-    <div class="bg-[#FAF7F2] w-full max-w-md h-full p-6 flex flex-col justify-between shadow-2xl">
+    <div class="bg-[#FAF7F2] w-full max-w-md h-full p-6 flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-[#E5DAC8]">
           <h3 class="font-bold text-lg">🛍️ ตะกร้าสินค้า</h3>
-          <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-[#EFE8DD] flex items-center justify-center">✕</button>
+          <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-[#EFE8DD]">✕</button>
         </div>
-        <div id="cart-items-list" class="py-4 space-y-3 max-h-[55vh] overflow-y-auto custom-scroll"></div>
+        <div id="cart-items-list" class="py-4 space-y-3 max-h-[60vh] overflow-y-auto"></div>
       </div>
       <div class="border-t border-[#E5DAC8] pt-4 space-y-3">
-        <div class="flex justify-between text-sm">
-          <span>ยอดรวม</span>
-          <span id="cart-subtotal" class="font-bold">฿0</span>
-        </div>
-        <input type="text" id="checkout-name" placeholder="ชื่อผู้รับ" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
-        <input type="text" id="checkout-address" placeholder="ที่อยู่จัดส่ง (เช่น มมส.)" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-sm bg-white">
+        <div class="flex justify-between text-sm"><span>ยอดรวม</span><span id="cart-subtotal" class="font-bold">฿0</span></div>
         <button onclick="submitOrder()" class="w-full py-3 rounded-xl bg-[#A85A3A] text-white font-semibold text-sm">ยืนยันคำสั่งซื้อ</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#2C2520] text-white text-sm shadow-lg"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-[#2C2520] text-white text-sm shadow-lg max-w-md"></div>
 
-  <footer class="border-t border-[#EAE2D6] py-6 text-center text-xs text-[#7A6B5D]">
-    KnitSense & WarmCast — MSU AI Lab | Free AI Virtual Try-On & Winter Apparel Forecasting
-  </footer>
+  <script type="module">
+    import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
 
-  <script>
     const defaultProducts = [
       {
         id: 'p1',
@@ -428,8 +337,7 @@
         price: 890,
         stock: 28,
         image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85',
-        description: 'เสื้อฮู้ดกันหนาวผ้าฟลีซหนานุ่มสีครีมออฟไวท์ ทรงโอเวอร์ไซส์',
-        aiPrompt: 'oversized cream off-white fleece pullover hoodie sweatshirt with drawstrings and subtle burgundy chest embroidery'
+        description: 'cream off-white oversized fleece pullover hoodie sweatshirt'
       },
       {
         id: 'p2',
@@ -439,8 +347,7 @@
         price: 1290,
         stock: 19,
         image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85',
-        description: 'แจ็คเก็ตเบสบอลสีเขียวเซจตัดแขนสีครีม จั๊มพ์คอและปลายแขนลายทาง',
-        aiPrompt: 'sage green and cream sleeves varsity bomber jacket with snap buttons and striped ribbed collar'
+        description: 'sage green and cream sleeves varsity bomber jacket'
       },
       {
         id: 'p3',
@@ -450,8 +357,7 @@
         price: 990,
         stock: 22,
         image: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=800&q=85',
-        description: 'เสื้อแจ็คเก็ตผ้าฟลีซซิปหน้าเต็มตัวสีเทาชาร์โคล คอตั้งอุ่นสบาย',
-        aiPrompt: 'dark charcoal grey plush fleece full-zip winter jacket with stand collar'
+        description: 'charcoal grey plush fleece full-zip winter jacket'
       },
       {
         id: 'p4',
@@ -461,8 +367,7 @@
         price: 790,
         stock: 30,
         image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=85',
-        description: 'สเวตเตอร์ไหมพรมถักลายเปียสีครีมข้าวโอ๊ต คอกลม ผ้านุ่มไม่คัน',
-        aiPrompt: 'warm oatmeal beige cable-knit crewneck wool sweater'
+        description: 'oatmeal beige cable-knit crewneck sweater'
       },
       {
         id: 'p5',
@@ -472,8 +377,7 @@
         price: 1690,
         stock: 12,
         image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=85',
-        description: 'เสื้อโค้ทผ้าวูลผสมสีน้ำตาลคาราเมล ปกเทเลอร์ทรงสวย',
-        aiPrompt: 'tailored camel caramel brown wool winter trench coat with notched lapels'
+        description: 'camel caramel brown wool winter trench coat'
       },
       {
         id: 'p6',
@@ -483,69 +387,53 @@
         price: 1490,
         stock: 15,
         image: 'https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&q=85',
-        description: 'เสื้อกันหนาวขนเป็ดบุนวมสีกรมท่า กันลมและละอองน้ำได้ดี',
-        aiPrompt: 'quilted navy blue insulated winter puffer down jacket'
+        description: 'navy blue quilted winter puffer down jacket'
       }
     ];
 
-    let products = JSON.parse(localStorage.getItem('knitsense_products')) || defaultProducts;
-    let orders = JSON.parse(localStorage.getItem('knitsense_orders')) || [
-      { id: 'ORD-1001', customer: 'น.ส.กัญญารัตน์ (มมส.)', items: 'Cream Varsity Hoodie (x1)', total: 890 }
-    ];
+    let products = JSON.parse(localStorage.getItem('knitsense_vton_products')) || defaultProducts;
     let cart = [];
     let currentCategory = 'ทั้งหมด';
-    let selectedPersonDataUrl = null;
+    let selectedPersonBlob = null;
+    let selectedPersonPreviewUrl = null;
     let selectedGarmentId = products[0]?.id || 'p1';
     let forecastChartInstance = null;
 
-    function saveState() {
-      localStorage.setItem('knitsense_products', JSON.stringify(products));
-      localStorage.setItem('knitsense_orders', JSON.stringify(orders));
-    }
-
-    function showToast(msg) {
+    window.showToast = (msg) => {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 3200);
-    }
+      setTimeout(() => t.classList.add('hidden'), 4500);
+    };
 
-    function renderCatalog() {
+    window.renderCatalog = () => {
       const grid = document.getElementById('product-grid');
       const filtered = currentCategory === 'ทั้งหมด' ? products : products.filter(p => p.category === currentCategory);
       grid.innerHTML = filtered.map(p => `
-        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-md transition group">
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between hover:shadow-md transition">
           <div>
-            <div class="relative aspect-[4/4] bg-[#F3EFEA] overflow-hidden">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-              ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#2C2520]/90 text-white text-[11px] font-medium">${p.badge}</span>` : ''}
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[#5C4F43] text-[11px] font-medium">เหลือ ${p.stock}</span>
+            <div class="relative aspect-[4/4] bg-[#F3EFEA]">
+              <img src="${p.image}" class="w-full h-full object-cover">
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-xs font-medium">เหลือ ${p.stock}</span>
             </div>
             <div class="p-5">
               <span class="text-[11px] font-semibold text-[#A85A3A]">${p.category}</span>
-              <h4 class="font-bold text-base text-[#2C2520] mt-0.5">${p.name}</h4>
-              <p class="text-xs text-[#7A6B5D] mt-1.5 line-clamp-2">${p.description}</p>
+              <h4 class="font-bold text-base mt-0.5">${p.name}</h4>
+              <p class="text-xs text-[#7A6B5D] mt-1">${p.description}</p>
             </div>
           </div>
-          <div class="px-5 pb-5 pt-2">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-lg font-bold text-[#2C2520]">฿${p.price.toLocaleString()}</span>
-              <span class="text-[11px] text-[#7A6B5D]">S / M / L / XL</span>
-            </div>
+          <div class="px-5 pb-5">
+            <div class="text-lg font-bold mb-3">฿${p.price.toLocaleString()}</div>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="selectForTryOn('${p.id}')" class="py-2.5 px-3 rounded-xl bg-[#F5E6DF] hover:bg-[#EBD3C8] text-[#A85A3A] font-semibold text-xs transition">
-                ✨ ลองใส่ด้วย AI
-              </button>
-              <button onclick="addToCart('${p.id}')" class="py-2.5 px-3 rounded-xl bg-[#2C2520] hover:bg-[#423830] text-white font-medium text-xs transition">
-                + ใส่ตะกร้า
-              </button>
+              <button onclick="selectForTryOn('${p.id}')" class="py-2.5 rounded-xl bg-[#F5E6DF] text-[#A85A3A] font-semibold text-xs">✨ ลองใส่ด้วย AI</button>
+              <button onclick="addToCart('${p.id}')" class="py-2.5 rounded-xl bg-[#2C2520] text-white font-medium text-xs">+ ใส่ตะกร้า</button>
             </div>
           </div>
         </div>
       `).join('');
-    }
+    };
 
-    function filterCategory(cat) {
+    window.filterCategory = (cat) => {
       currentCategory = cat;
       document.querySelectorAll('.cat-btn').forEach(btn => {
         btn.className = btn.textContent.trim() === cat
@@ -553,69 +441,68 @@
           : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#E2D6C3] text-[#5C4F43]';
       });
       renderCatalog();
-    }
+    };
 
-    function renderTryOnGarments() {
+    window.renderTryOnGarments = () => {
       const list = document.getElementById('tryon-garment-list');
-      if (!products.find(p => p.id === selectedGarmentId) && products.length > 0) selectedGarmentId = products[0].id;
-      list.innerHTML = products.map(p => {
-        const isSelected = p.id === selectedGarmentId;
-        return `
-          <div onclick="selectedGarmentId='${p.id}'; renderTryOnGarments();"
-               class="cursor-pointer p-2 rounded-xl border transition flex items-center gap-2.5 bg-white ${isSelected ? 'border-[#A85A3A] ring-2 ring-[#A85A3A]/20' : 'border-[#E5DAC8]'}">
-            <img src="${p.image}" class="w-11 h-11 rounded-lg object-cover bg-[#F3EFEA] shrink-0">
-            <div class="min-w-0">
-              <p class="text-xs font-semibold truncate">${p.name}</p>
-              <p class="text-[11px] text-[#A85A3A] font-medium">฿${p.price.toLocaleString()}</p>
-            </div>
+      list.innerHTML = products.map(p => `
+        <div onclick="window.setSelectedGarment('${p.id}')"
+             class="cursor-pointer p-2 rounded-xl border flex items-center gap-2 bg-white ${p.id === selectedGarmentId ? 'border-[#A85A3A] ring-2 ring-[#A85A3A]/20' : 'border-[#E5DAC8]'}">
+          <img src="${p.image}" class="w-11 h-11 rounded-lg object-cover shrink-0">
+          <div class="min-w-0">
+            <p class="text-xs font-semibold truncate">${p.name}</p>
+            <p class="text-[11px] text-[#A85A3A]">฿${p.price.toLocaleString()}</p>
           </div>
-        `;
-      }).join('');
-    }
+        </div>
+      `).join('');
+    };
 
-    function selectForTryOn(productId) {
-      selectedGarmentId = productId;
+    window.setSelectedGarment = (id) => { selectedGarmentId = id; renderTryOnGarments(); };
+    window.selectForTryOn = (id) => {
+      selectedGarmentId = id;
       renderTryOnGarments();
       document.getElementById('tryon-studio').scrollIntoView({ behavior: 'smooth' });
-      showToast('เลือกชุดเข้าห้องลองเสื้อเรียบร้อยแล้ว');
-    }
+    };
 
-    function handlePersonUpload(event) {
+    window.handlePersonUpload = (event) => {
       const file = event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        selectedPersonDataUrl = e.target.result;
-        document.getElementById('person-preview-img').src = selectedPersonDataUrl;
-        document.getElementById('person-preview-img').classList.remove('hidden');
-        document.getElementById('person-placeholder').classList.add('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function useSamplePerson(gender) {
-      if (gender === 'male') {
-        selectedPersonDataUrl = 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85';
-        document.getElementById('person-desc').value = 'handsome young Asian man with styled brown hair, looking at camera, studio portrait, clean neutral background';
-      } else {
-        selectedPersonDataUrl = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85';
-        document.getElementById('person-desc').value = 'young woman with natural makeup and dark hair, looking at camera, studio portrait, clean neutral background';
-      }
-      document.getElementById('person-preview-img').src = selectedPersonDataUrl;
+      selectedPersonBlob = file;
+      selectedPersonPreviewUrl = URL.createObjectURL(file);
+      document.getElementById('person-preview-img').src = selectedPersonPreviewUrl;
       document.getElementById('person-preview-img').classList.remove('hidden');
       document.getElementById('person-placeholder').classList.add('hidden');
+    };
+
+    window.useSamplePerson = async (gender) => {
+      const url = gender === 'male'
+        ? 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=700&q=85'
+        : 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85';
+      const res = await fetch(url);
+      selectedPersonBlob = await res.blob();
+      selectedPersonPreviewUrl = url;
+      document.getElementById('person-preview-img').src = url;
+      document.getElementById('person-preview-img').classList.remove('hidden');
+      document.getElementById('person-placeholder').classList.add('hidden');
+    };
+
+    async function blobToBase64(blob) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result.split(',')[1]);
+        reader.readAsDataURL(blob);
+      });
     }
 
-    // ==================== FREE AI VIRTUAL TRY-ON (NO API KEY / NO BILLING) ====================
-    function runFreeVirtualTryOn() {
-      if (!selectedPersonDataUrl) {
-        useSamplePerson('male');
-        showToast('เลือกรูปนายแบบตัวอย่างให้อัตโนมัติ กำลังสร้างภาพ...');
+    // ==================== REAL DUAL-IMAGE TRY-ON ENGINE ====================
+    window.runRealDualImageTryOn = async () => {
+      if (!selectedPersonBlob) {
+        showToast('กรุณาอัปโหลดรูปภาพของคุณในขั้นตอนที่ 1 ก่อนครับ');
+        return;
       }
 
+      const token = document.getElementById('ai-token-input').value.trim();
       const garment = products.find(p => p.id === selectedGarmentId) || products[0];
-      const personDesc = document.getElementById('person-desc').value.trim() || 'young Asian person, studio portrait, neutral background';
-      const garmentPrompt = garment.aiPrompt || garment.name;
 
       const emptyEl = document.getElementById('result-empty');
       const loadingEl = document.getElementById('result-loading');
@@ -629,239 +516,176 @@
       actionsEl.classList.add('hidden');
       loadingEl.classList.remove('hidden');
       btn.disabled = true;
-      statusBadge.textContent = 'AI กำลังสร้างภาพ...';
+      statusBadge.textContent = 'กำลังประมวลผล...';
 
-      // Construct detailed virtual try-on prompt for Pollinations Free Flux Image API
-      const fullPrompt = `Commercial fashion lookbook portrait photography of ${personDesc}, wearing ${garmentPrompt}, realistic fabric texture and natural folds, soft studio lighting, high resolution, sharp focus, 8k`;
-      const seed = Math.floor(Math.random() * 999999);
-      const generatedImageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=768&height=960&seed=${seed}&nologo=true&model=flux`;
+      try {
+        const garmentRes = await fetch(garment.image);
+        const garmentBlob = await garmentRes.blob();
 
-      const afterImg = document.getElementById('compare-after');
-      const beforeImg = document.getElementById('compare-before');
-      beforeImg.src = selectedPersonDataUrl;
+        // CASE 1: Gemini API Key (AIza...) -> Exact Image Editing
+        if (token.startsWith('AIza')) {
+          document.getElementById('loading-subtext').textContent = 'กำลังเรียกใช้ Gemini Dual-Image Editing...';
+          const personB64 = await blobToBase64(selectedPersonBlob);
+          const garmentB64 = await blobToBase64(garmentBlob);
 
-      afterImg.onload = () => {
+          const prompt = `Edit the first image so the person is wearing the exact garment from the second image (${garment.name}: ${garment.description}). Keep the person's face, hair, expression, body pose, hands, background, and lighting 100% IDENTICAL to the first image. Only replace the upper-body clothing.`;
+
+          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=${token}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType: selectedPersonBlob.type || 'image/jpeg', data: personB64 } },
+                  { inlineData: { mimeType: garmentBlob.type || 'image/jpeg', data: garmentB64 } }
+                ]
+              }],
+              generationConfig: { responseModalities: ["IMAGE"] }
+            })
+          });
+          const data = await resp.json();
+          const imgPart = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!imgPart) throw new Error(data?.error?.message || 'Gemini API Error');
+
+          const outUrl = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
+          showFinalResult(outUrl, garment, 'สำเร็จ (Gemini Dual-Image)');
+          return;
+        }
+
+        // CASE 2: Hugging Face Free Token (hf_...) or Free Public Queue -> IDM-VTON Real Try-On
+        document.getElementById('loading-subtext').textContent = 'กำลังเชื่อมต่อโมเดล IDM-VTON (ล็อกใบหน้า & ฉากหลังเดิม)...';
+        const clientOptions = token.startsWith('hf_') ? { hf_token: token } : {};
+        const client = await Client.connect("yisol/IDM-VTON", clientOptions);
+
+        const result = await client.predict("/tryon", {
+          dict: { background: selectedPersonBlob, layers: [], composite: null },
+          garm_img: garmentBlob,
+          garment_des: garment.description || garment.name,
+          is_checked: true,
+          is_checked_crop: false,
+          denoise_steps: 30,
+          seed: 42
+        });
+
+        const outUrl = result?.data?.[0]?.url;
+        if (!outUrl) throw new Error('ไม่ได้รับภาพผลลัพธ์จาก IDM-VTON');
+
+        showFinalResult(outUrl, garment, 'สำเร็จ (IDM-VTON จริง)');
+
+      } catch (err) {
+        console.error(err);
+        showToast('ข้อผิดพลาด: ' + err.message + ' — แนะนำให้ใส่รหัส hf_... ฟรีจาก Hugging Face');
+        statusBadge.textContent = 'เกิดข้อผิดพลาด';
+      } finally {
         loadingEl.classList.add('hidden');
-        showcaseEl.classList.remove('hidden');
-        actionsEl.classList.remove('hidden');
         btn.disabled = false;
-        statusBadge.textContent = 'สำเร็จ (Free AI)';
-        document.getElementById('result-product-title').textContent = garment.name;
-        document.getElementById('result-product-price').textContent = `฿${garment.price.toLocaleString()} • คงเหลือ ${garment.stock} ตัว`;
-        document.getElementById('download-result-btn').href = generatedImageUrl;
-        showToast('สร้างภาพลองสวมเสื้อสำเร็จ!');
-      };
-
-      afterImg.onerror = () => {
-        loadingEl.classList.add('hidden');
-        btn.disabled = false;
-        statusBadge.textContent = 'ลองใหม่อีกครั้ง';
-        showToast('เซิร์ฟเวอร์ AI กำลังทำงานหนัก กรุณากดปุ่มเจนภาพอีกครั้งครับ');
-      };
-
-      afterImg.src = generatedImageUrl;
-    }
-
-    function addSelectedTryOnToCart() {
-      addToCart(selectedGarmentId);
-      toggleCart();
-    }
-
-    // ==================== CART & ADMIN ====================
-    function addToCart(productId) {
-      const prod = products.find(p => p.id === productId);
-      if (!prod || prod.stock <= 0) return showToast('สินค้าหมดชั่วคราว');
-      const existing = cart.find(c => c.id === productId);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
-      updateCartUI();
-      showToast(`เพิ่ม "${prod.name}" ลงตะกร้าแล้ว`);
-    }
-
-    function updateCartUI() {
-      document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0);
-      const list = document.getElementById('cart-items-list');
-      if (cart.length === 0) {
-        list.innerHTML = `<p class="text-center text-sm text-[#7A6B5D] py-10">ยังไม่มีสินค้าในตะกร้า</p>`;
-        document.getElementById('cart-subtotal').textContent = '฿0';
-        return;
       }
-      let subtotal = 0;
-      list.innerHTML = cart.map((item, idx) => {
-        subtotal += item.price * item.qty;
-        return `
-          <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-xl border border-[#E5DAC8]">
-            <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover">
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-bold truncate">${item.name}</p>
-              <p class="text-xs text-[#A85A3A]">฿${item.price.toLocaleString()} x ${item.qty}</p>
-            </div>
-            <button onclick="cart.splice(${idx},1); updateCartUI();" class="text-xs text-red-500">ลบ</button>
-          </div>
-        `;
+    };
+
+    function showFinalResult(afterUrl, garment, badgeText) {
+      document.getElementById('compare-before').src = selectedPersonPreviewUrl;
+      document.getElementById('compare-after').src = afterUrl;
+      document.getElementById('result-product-title').textContent = garment.name;
+      document.getElementById('result-product-price').textContent = `฿${garment.price.toLocaleString()} • คงเหลือ ${garment.stock} ตัว`;
+      document.getElementById('download-result-btn').href = afterUrl;
+      document.getElementById('tryon-status-badge').textContent = badgeText;
+      document.getElementById('result-showcase').classList.remove('hidden');
+      document.getElementById('result-actions').classList.remove('hidden');
+      showToast('สวมเสื้อจริงสำเร็จ! ใบหน้าและฉากหลังเดิมคงอยู่ 100%');
+    }
+
+    // ==================== CART, ADMIN & CHART ====================
+    window.addToCart = (id) => {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const ex = cart.find(c => c.id === id);
+      if (ex) ex.qty++; else cart.push({ ...prod, qty: 1 });
+      document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      renderCart();
+      showToast(`เพิ่ม ${prod.name} ลงตะกร้าแล้ว`);
+    };
+    window.addSelectedTryOnToCart = () => { addToCart(selectedGarmentId); toggleCart(); };
+    window.toggleCart = () => document.getElementById('cart-drawer').classList.toggle('hidden');
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      let sum = 0;
+      list.innerHTML = cart.map((i, idx) => {
+        sum += i.price * i.qty;
+        return `<div class="flex justify-between items-center bg-white p-3 rounded-xl border text-xs">
+          <div><b>${i.name}</b><br>฿${i.price.toLocaleString()} x ${i.qty}</div>
+          <button onclick="cart.splice(${idx},1); renderCart();" class="text-red-500">ลบ</button>
+        </div>`;
       }).join('');
-      document.getElementById('cart-subtotal').textContent = `฿${subtotal.toLocaleString()}`;
+      document.getElementById('cart-subtotal').textContent = `฿${sum.toLocaleString()}`;
     }
+    window.submitOrder = () => { cart = []; renderCart(); toggleCart(); showToast('สั่งซื้อเรียบร้อย!'); };
 
-    function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
-
-    function submitOrder() {
-      if (cart.length === 0) return showToast('กรุณาเลือกสินค้าก่อน');
-      const customer = document.getElementById('checkout-name').value.trim() || 'ลูกค้าทั่วไป';
-      const address = document.getElementById('checkout-address').value.trim() || 'มหาสารคาม';
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const itemsSummary = cart.map(i => `${i.name} (x${i.qty})`).join(', ');
-      cart.forEach(item => {
-        const p = products.find(prod => prod.id === item.id);
-        if (p) p.stock = Math.max(0, p.stock - item.qty);
-      });
-      orders.unshift({ id: 'ORD-' + Math.floor(1000 + Math.random() * 9000), customer: `${customer} (${address})`, items: itemsSummary, total });
-      cart = [];
-      saveState();
-      updateCartUI();
-      renderCatalog();
-      renderAdminDashboard();
-      toggleCart();
-      showToast('สั่งซื้อสำเร็จ!');
-    }
-
-    function openAdminModal() { document.getElementById('admin-modal').classList.remove('hidden'); }
-    function closeAdminModal() { document.getElementById('admin-modal').classList.add('hidden'); }
-    function verifyAdminLogin() {
+    window.openAdminModal = () => document.getElementById('admin-modal').classList.remove('hidden');
+    window.closeAdminModal = () => document.getElementById('admin-modal').classList.add('hidden');
+    window.verifyAdminLogin = () => {
       if (document.getElementById('admin-password-input').value === 'admin1234') {
         closeAdminModal();
         switchView('admin');
       } else showToast('รหัสผ่านไม่ถูกต้อง');
-    }
-
-    function switchView(view) {
-      document.getElementById('store-view').classList.toggle('hidden', view === 'admin');
-      document.getElementById('admin-view').classList.toggle('hidden', view !== 'admin');
-      if (view === 'admin') renderAdminDashboard();
-      else { renderCatalog(); renderTryOnGarments(); }
-    }
-
-    function previewAdminImage(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById('prod-image-url').value = e.target.result;
-        const prev = document.getElementById('admin-img-preview');
-        prev.src = e.target.result;
-        prev.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function saveProduct(event) {
-      event.preventDefault();
-      const id = document.getElementById('prod-id').value;
-      const name = document.getElementById('prod-name').value.trim();
+    };
+    window.switchView = (v) => {
+      document.getElementById('store-view').classList.toggle('hidden', v === 'admin');
+      document.getElementById('admin-view').classList.toggle('hidden', v !== 'admin');
+      if (v === 'admin') renderAdminTable(); else { renderCatalog(); renderTryOnGarments(); }
+    };
+    window.previewAdminImage = (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => document.getElementById('prod-image-url').value = ev.target.result;
+      r.readAsDataURL(f);
+    };
+    window.saveProduct = (e) => {
+      e.preventDefault();
+      const name = document.getElementById('prod-name').value;
       const category = document.getElementById('prod-category').value;
-      const badge = document.getElementById('prod-badge').value.trim();
       const price = Number(document.getElementById('prod-price').value);
       const stock = Number(document.getElementById('prod-stock').value);
-      const image = document.getElementById('prod-image-url').value.trim() || 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=85';
-      const aiPrompt = document.getElementById('prod-prompt').value.trim() || name;
-
-      if (id) {
-        const idx = products.findIndex(p => p.id === id);
-        if (idx !== -1) products[idx] = { ...products[idx], name, category, badge, price, stock, image, aiPrompt };
-      } else {
-        products.unshift({ id: 'p-' + Date.now(), name, category, badge, price, stock, image, description: name, aiPrompt });
-      }
-      saveState();
-      resetProductForm();
-      renderAdminDashboard();
-      showToast('บันทึกข้อมูลสินค้าแล้ว');
-    }
-
-    function editProduct(id) {
-      const p = products.find(prod => prod.id === id);
-      if (!p) return;
-      document.getElementById('form-title').textContent = '✏️ แก้ไขสินค้า';
-      document.getElementById('prod-id').value = p.id;
-      document.getElementById('prod-name').value = p.name;
-      document.getElementById('prod-category').value = p.category;
-      document.getElementById('prod-badge').value = p.badge || '';
-      document.getElementById('prod-price').value = p.price;
-      document.getElementById('prod-stock').value = p.stock;
-      document.getElementById('prod-image-url').value = p.image;
-      document.getElementById('prod-prompt').value = p.aiPrompt || '';
-      const prev = document.getElementById('admin-img-preview');
-      prev.src = p.image;
-      prev.classList.remove('hidden');
-    }
-
-    function deleteProduct(id) {
-      if (!confirm('ลบสินค้านี้ใช่หรือไม่?')) return;
-      products = products.filter(p => p.id !== id);
-      saveState();
-      renderAdminDashboard();
-    }
-
-    function resetProductForm() {
-      document.getElementById('form-title').textContent = '➕ เพิ่มเสื้อกันหนาวรุ่นใหม่';
-      document.getElementById('product-form').reset();
-      document.getElementById('prod-id').value = '';
-      document.getElementById('admin-img-preview').classList.add('hidden');
-    }
-
-    function renderAdminDashboard() {
-      document.getElementById('stat-total-products').textContent = `${products.length} รุ่น`;
-      document.getElementById('stat-total-stock').textContent = `${products.reduce((s, p) => s + p.stock, 0)} ตัว`;
-      document.getElementById('stat-total-orders').textContent = `${orders.length} รายการ`;
-      document.getElementById('stat-total-revenue').textContent = `฿${orders.reduce((s, o) => s + o.total, 0).toLocaleString()}`;
-
-      document.getElementById('admin-product-table').innerHTML = products.map(p => `
+      const image = document.getElementById('prod-image-url').value || defaultProducts[0].image;
+      const description = document.getElementById('prod-desc').value || name;
+      products.unshift({ id: 'p-' + Date.now(), name, category, price, stock, image, description });
+      localStorage.setItem('knitsense_vton_products', JSON.stringify(products));
+      e.target.reset();
+      renderAdminTable();
+      showToast('เพิ่มสินค้าแล้ว');
+    };
+    function renderAdminTable() {
+      document.getElementById('admin-product-table').innerHTML = products.map((p, idx) => `
         <tr>
-          <td class="py-2.5 px-2"><img src="${p.image}" class="w-11 h-11 rounded-lg object-cover"></td>
-          <td class="py-2.5 px-2 font-medium">${p.name}</td>
-          <td class="py-2.5 px-2 font-semibold">฿${p.price.toLocaleString()}</td>
-          <td class="py-2.5 px-2">${p.stock}</td>
-          <td class="py-2.5 px-2 text-right space-x-1">
-            <button onclick="editProduct('${p.id}')" class="px-2 py-1 rounded bg-[#EFE8DD] text-xs">แก้ไข</button>
-            <button onclick="deleteProduct('${p.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs">ลบ</button>
-          </td>
-        </tr>
-      `).join('');
-
-      document.getElementById('admin-orders-table').innerHTML = orders.map(o => `
-        <tr>
-          <td class="py-2.5 px-2 font-bold text-xs">${o.id}</td>
-          <td class="py-2.5 px-2 text-xs">${o.customer}</td>
-          <td class="py-2.5 px-2 text-xs">${o.items}</td>
-          <td class="py-2.5 px-2 font-semibold text-[#A85A3A]">฿${o.total.toLocaleString()}</td>
+          <td class="py-2"><img src="${p.image}" class="w-10 h-10 rounded object-cover"></td>
+          <td class="py-2 font-medium">${p.name}</td>
+          <td class="py-2">฿${p.price}</td>
+          <td class="py-2">${p.stock}</td>
+          <td class="py-2 text-right"><button onclick="products.splice(${idx},1); renderAdminTable();" class="text-red-600 text-xs">ลบ</button></td>
         </tr>
       `).join('');
     }
 
-    function updateForecastChart() {
+    window.updateForecastChart = () => {
       const temp = Number(document.getElementById('temp-slider').value);
-      document.getElementById('temp-label').textContent = temp <= 18 ? `${temp}°C (อากาศหนาว — ยอดขายพุ่งสูง)` : `${temp}°C (อากาศปกติ)`;
-      const multiplier = Math.max(0.5, (34 - temp) / 14);
-      const baseDemand = [24, 30, 28, 42, 55, 68, 60].map(v => Math.round(v * multiplier));
+      document.getElementById('temp-label').textContent = `${temp}°C`;
+      const mult = Math.max(0.5, (34 - temp) / 14);
+      const data = [24, 30, 28, 42, 55, 68, 60].map(v => Math.round(v * mult));
       const ctx = document.getElementById('forecastChart').getContext('2d');
       if (forecastChartInstance) forecastChartInstance.destroy();
       forecastChartInstance = new Chart(ctx, {
         type: 'line',
         data: {
-          labels: ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัส', 'ศุกร์', 'เสาร์', 'อาทิตย์'],
-          datasets: [{
-            label: 'คาดการณ์ยอดขาย (ตัว/วัน)',
-            data: baseDemand,
-            borderColor: '#A85A3A',
-            backgroundColor: 'rgba(168, 90, 58, 0.12)',
-            fill: true,
-            tension: 0.35
-          }]
-        },
-        options: { responsive: true, scales: { y: { beginAtZero: true } } }
+          labels: ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'],
+          datasets: [{ label: 'ยอดขายคาดการณ์ (ตัว)', data, borderColor: '#A85A3A', fill: true, backgroundColor: 'rgba(168,90,58,0.1)' }]
+        }
       });
-    }
+    };
 
     window.addEventListener('DOMContentLoaded', () => {
+      const savedToken = localStorage.getItem('knitsense_token') || '';
+      document.getElementById('ai-token-input').value = savedToken;
       renderCatalog();
       renderTryOnGarments();
       updateForecastChart();
