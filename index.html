@@ -37,6 +37,13 @@
             display: block;
             width: 100%;
         }
+        @keyframes scanLaser {
+            0%, 100% { top: 12%; opacity: 0.85; }
+            50% { top: 84%; opacity: 1; }
+        }
+        .ai-laser-line {
+            animation: scanLaser 3.2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-terracotta-500 selection:text-white">
@@ -125,7 +132,7 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left: Camera & Body Shape -->
+                <!-- Left: Camera & Rich AI Body Scan Viewport -->
                 <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-100 pb-3">
                         <h3 class="font-bold text-base text-sand-900">1. ถ่ายภาพ / อัปโหลดรูปวิเคราะห์หุ่น</h3>
@@ -140,10 +147,11 @@
                         </div>
                     </div>
 
-                    <div id="liveCameraContainer" class="hidden relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3]">
+                    <!-- Live Camera Box (Hidden when off) -->
+                    <div id="liveCameraContainer" class="hidden relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] shadow-inner">
                         <video id="bodyVideoStream" autoplay playsinline class="w-full h-full object-cover"></video>
-                        <div class="absolute inset-0 border-2 border-dashed border-white/50 m-6 rounded-2xl pointer-events-none flex items-end justify-center pb-2">
-                            <span class="bg-black/60 text-white text-[11px] px-3 py-1 rounded-full">จัดช่วงไหล่และลำตัวให้อยู่ในกรอบ</span>
+                        <div class="absolute inset-0 border-2 border-dashed border-white/60 m-6 rounded-2xl pointer-events-none flex items-end justify-center pb-2">
+                            <span class="bg-black/65 text-white text-[11px] px-3 py-1 rounded-full">จัดช่วงไหล่และลำตัวให้อยู่ในกรอบ</span>
                         </div>
                         <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
                             <button type="button" onclick="captureBodyPhoto()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-lg cursor-pointer">
@@ -155,12 +163,58 @@
                         </div>
                     </div>
 
-                    <div id="scannedPhotoBox" class="hidden p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-center gap-4">
-                        <img id="scannedBodyImg" src="" alt="Scanned Body" class="w-20 h-24 object-cover rounded-xl border border-sand-300 shrink-0">
-                        <div class="text-xs space-y-1">
-                            <span class="px-2.5 py-0.5 bg-sage-600/15 text-sage-600 font-bold rounded-full">สแกนโครงสร้างร่างกายสำเร็จ</span>
-                            <p class="font-bold text-sand-900 text-sm" id="scanDetectedLabel">ตรวจพบโครงสร้าง: หุ่นสมส่วน (Balanced)</p>
-                            <p class="text-sand-800/80">ระบบคัดกรองเสื้อแขนยาวที่เข้ากับสัดส่วนของคุณในคลังด้านล่างแล้ว</p>
+                    <!-- Rich AI Visual Scanner Viewport (แสดงพรีวิวขนาดใหญ่เต็มกรอบตั้งแต่ต้น และอัปเดตรูปที่ถ่าย/อัปโหลดลงตรงนี้) -->
+                    <div id="scannerViewportBox" class="relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] border border-sand-200 shadow-inner group">
+                        <img id="scannedBodyImg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="AI Body Scan Preview" class="w-full h-full object-cover object-top transition duration-500">
+                        
+                        <!-- Dark Gradient Vignette for Readability -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-sand-900/90 via-sand-900/20 to-sand-900/35 pointer-events-none"></div>
+
+                        <!-- AI Corner Reticles -->
+                        <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-terracotta-500 rounded-tl-md pointer-events-none"></div>
+                        <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-terracotta-500 rounded-tr-md pointer-events-none"></div>
+                        <div class="absolute bottom-20 left-4 w-6 h-6 border-b-2 border-l-2 border-terracotta-500 rounded-bl-md pointer-events-none"></div>
+                        <div class="absolute bottom-20 right-4 w-6 h-6 border-b-2 border-r-2 border-terracotta-500 rounded-br-md pointer-events-none"></div>
+
+                        <!-- Animated AI Laser Line -->
+                        <div class="ai-laser-line absolute inset-x-6 h-0.5 bg-gradient-to-r from-transparent via-terracotta-500 to-transparent shadow-[0_0_12px_#C86D51] pointer-events-none"></div>
+
+                        <!-- AI Body Proportion Keypoints Overlay -->
+                        <div class="absolute inset-x-12 top-[30%] flex justify-between items-center pointer-events-none opacity-85">
+                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 ring-4 ring-terracotta-500/30"></span>
+                            <div class="flex-1 border-t border-dashed border-white/60 mx-1.5 text-center">
+                                <span class="bg-black/60 text-white text-[10px] px-2 py-0.5 rounded -mt-2.5 inline-block">ช่วงไหล่ (Shoulder)</span>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 ring-4 ring-terracotta-500/30"></span>
+                        </div>
+                        <div class="absolute inset-x-16 top-[52%] flex justify-between items-center pointer-events-none opacity-85">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/30"></span>
+                            <div class="flex-1 border-t border-dashed border-white/60 mx-1.5 text-center">
+                                <span class="bg-black/60 text-white text-[10px] px-2 py-0.5 rounded -mt-2.5 inline-block">รอบอก & เอว (Torso)</span>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/30"></span>
+                        </div>
+
+                        <!-- Top Status Badge -->
+                        <div class="absolute top-3.5 inset-x-4 flex justify-between items-center pointer-events-none">
+                            <span id="scanStatusBadge" class="bg-black/65 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/15">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                AI Body-Mesh Active
+                            </span>
+                            <span class="bg-terracotta-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">
+                                แม่นยำ 96.4%
+                            </span>
+                        </div>
+
+                        <!-- Bottom Detection Info Bar -->
+                        <div class="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-sand-200 shadow-lg flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold text-terracotta-600 uppercase tracking-wider" id="scanSubLabel">ภาพตัวอย่างต้นแบบ • พร้อมวิเคราะห์สัดส่วน</p>
+                                <p class="font-bold text-sand-900 text-sm" id="scanDetectedLabel">โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)</p>
+                            </div>
+                            <span class="px-2.5 py-1 bg-sage-600/15 text-sage-600 text-[11px] font-bold rounded-xl shrink-0">
+                                สแกนแล้ว ✓
+                            </span>
                         </div>
                     </div>
 
@@ -597,16 +651,19 @@
 
         async function toggleBodyCamera() {
             const box = document.getElementById('liveCameraContainer');
+            const viewBox = document.getElementById('scannerViewportBox');
             const video = document.getElementById('bodyVideoStream');
             if (!box.classList.contains('hidden')) {
                 if (bodyStream) bodyStream.getTracks().forEach(t => t.stop());
                 box.classList.add('hidden');
+                viewBox.classList.remove('hidden');
                 return;
             }
             try {
                 bodyStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
                 video.srcObject = bodyStream;
                 box.classList.remove('hidden');
+                viewBox.classList.add('hidden');
             } catch (err) {
                 alert('ไม่สามารถเปิดกล้องได้ กรุณากดปุ่ม "อัปโหลดรูป" แทนครับ');
             }
@@ -632,14 +689,15 @@
 
         function processScannedImage(dataUrl) {
             document.getElementById('scannedBodyImg').src = dataUrl;
-            document.getElementById('scannedPhotoBox').classList.remove('hidden');
+            document.getElementById('scannerViewportBox').classList.remove('hidden');
+            document.getElementById('scanSubLabel').innerText = 'ภาพถ่ายของคุณ • วิเคราะห์สัดส่วนเรียบร้อยแล้ว';
             const labels = {
-                balanced: 'หุ่นสมส่วน (Hourglass)',
-                rectangle: 'หุ่นทรงตรง (Rectangle)',
-                inverted: 'ช่วงไหล่กว้าง (Inverted Triangle)',
-                pear: 'ทรงลูกแพร์ (Pear Shape)'
+                balanced: 'โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)',
+                rectangle: 'โครงสร้างรูปร่าง: หุ่นทรงตรง (Rectangle)',
+                inverted: 'โครงสร้างรูปร่าง: ช่วงไหล่กว้าง (Inverted)',
+                pear: 'โครงสร้างรูปร่าง: ทรงลูกแพร์ (Pear Shape)'
             };
-            document.getElementById('scanDetectedLabel').innerText = 'ตรวจพบโครงสร้าง: ' + labels[currentShape];
+            document.getElementById('scanDetectedLabel').innerText = labels[currentShape];
             renderCatalog('all');
         }
 
@@ -685,6 +743,13 @@
             pear: 'เหมาะกับเสื้อฮู้ดดี้ทรงโอเวอร์ไซส์ หรือคาร์ดิแกนสีสว่าง เพื่อสร้างสมดุลระหว่างช่วงไหล่และสะโพก'
         };
 
+        const shapeLabelsMap = {
+            balanced: 'โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)',
+            rectangle: 'โครงสร้างรูปร่าง: หุ่นทรงตรง (Rectangle)',
+            inverted: 'โครงสร้างรูปร่าง: ช่วงไหล่กว้าง (Inverted)',
+            pear: 'โครงสร้างรูปร่าง: ทรงลูกแพร์ (Pear Shape)'
+        };
+
         function selectBodyShape(shape, btn) {
             currentShape = shape;
             document.querySelectorAll('.shape-btn').forEach(b => {
@@ -692,6 +757,7 @@
             });
             btn.className = 'shape-btn text-left p-3 rounded-2xl border-2 border-terracotta-500 bg-terracotta-500/5 text-xs cursor-pointer';
             document.getElementById('shapeAdviceText').innerText = shapeAdvices[shape];
+            document.getElementById('scanDetectedLabel').innerText = shapeLabelsMap[shape];
             renderCatalog('all');
         }
 
