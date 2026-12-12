@@ -3,364 +3,412 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Long-Sleeve Retail & AI Style Intelligence | MSU</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>Smart Long-Sleeve Retail & AI Forecasting | MSU Collaboration</title>
+    
+    <!-- Google Fonts: Prompt & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Prompt', 'Plus Jakarta Sans', 'sans-serif'] },
+                    fontFamily: {
+                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        display: ['Prompt', 'sans-serif'],
+                    },
                     colors: {
-                        sand: { 50: '#FAF8F5', 100: '#F3EFEA', 200: '#E5DDD3', 300: '#D1C3B2', 800: '#4A3F35', 900: '#2C251F' },
-                        terracotta: { 500: '#C86D51', 600: '#B0573C' },
-                        sage: { 600: '#587265' }
+                        cream: '#FAF8F5',
+                        sand: '#EDE7DF',
+                        sandDark: '#DFD6C9',
+                        terracotta: '#C86D51',
+                        terracottaDark: '#B05A40',
+                        charcoal: '#2C2825',
+                        charcoalLight: '#5C554F',
+                        sage: '#6B8E78',
+                        sageLight: '#E8F0EB',
                     }
                 }
             }
         }
     </script>
+
     <style>
-        html, body {
-            display: block !important;
-            width: 100% !important;
-            margin: 0;
-            padding: 0;
+        body {
             background-color: #FAF8F5;
-            color: #2C251F;
-            overflow-x: hidden;
+            color: #2C2825;
+            font-family: 'Prompt', 'Inter', sans-serif;
         }
-        section, header, footer, nav {
-            display: block;
+        
+        /* Custom Range Slider for Warm Minimalist Aesthetic */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #C86D51;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(200, 109, 81, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
             width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #DFD6C9;
+            border-radius: 999px;
         }
-        @keyframes scanLaser {
-            0%, 100% { top: 12%; opacity: 0.85; }
-            50% { top: 84%; opacity: 1; }
+
+        /* Subtle Loader Animation */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.85); opacity: 0.8; }
         }
-        .ai-laser-line {
-            animation: scanLaser 3.2s ease-in-out infinite;
-        }
-        @keyframes pulseBorder {
-            0%, 100% { border-color: rgba(200, 109, 81, 0.4); }
-            50% { border-color: rgba(200, 109, 81, 1); }
-        }
-        .ai-pulse-box {
-            animation: pulseBorder 2s infinite;
+        .animate-pulse-ring {
+            animation: pulse-ring 2s infinite ease-in-out;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+<body class="antialiased selection:bg-terracotta/20 selection:text-terracotta">
 
-    <!-- 1. Navbar -->
-    <nav class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-200">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5 shrink-0">
-                <div class="w-9 h-9 rounded-xl bg-terracotta-500 flex items-center justify-center text-white font-bold shadow-sm">LS</div>
-                <span class="font-bold text-lg tracking-tight text-sand-900 whitespace-nowrap">LongSleeve<span class="text-terracotta-500">.AI</span></span>
-                <span class="hidden lg:inline-block text-xs bg-sand-200 text-sand-800 px-2.5 py-0.5 rounded-full whitespace-nowrap">MSU Digital Business</span>
-            </div>
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-sand-800 whitespace-nowrap">
-                <a href="#overview" class="hover:text-terracotta-500 transition">ภาพรวม</a>
-                <a href="#body-scan" class="hover:text-terracotta-500 transition">สแกนหุ่น & AI เจนรูปเสื้อ</a>
-                <a href="#inventory" class="hover:text-terracotta-500 transition">คลังสินค้า (10 รุ่น)</a>
-                <a href="#canvas" class="hover:text-terracotta-500 transition">ML Canvas</a>
-            </div>
-
-            <div class="flex items-center gap-2.5 shrink-0">
-                <button type="button" onclick="openAdminModal()" class="bg-sand-100 hover:bg-sand-200 text-sand-900 border border-sand-300 text-xs font-semibold px-3.5 py-2 rounded-full transition whitespace-nowrap cursor-pointer">
-                    <span id="adminNavText">Admin Login</span>
-                </button>
-                <button type="button" onclick="toggleCart()" class="relative bg-white hover:bg-sand-100 text-sand-900 border border-sand-200 p-2 rounded-full transition shadow-sm shrink-0 cursor-pointer" aria-label="ตะกร้าสินค้า">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                    <span id="cartBadge" class="absolute -top-1.5 -right-1.5 bg-terracotta-500 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-                </button>
-                <a href="#team" class="hidden sm:inline-block bg-sand-900 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-2 rounded-full transition whitespace-nowrap">
-                    ผู้จัดทำ
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-sandDark/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-sm group-hover:bg-terracottaDark transition">
+                        <i data-lucide="shirt" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-base sm:text-lg tracking-tight text-charcoal block leading-none">WarmCast AI</span>
+                        <span class="text-[11px] text-charcoalLight font-medium tracking-wide">MSU IT & Digital Business</span>
+                    </div>
                 </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoalLight">
+                    <a href="#overview" class="hover:text-terracotta transition">ภาพรวมโปรเจกต์</a>
+                    <a href="#virtual-tryon" class="hover:text-terracotta transition flex items-center gap-1.5 text-terracotta font-semibold">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i> AI Virtual Try-On
+                    </a>
+                    <a href="#simulator" class="hover:text-terracotta transition">พยากรณ์ยอดขาย</a>
+                    <a href="#ml-canvas" class="hover:text-terracotta transition">ML Canvas</a>
+                    <a href="#cold-start" class="hover:text-terracotta transition">แผนเก็บข้อมูล</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-charcoal text-cream hover:bg-terracotta transition shadow-sm">ติดต่อทีมงาน</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-charcoal hover:bg-sand transition" aria-label="เปิดเมนู">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
             </div>
         </div>
-    </nav>
 
-    <!-- 2. Hero Section -->
-    <header id="overview" class="py-14 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div class="lg:col-span-7 space-y-5">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-100 border border-sand-200 text-xs font-medium text-sand-800">
-                    <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
-                    โปรเจกต์บูรณาการ IT & ธุรกิจดิจิทัล • มหาวิทยาลัยมหาสารคาม (MSU)
-                </div>
-                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-sand-900 leading-tight">
-                    Smart Long-Sleeve Retail <br>
-                    <span class="text-terracotta-500">& AI Image Generator Studio</span>
-                </h1>
-                <p class="text-base text-sand-800/80 leading-relaxed font-light">
-                    แพลตฟอร์มค้าปลีกเสื้อแขนยาวอัจฉริยะที่ผสาน <strong>AI Image Generator</strong> ให้ลูกค้าออกแบบ-เจนภาพเสื้อตามใจชอบ ควบคู่กับระบบวิเคราะห์สัดส่วนร่างกาย คำนวณไซส์ และคลังสินค้า 10 รุ่นครบวงจร
-                </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <a href="#body-scan" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-6 py-3 rounded-xl shadow-md transition">
-                        สแกนหุ่น & เจนเสื้อ AI
-                    </a>
-                    <a href="#inventory" class="bg-white hover:bg-sand-100 text-sand-900 border border-sand-200 font-medium px-6 py-3 rounded-xl transition">
-                        ดูคลังสินค้า (10 รุ่น)
-                    </a>
-                </div>
-            </div>
-
-            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sand-200 shadow-lg space-y-3 text-xs">
-                <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-2.5">ความสามารถหลักของระบบ</h3>
-                <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">1. AI Long-Sleeve Image Generator ✨</strong>
-                    <span class="text-sand-800/75">ให้ AI ออกแบบและเจนภาพเสื้อแขนยาวตามสไตล์ลูกค้า พร้อมสั่งผลิตพิเศษได้ทันที</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">2. ถ่ายภาพสแกนรูปร่าง & คำนวณไซส์</strong>
-                    <span class="text-sand-800/75">เปิดกล้องหรืออัปโหลดรูป เพื่อวิเคราะห์สัดส่วนร่างกายและแนะนำไซส์ที่พอดีที่สุด</span>
-                </div>
-                <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">3. คลังสินค้า & ระบบหลังบ้าน (Admin)</strong>
-                    <span class="text-sand-800/75">คลังสินค้า 10 รุ่น ตะกร้าสินค้า QR Code และระบบจัดการสต็อกเปิด-ปิดขายสินค้า</span>
-                </div>
-            </div>
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-sandDark px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#overview" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">ภาพรวมโปรเจกต์</a>
+            <a href="#virtual-tryon" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-terracotta bg-terracotta/10">✨ AI Virtual Try-On Studio</a>
+            <a href="#simulator" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">กราฟจำลองพยากรณ์ยอดขาย</a>
+            <a href="#ml-canvas" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">ตาราง ML Canvas ฉบับย่อ</a>
+            <a href="#cold-start" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">แผนเก็บข้อมูล Cold Start</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium bg-charcoal text-cream text-center mt-2">ติดต่อทีมพัฒนา MSU</a>
         </div>
     </header>
 
-    <!-- 3. AI Body Scan & AI Image Generator Studio -->
-    <section id="body-scan" class="py-16 bg-sand-100/80 border-y border-sand-200 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">AI Vision & Image Generator Studio</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">ห้องสแกนรูปร่าง & ออกแบบเสื้อผ้าด้วย AI</h2>
-                <p class="text-sm text-sand-800/80 mt-2">วิเคราะห์รูปร่าง คำนวณไซส์เสื้อ หรือใช้ AI เจนรูปภาพเสื้อแขนยาวในฝันของคุณเพื่อสั่งผลิตพิเศษ</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left: AI Camera & Body Scan Viewport -->
-                <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-100 pb-3">
-                        <h3 class="font-bold text-base text-sand-900">1. ถ่ายภาพ / อัปโหลดรูปวิเคราะห์หุ่น</h3>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="toggleBodyCamera()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
-                                เปิดกล้องถ่ายรูป
-                            </button>
-                            <label class="bg-sand-100 hover:bg-sand-200 text-sand-900 text-xs font-semibold px-3.5 py-2 rounded-xl cursor-pointer transition">
-                                อัปโหลดรูป
-                                <input type="file" accept="image/*" onchange="handleBodyPhotoUpload(event)" class="hidden">
-                            </label>
-                        </div>
+    <!-- 1. HERO & PROJECT OVERVIEW SECTION -->
+    <section id="overview" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-sandDark text-xs sm:text-sm font-medium text-charcoal">
+                        <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                        ความร่วมมือทางวิชาการ: คณะวิทยาการสารสนเทศ มหาวิทยาลัยมหาสารคาม (MSU)
                     </div>
 
-                    <!-- Live Camera Box -->
-                    <div id="liveCameraContainer" class="hidden relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] shadow-inner">
-                        <video id="bodyVideoStream" autoplay playsinline class="w-full h-full object-cover"></video>
-                        <div class="absolute inset-0 border-2 border-dashed border-white/60 m-6 rounded-2xl pointer-events-none flex items-end justify-center pb-2">
-                            <span class="bg-black/65 text-white text-[11px] px-3 py-1 rounded-full">จัดช่วงไหล่และลำตัวให้อยู่ในกรอบ</span>
-                        </div>
-                        <div class="absolute bottom-3 inset-x-0 flex justify-center gap-2">
-                            <button type="button" onclick="captureBodyPhoto()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-lg cursor-pointer">
-                                กดถ่ายภาพ & สแกนรูปร่าง
-                            </button>
-                            <button type="button" onclick="toggleBodyCamera()" class="bg-white/90 text-sand-900 text-xs font-semibold px-4 py-2.5 rounded-full cursor-pointer">
-                                ปิดกล้อง
-                            </button>
-                        </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-charcoal leading-[1.2]">
+                        ยกระดับธุรกิจเสื้อแขนยาวด้วย <span class="text-terracotta">AI พยากรณ์ยอดขาย</span> และ <span class="underline decoration-sandDark decoration-4 underline-offset-4">ห้องลองเสื้ออัจฉริยะ</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-charcoalLight leading-relaxed max-w-2xl">
+                        โปรเจกต์บูรณาการระหว่างผู้ประกอบการค้าปลีกเครื่องแต่งกายและนิสิตสาขา<strong>เทคโนโลยีสารสนเทศ / ธุรกิจดิจิทัล มมส. (MSU)</strong> ผสาน <em>Predictive Machine Learning</em> ที่วิเคราะห์อุณหภูมิภาคอีสานและอีเวนต์ในรั้วมหาวิทยาลัย เข้ากับ <em>Generative AI Virtual Try-On</em> ให้ลูกค้าอัปโหลดภาพถ่ายเพื่อลองสวมเสื้อแขนยาวได้ทันที
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#virtual-tryon" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-medium shadow-md shadow-terracotta/20 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            ทดลองสวมเสื้อด้วย AI
+                        </a>
+                        <a href="#simulator" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-sand hover:bg-sandDark text-charcoal font-medium transition">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            ดูแดชบอร์ดพยากรณ์ยอดขาย
+                        </a>
                     </div>
 
-                    <!-- AI Visual Scanner Viewport -->
-                    <div id="scannerViewportBox" class="relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] border border-sand-200 shadow-inner group">
-                        <img id="scannedBodyImg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="AI Body Scan Preview" class="w-full h-full object-cover object-top transition duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-sand-900/90 via-sand-900/20 to-sand-900/35 pointer-events-none"></div>
-
-                        <!-- Reticles -->
-                        <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-terracotta-500 rounded-tl-md pointer-events-none"></div>
-                        <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-terracotta-500 rounded-tr-md pointer-events-none"></div>
-                        <div class="absolute bottom-20 left-4 w-6 h-6 border-b-2 border-l-2 border-terracotta-500 rounded-bl-md pointer-events-none"></div>
-                        <div class="absolute bottom-20 right-4 w-6 h-6 border-b-2 border-r-2 border-terracotta-500 rounded-br-md pointer-events-none"></div>
-
-                        <div class="ai-laser-line absolute inset-x-6 h-0.5 bg-gradient-to-r from-transparent via-terracotta-500 to-transparent shadow-[0_0_12px_#C86D51] pointer-events-none"></div>
-
-                        <!-- Keypoints -->
-                        <div class="absolute inset-x-12 top-[30%] flex justify-between items-center pointer-events-none opacity-85">
-                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 ring-4 ring-terracotta-500/30"></span>
-                            <div class="flex-1 border-t border-dashed border-white/60 mx-1.5 text-center">
-                                <span class="bg-black/60 text-white text-[10px] px-2 py-0.5 rounded -mt-2.5 inline-block">ช่วงไหล่ (Shoulder)</span>
+                    <!-- KPI Summary Cards -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-sandDark/70">
+                        <div class="bg-white/80 p-4 rounded-2xl border border-sandDark/50 shadow-sm">
+                            <div class="text-xs sm:text-sm text-charcoalLight font-medium">ความแม่นยำพยากรณ์</div>
+                            <div class="text-xl sm:text-2xl font-bold text-charcoal mt-1 flex items-baseline gap-1.5">
+                                91.4% <span class="text-xs font-semibold text-sage bg-sageLight px-1.5 py-0.5 rounded-md">+18%</span>
                             </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 ring-4 ring-terracotta-500/30"></span>
                         </div>
-                        <div class="absolute inset-x-16 top-[52%] flex justify-between items-center pointer-events-none opacity-85">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/30"></span>
-                            <div class="flex-1 border-t border-dashed border-white/60 mx-1.5 text-center">
-                                <span class="bg-black/60 text-white text-[10px] px-2 py-0.5 rounded -mt-2.5 inline-block">รอบอก & เอว (Torso)</span>
+                        <div class="bg-white/80 p-4 rounded-2xl border border-sandDark/50 shadow-sm">
+                            <div class="text-xs sm:text-sm text-charcoalLight font-medium">อัตราปิดการขาย</div>
+                            <div class="text-xl sm:text-2xl font-bold text-charcoal mt-1 flex items-baseline gap-1.5">
+                                +34.2% <span class="text-xs font-semibold text-sage bg-sageLight px-1.5 py-0.5 rounded-md">Try-On</span>
                             </div>
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/30"></span>
                         </div>
-
-                        <div class="absolute top-3.5 inset-x-4 flex justify-between items-center pointer-events-none">
-                            <span id="scanStatusBadge" class="bg-black/65 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/15">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                AI Body-Mesh Active
-                            </span>
-                            <span class="bg-terracotta-500 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow">
-                                แม่นยำ 96.4%
-                            </span>
-                        </div>
-
-                        <div class="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-sand-200 shadow-lg flex items-center justify-between gap-3">
-                            <div>
-                                <p class="text-[11px] font-bold text-terracotta-600 uppercase tracking-wider" id="scanSubLabel">ภาพตัวอย่างต้นแบบ • พร้อมวิเคราะห์สัดส่วน</p>
-                                <p class="font-bold text-sand-900 text-sm" id="scanDetectedLabel">โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)</p>
+                        <div class="bg-white/80 p-4 rounded-2xl border border-sandDark/50 shadow-sm">
+                            <div class="text-xs sm:text-sm text-charcoalLight font-medium">ลดปัญหาของค้างสต็อก</div>
+                            <div class="text-xl sm:text-2xl font-bold text-charcoal mt-1 flex items-baseline gap-1.5">
+                                -27.5% <span class="text-xs font-semibold text-sage bg-sageLight px-1.5 py-0.5 rounded-md">Optimal</span>
                             </div>
-                            <span class="px-2.5 py-1 bg-sage-600/15 text-sage-600 text-[11px] font-bold rounded-xl shrink-0">
-                                สแกนแล้ว ✓
-                            </span>
                         </div>
-                    </div>
-
-                    <div>
-                        <p class="text-xs font-semibold text-sand-800 mb-2">เลือกโครงสร้างรูปร่างของคุณ:</p>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <button type="button" onclick="selectBodyShape('balanced', this)" class="shape-btn text-left p-3 rounded-2xl border-2 border-terracotta-500 bg-terracotta-500/5 text-xs cursor-pointer">
-                                <strong class="block text-sand-900">หุ่นสมส่วน (Hourglass)</strong>
-                                <span class="text-[11px] text-sand-800/70">ไหล่และสะโพกสมดุล เอวคอด</span>
-                            </button>
-                            <button type="button" onclick="selectBodyShape('rectangle', this)" class="shape-btn text-left p-3 rounded-2xl border border-sand-200 hover:bg-sand-50 text-xs cursor-pointer">
-                                <strong class="block text-sand-900">หุ่นทรงตรง (Rectangle)</strong>
-                                <span class="text-[11px] text-sand-800/70">ไหล่ เอว สะโพก ใกล้เคียงกัน</span>
-                            </button>
-                            <button type="button" onclick="selectBodyShape('inverted', this)" class="shape-btn text-left p-3 rounded-2xl border border-sand-200 hover:bg-sand-50 text-xs cursor-pointer">
-                                <strong class="block text-sand-900">ช่วงไหล่กว้าง (Inverted)</strong>
-                                <span class="text-[11px] text-sand-800/70">ช่วงบ่ากว้างกว่าช่วงสะโพก</span>
-                            </button>
-                            <button type="button" onclick="selectBodyShape('pear', this)" class="shape-btn text-left p-3 rounded-2xl border border-sand-200 hover:bg-sand-50 text-xs cursor-pointer">
-                                <strong class="block text-sand-900">ทรงลูกแพร์ (Pear)</strong>
-                                <span class="text-[11px] text-sand-800/70">สะโพกผาย ช่วงบนเล็กกว่า</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 text-xs space-y-1">
-                        <p class="font-bold text-terracotta-600">คำแนะนำประเภทเสื้อแขนยาวสำหรับรูปร่างนี้:</p>
-                        <p id="shapeAdviceText" class="text-sand-800 leading-relaxed">
-                            เหมาะกับเสื้อคอเต่าผ้าร่องเข้ารูป คาร์ดิแกนติดกระดุม หรือเสื้อเชิ้ตลินินที่ช่วยเน้นสัดส่วนช่วงเอวให้ดูชัดเจนและสมส่วน
-                        </p>
                     </div>
                 </div>
 
-                <!-- Right: AI Image Generator & Smart Size Calculator -->
-                <div class="lg:col-span-6 space-y-6">
-                    <!-- Feature: AI Long-Sleeve Image Generator (สร้างรูปภาพเสื้อ AI) -->
-                    <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4 ai-pulse-box border-2">
-                        <div class="flex items-center justify-between border-b border-sand-100 pb-3">
-                            <div>
-                                <span class="px-2 py-0.5 bg-terracotta-500/10 text-terracotta-600 text-[10px] font-bold rounded-md uppercase tracking-wider">AI Feature</span>
-                                <h3 class="font-bold text-base text-sand-900 mt-0.5">✨ AI Long-Sleeve Image Generator</h3>
-                            </div>
-                            <span class="text-xs text-sand-800/60">ออกแบบเสื้อเองด้วย AI</span>
+                <!-- Right Column: Visual Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-sand/70 p-5 sm:p-6 rounded-3xl border border-sandDark shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-charcoalLight">Dual-Engine Architecture</span>
+                            <span class="px-2.5 py-1 rounded-full bg-white text-xs font-medium text-terracotta border border-sandDark">MSU Capstone 2026</span>
                         </div>
-
-                        <!-- Generation Controls -->
-                        <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">ประเภทเสื้อแขนยาว</label>
-                                <select id="genStyle" class="w-full border border-sand-200 rounded-xl px-3 py-2 bg-sand-50">
-                                    <option value="knit">ไหมพรมถัก (Knitted Sweater)</option>
-                                    <option value="fleece">สเวตเตอร์บุนุ่ม (Fleece Crewneck)</option>
-                                    <option value="hoodie">ฮู้ดดี้สตรีท (Street Hoodie)</option>
-                                    <option value="linen">เชิ้ตลินินสบายๆ (Linen Shirt)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">โทนสีหลัก</label>
-                                <select id="genColor" class="w-full border border-sand-200 rounded-xl px-3 py-2 bg-sand-50">
-                                    <option value="terracotta">ส้มอิฐอบอุ่น (Terracotta)</option>
-                                    <option value="sage">เขียวเซจมินิมอล (Forest Sage)</option>
-                                    <option value="indigo">กรมท่าสุขุม (Deep Indigo)</option>
-                                    <option value="sand">ครีมทรายธรรมชาติ (Warm Sand)</option>
-                                    <option value="black">ดำชาร์โคลเท่ๆ (Charcoal Black)</option>
-                                </select>
-                            </div>
-                            <div class="col-span-2">
-                                <label class="block font-semibold text-sand-800 mb-1">ลวดลาย / รายละเอียดพิเศษ</label>
-                                <input type="text" id="genPrompt" value="ลายแมวกวักนำโชคสไตล์มินิมอล มีโลโก้ MSU เล็กๆ ที่อกซ้าย" placeholder="เช่น ลายปักดอกไม้, ลายทางมินิมอล, ข้อความปักมินิมอล" class="w-full border border-sand-200 rounded-xl px-3 py-2">
-                            </div>
-                        </div>
-
-                        <button type="button" onclick="generateAIShirt()" id="btnGenAI" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold py-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-2 text-sm shadow-md">
-                            <span>✨</span> เจนภาพเสื้อแขนยาวด้วย AI (Generate Shirt)
-                        </button>
-
-                        <!-- Generated Result Box -->
-                        <div id="aiGeneratedResultBox" class="hidden border border-sand-200 rounded-2xl p-3 bg-sand-50 space-y-3">
-                            <div class="relative aspect-[3/4] bg-sand-900 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
-                                <!-- Mock generated image -->
-                                <img id="aiGenImg" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="AI Generated Shirt" class="w-full h-full object-cover">
-                                <div id="aiGenLoader" class="absolute inset-0 bg-sand-900/90 flex flex-col items-center justify-center text-white hidden">
-                                    <span class="w-10 h-10 border-4 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
-                                    <span class="text-xs font-semibold mt-3 animate-pulse">Diffusion Model Generating...</span>
-                                    <span class="text-[10px] text-sand-300/80 mt-1">กำลังประมวลผลลวดลายและเนื้อผ้า</span>
+                        
+                        <div class="bg-cream p-4 rounded-2xl border border-sandDark/60 space-y-3">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="cloud-sun-rain" class="w-5 h-5"></i>
                                 </div>
-                                <span class="absolute top-2.5 left-2.5 bg-terracotta-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">AI GENERATED</span>
-                            </div>
-                            <div class="flex items-center justify-between gap-2">
                                 <div>
-                                    <p class="font-bold text-xs text-sand-900" id="aiGenTitle">เสื้อแขนยาว AI Custom Design</p>
-                                    <p class="text-[11px] text-terracotta-500 font-bold">฿890 <span class="text-[10px] text-sand-800/60 font-normal">(สั่งผลิตพิเศษ Custom Order)</span></p>
+                                    <h3 class="font-semibold text-charcoal text-sm sm:text-base">1. Weather & Campus Demand Engine</h3>
+                                    <p class="text-xs sm:text-sm text-charcoalLight mt-0.5">พยากรณ์ความต้องการซื้อเสื้อแขนยาวล่วงหน้าจากอุณหภูมิกรมอุตุฯ จ.มหาสารคาม ช่วงสอบ และเทศกาลรับน้อง/ลอยกระทง</p>
                                 </div>
-                                <button type="button" onclick="addCustomGenToCart()" class="bg-sand-900 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
-                                    + สั่งซื้อเสื้อตัวนี้
+                            </div>
+                        </div>
+
+                        <div class="bg-cream p-4 rounded-2xl border border-sandDark/60 space-y-3">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-sage/20 text-sage flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="wand-2" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-charcoal text-sm sm:text-base">2. Multimodal AI Virtual Try-On</h3>
+                                    <p class="text-xs sm:text-sm text-charcoalLight mt-0.5">ให้ลูกค้าอัปโหลดภาพถ่ายตัวเอง แล้วให้ Generative AI สร้างภาพสวมใส่เสื้อแขนยาวคอลเลกชันใหม่แบบสมจริง</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-charcoal text-cream p-4 rounded-2xl flex items-center justify-between">
+                            <div>
+                                <div class="text-xs text-sandDark">พิกัดนำร่อง (Pilot Location)</div>
+                                <div class="text-sm font-medium">เขตขามเรียง - ท่าขอนยาง มมส. (MSU)</div>
+                            </div>
+                            <i data-lucide="map-pin" class="w-5 h-5 text-terracotta"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. INTERACTIVE AI VIRTUAL TRY-ON STUDIO (GEMINI IMAGE GENERATION) -->
+    <section id="virtual-tryon" class="py-16 sm:py-20 bg-sand/50 border-y border-sandDark/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold mb-3">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Powered by Gemini Vision & Image Generation
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-charcoal">AI Virtual Try-On Studio (ทดลองสวมใส่เสื้อแขนยาว)</h2>
+                <p class="text-sm sm:text-base text-charcoalLight mt-2">
+                    อัปโหลดรูปภาพของคุณ (หรือเลือกภาพตัวอย่าง) จากนั้นเลือกแบบเสื้อแขนยาวที่ต้องการ ระบบ AI จะทำการประมวลผลและสร้างภาพคุณขณะสวมใส่เสื้อรุ่นนั้นทันที
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Panel: Controls & Upload -->
+                <div class="lg:col-span-5 bg-cream p-5 sm:p-7 rounded-3xl border border-sandDark shadow-sm space-y-6">
+                    
+                    <!-- Step 1: Upload User Image -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <label class="text-sm font-semibold text-charcoal flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-charcoal text-cream text-xs flex items-center justify-center">1</span>
+                                อัปโหลดรูปภาพของคุณ
+                            </label>
+                            <button type="button" id="use-sample-btn" class="text-xs font-medium text-terracotta hover:underline flex items-center gap-1">
+                                <i data-lucide="user-check" class="w-3.5 h-3.5"></i> ใช้ภาพนายแบบจำลอง
+                            </button>
+                        </div>
+
+                        <div id="drop-zone" class="relative border-2 border-dashed border-sandDark hover:border-terracotta rounded-2xl p-5 text-center cursor-pointer transition bg-white/60 group">
+                            <input type="file" id="user-photo-input" accept="image/png, image/jpeg, image/webp" class="hidden">
+                            
+                            <div id="upload-placeholder" class="space-y-2 py-3">
+                                <div class="w-12 h-12 rounded-2xl bg-sand text-charcoal mx-auto flex items-center justify-center group-hover:bg-terracotta group-hover:text-white transition">
+                                    <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                                </div>
+                                <p class="text-sm font-medium text-charcoal">คลิกเพื่อเลือกรูปภาพ หรือลากไฟล์มาวาง</p>
+                                <p class="text-xs text-charcoalLight">รองรับ JPG, PNG, WEBP (แนะนำภาพครึ่งตัวเห็นช่วงไหล่ชัดเจน)</p>
+                            </div>
+
+                            <div id="upload-preview-wrapper" class="hidden relative">
+                                <img id="user-photo-preview" src="" alt="ภาพต้นฉบับของคุณ" class="max-h-56 mx-auto rounded-xl object-contain shadow-sm">
+                                <button type="button" id="remove-photo-btn" class="mt-2 inline-flex items-center gap-1 text-xs text-charcoalLight hover:text-terracotta bg-sand px-3 py-1.5 rounded-lg">
+                                    <i data-lucide="refresh-cw" class="w-3 h-3"></i> เปลี่ยนรูปภาพ
                                 </button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Smart Size Calculator -->
-                    <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
-                        <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-3">2. คำนวณไซส์เสื้ออัตโนมัติ (Smart Size)</h3>
-                        <div class="grid grid-cols-2 gap-3 text-xs">
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">เพศ (Gender)</label>
-                                <select id="sizeGender" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
-                                    <option value="female">ผู้หญิง (Female)</option>
-                                    <option value="male">ผู้ชาย (Male)</option>
-                                </select>
+                    <!-- Step 2: Select Long-Sleeve Garment -->
+                    <div class="space-y-3">
+                        <label class="text-sm font-semibold text-charcoal flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-charcoal text-cream text-xs flex items-center justify-center">2</span>
+                            เลือกคอลเลกชันเสื้อแขนยาว
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-2.5" id="garment-selector">
+                            <button type="button" data-garment="Oversized Warm Terracotta & Cream Fleece Hoodie with minimalist streetwear aesthetic" data-name="MSU Cozy Fleece Hoodie" class="garment-card active text-left p-3 rounded-2xl border-2 border-terracotta bg-terracotta/5 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="w-4 h-4 rounded-full bg-[#C86D51] border border-black/10"></span>
+                                    <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-terracotta text-white">ขายดี</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold text-charcoal">MSU Cozy Hoodie</div>
+                                <div class="text-[11px] text-charcoalLight">ฮู้ดผ้าฟลีซสีอิฐอบอุ่น</div>
+                            </button>
+
+                            <button type="button" data-garment="Minimalist Oatmeal Beige Ribbed Knit Crewneck Sweater, soft cotton-wool blend" data-name="Oatmeal Knit Sweater" class="garment-card text-left p-3 rounded-2xl border border-sandDark bg-white hover:border-terracotta/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="w-4 h-4 rounded-full bg-[#DFD6C9] border border-black/10"></span>
+                                    <span class="text-[10px] font-medium text-charcoalLight">มินิมอล</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold text-charcoal">Oatmeal Knit</div>
+                                <div class="text-[11px] text-charcoalLight">สเวตเตอร์ไหมพรมสีครีม</div>
+                            </button>
+
+                            <button type="button" data-garment="Modern Vintage Sage Green & Off-White Colorblock Windbreaker Jacket with subtle university varsity patch" data-name="MSU Varsity Windbreaker" class="garment-card text-left p-3 rounded-2xl border border-sandDark bg-white hover:border-terracotta/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="w-4 h-4 rounded-full bg-[#6B8E78] border border-black/10"></span>
+                                    <span class="text-[10px] font-medium text-sage">ลิมิเต็ด</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold text-charcoal">Varsity Windbreaker</div>
+                                <div class="text-[11px] text-charcoalLight">แจ็คเก็ตกันลมสีเขียวเซจ</div>
+                            </button>
+
+                            <button type="button" data-garment="Relaxed Fit Charcoal Dark Espresso Linen-Cotton Long Sleeve Overshirt worn casually" data-name="Espresso Linen Overshirt" class="garment-card text-left p-3 rounded-2xl border border-sandDark bg-white hover:border-terracotta/60 transition">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="w-4 h-4 rounded-full bg-[#2C2825] border border-black/10"></span>
+                                    <span class="text-[10px] font-medium text-charcoalLight">ใส่ได้ทุกวัน</span>
+                                </div>
+                                <div class="text-xs sm:text-sm font-semibold text-charcoal">Linen Overshirt</div>
+                                <div class="text-[11px] text-charcoalLight">เชิ้ตแขนยาวผ้าลินินสีเข้ม</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Optional Scene/Style Customization -->
+                    <div class="space-y-2">
+                        <label for="custom-style-prompt" class="text-xs font-semibold text-charcoal flex items-center justify-between">
+                            <span>ปรับแต่งบรรยากาศ / ทรงเสื้อเพิ่มเติม (ไม่บังคับ)</span>
+                            <span class="text-charcoalLight font-normal">Prompt เสริม</span>
+                        </label>
+                        <input type="text" id="custom-style-prompt" placeholder="เช่น ใส่เดินเล่นหน้าตึกคณะวิทยาการสารสนเทศ แสงแดดยามเย็น..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta">
+                    </div>
+
+                    <!-- Generate Button -->
+                    <button type="button" id="generate-tryon-btn" class="w-full py-3.5 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base shadow-md shadow-terracotta/25 flex items-center justify-center gap-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>ลองสวมใส่ด้วย AI (Generate Virtual Try-On)</span>
+                    </button>
+                </div>
+
+                <!-- Right Panel: AI Output Showcase -->
+                <div class="lg:col-span-7 bg-cream p-5 sm:p-7 rounded-3xl border border-sandDark shadow-sm min-h-[460px] flex flex-col justify-between">
+                    <div class="flex items-center justify-between border-b border-sandDark/60 pb-4 mb-4">
+                        <div>
+                            <h3 class="font-semibold text-charcoal text-base sm:text-lg">ผลลัพธ์จากห้องลองเสื้ออัจฉริยะ</h3>
+                            <p class="text-xs text-charcoalLight">AI จะรักษาใบหน้าและท่าทางเดิมของคุณ พร้อมสวมเสื้อแขนยาวที่เลือกอย่างแนบเนียน</p>
+                        </div>
+                        <span id="tryon-status-badge" class="px-3 py-1 rounded-full bg-sand text-charcoalLight text-xs font-medium">พร้อมใช้งาน</span>
+                    </div>
+
+                    <!-- Result Display Area -->
+                    <div class="relative flex-1 flex items-center justify-center bg-white/70 rounded-2xl border border-sandDark/60 p-4 overflow-hidden min-h-[340px]">
+                        
+                        <!-- Idle Empty State -->
+                        <div id="tryon-empty-state" class="text-center max-w-sm space-y-3 py-8">
+                            <div class="w-16 h-16 rounded-3xl bg-sand/80 text-charcoalLight mx-auto flex items-center justify-center">
+                                <i data-lucide="image-plus" class="w-8 h-8"></i>
                             </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">สไตล์การสวมใส่ (Fit)</label>
-                                <select id="sizeFitPref" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
-                                    <option value="regular" selected>ใส่สบายมาตรฐาน (Regular)</option>
-                                    <option value="slim">เข้ารูปพอดีตัว (Slim Fit)</option>
-                                    <option value="oversized">ทรงหลวมโอเวอร์ไซส์ (Oversized)</option>
-                                </select>
+                            <h4 class="font-semibold text-charcoal">ยังไม่มีภาพผลลัพธ์</h4>
+                            <p class="text-xs sm:text-sm text-charcoalLight">
+                                อัปโหลดรูปภาพของคุณทางด้านซ้าย เลือกรุ่นเสื้อแขนยาว แล้วกดปุ่ม <strong>"ลองสวมใส่ด้วย AI"</strong> เพื่อดูตัวอย่างการสวมใส่จริง
+                            </p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="tryon-loading-state" class="hidden text-center space-y-4 py-8">
+                            <div class="relative w-20 h-20 mx-auto flex items-center justify-center">
+                                <div class="absolute inset-0 rounded-full bg-terracotta/20 animate-pulse-ring"></div>
+                                <div class="w-14 h-14 rounded-2xl bg-terracotta text-white flex items-center justify-center shadow-lg">
+                                    <i data-lucide="sparkles" class="w-7 h-7 animate-spin"></i>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">ส่วนสูง (ซม.)</label>
-                                <input type="number" id="sizeHeight" value="165" min="130" max="210" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">น้ำหนัก (กก.)</label>
-                                <input type="number" id="sizeWeight" value="55" min="30" max="160" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
-                            </div>
-                            <div class="col-span-2">
-                                <label class="block font-semibold text-sand-800 mb-1">รอบอกจริง (นิ้ว) — <span class="font-normal text-sand-800/60">เว้นว่างได้ ระบบจะประเมินให้อัตโนมัติ</span></label>
-                                <input type="number" id="sizeChest" placeholder="เช่น 34, 36, 40" min="26" max="60" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
+                            <div class="space-y-1">
+                                <h4 class="font-semibold text-charcoal text-base">AI กำลังตัดเย็บและสวมเสื้อให้คุณ...</h4>
+                                <p class="text-xs text-charcoalLight">กำลังประมวลผลรอยพับผ้า แสงเงา และสัดส่วนร่างกายด้วย Gemini Image Model</p>
                             </div>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-sand-900 text-white flex flex-wrap items-center justify-between gap-4">
-                            <div>
-                                <span class="text-[11px] uppercase tracking-wider text-terracotta-500 font-semibold">ไซส์เสื้อที่ AI แนะนำสำหรับคุณ</span>
-                                <div class="flex items-baseline gap-3 mt-1">
-                                    <span id="recSizeBadge" class="text-4xl font-bold text-white">M</span>
-                                    <span id="recSizeSpecs" class="text-xs text-sand-300">รอบอกเสื้อ 40" • ยาว 25.5" • BMI 20.2</span>
+                        <!-- Generated Result State -->
+                        <div id="tryon-result-state" class="hidden w-full space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4 items-center">
+                                <div class="space-y-1.5">
+                                    <span class="text-xs font-medium text-charcoalLight block text-center">ภาพต้นฉบับ (Before)</span>
+                                    <img id="compare-before-img" src="" alt="ภาพก่อนลองเสื้อ" class="w-full h-64 sm:h-72 object-cover rounded-xl border border-sandDark">
+                                </div>
+                                <div class="space-y-1.5">
+                                    <span class="text-xs font-semibold text-terracotta block text-center">✨ สวมใส่โดย AI (After)</span>
+                                    <img id="compare-after-img" src="" alt="ภาพหลังลองเสื้อด้วย AI" class="w-full h-64 sm:h-72 object-cover rounded-xl border-2 border-terracotta shadow-md">
                                 </div>
                             </div>
-                            <button type="button" onclick="applyRecommendedSizeToAll()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-3 rounded-xl transition shrink-0 cursor-pointer">
-                                ใช้ไซส์นี้กับสินค้าทั้งร้าน
-                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions for Result -->
+                    <div id="tryon-action-bar" class="hidden pt-4 mt-4 border-t border-sandDark/60 flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-xs text-charcoalLight">
+                            รุ่นที่เลือก: <strong id="selected-garment-label" class="text-charcoal">MSU Cozy Hoodie</strong>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <a id="download-tryon-btn" href="#" download="msu-ai-virtual-tryon.png" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-charcoal text-cream hover:bg-terracotta text-xs font-medium transition">
+                                <i data-lucide="download" class="w-4 h-4"></i> บันทึกรูปภาพ
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -368,478 +416,767 @@
         </div>
     </section>
 
-    <!-- 4. Inventory Catalog Section -->
-    <section id="inventory" class="py-16 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-                <div class="max-w-xl">
-                    <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">Inventory Catalog</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">คลังเสื้อแขนยาว (10 รุ่น)</h2>
-                    <p class="text-sm text-sand-800/80 mt-1.5 leading-relaxed">
-                        ฐานข้อมูลรูปภาพเสื้อแขนยาวพร้อมป้ายกำกับประเภทผ้า ทรงเสื้อ ช่วงอุณหภูมิ รูปร่างที่แนะนำ และราคาพร้อมสั่งซื้อ
+    <!-- 3. INTERACTIVE SALES FORECASTING SIMULATOR (CHART.JS) -->
+    <section id="simulator" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Interactive Demand Simulator</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-1">แบบจำลองพยากรณ์ยอดขายตามสภาพอากาศ & ปัจจัยกระตุ้น</h2>
+                    <p class="text-sm sm:text-base text-charcoalLight mt-1.5 max-w-2xl">
+                        ทดลองปรับค่าอุณหภูมิในจังหวัดมหาสารคาม ส่วนลดโปรโมชัน และกิจกรรมในรั้วมหาวิทยาลัย เพื่อดูการตอบสนองของโมเดลพยากรณ์ยอดขายรายสัปดาห์
+                    </p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-sageLight text-sage text-xs font-semibold shrink-0">
+                    <i data-lucide="cpu" class="w-4 h-4"></i> Model: XGBoost + Weather Lag Features
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Left Controls -->
+                <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-sandDark shadow-sm space-y-6">
+                    <h3 class="font-semibold text-charcoal border-b border-sandDark/60 pb-3 flex items-center gap-2">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-terracotta"></i> ตัวแปรนำเข้า (Input Features)
+                    </h3>
+
+                    <!-- Temperature Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="temp-slider" class="text-sm font-medium text-charcoal flex items-center gap-1.5">
+                                <i data-lucide="thermometer" class="w-4 h-4 text-terracotta"></i> อุณหภูมิเฉลี่ย (ม.สารคาม)
+                            </label>
+                            <span id="temp-value" class="text-sm font-bold px-2.5 py-0.5 rounded-lg bg-terracotta/15 text-terracotta">21°C</span>
+                        </div>
+                        <input type="range" id="temp-slider" min="14" max="35" value="21" class="w-full">
+                        <div class="flex justify-between text-[11px] text-charcoalLight">
+                            <span>14°C (ลมหนาวอีสาน)</span>
+                            <span>25°C (เย็นสบาย)</span>
+                            <span>35°C (ร้อน)</span>
+                        </div>
+                    </div>
+
+                    <!-- Promotion Discount Slider -->
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="promo-slider" class="text-sm font-medium text-charcoal flex items-center gap-1.5">
+                                <i data-lucide="tag" class="w-4 h-4 text-terracotta"></i> ส่วนลดแคมเปญการตลาด
+                            </label>
+                            <span id="promo-value" class="text-sm font-bold px-2.5 py-0.5 rounded-lg bg-sand text-charcoal">15%</span>
+                        </div>
+                        <input type="range" id="promo-slider" min="0" max="50" step="5" value="15" class="w-full">
+                        <div class="flex justify-between text-[11px] text-charcoalLight">
+                            <span>0% (ราคาปกติ)</span>
+                            <span>25%</span>
+                            <span>50% (Flash Sale)</span>
+                        </div>
+                    </div>
+
+                    <!-- Campus Event Trigger -->
+                    <div class="space-y-2">
+                        <label for="event-select" class="text-sm font-medium text-charcoal flex items-center gap-1.5">
+                            <i data-lucide="calendar-heart" class="w-4 h-4 text-terracotta"></i> ปัจจัยกระตุ้นในพื้นที่ (Campus Trigger)
+                        </label>
+                        <select id="event-select" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-sandDark text-sm text-charcoal focus:outline-none focus:border-terracotta">
+                            <option value="1.0">สัปดาห์เรียนปกติ (Normal Week)</option>
+                            <option value="1.25" selected>ช่วงสอบ / อ่านหนังสือโต้รุ่ง (Exam & Library)</option>
+                            <option value="1.45">งานเฟรชชี่ไนท์ / คอนเสิร์ต มมส. (MSU Event)</option>
+                            <option value="1.35">วันเงินเดือนออก / ต้นเดือน (Payday & Allowance)</option>
+                        </select>
+                    </div>
+
+                    <!-- Virtual Try-On Toggle -->
+                    <div class="pt-2 border-t border-sandDark/60">
+                        <label class="flex items-center justify-between cursor-pointer">
+                            <div>
+                                <span class="text-sm font-medium text-charcoal block">เปิดใช้งาน AI Virtual Try-On</span>
+                                <span class="text-xs text-charcoalLight">เพิ่ม Conversion Rate ออนไลน์ +22%</span>
+                            </div>
+                            <input type="checkbox" id="tryon-boost-toggle" checked class="w-5 h-5 accent-terracotta rounded cursor-pointer">
+                        </label>
+                    </div>
+
+                    <!-- AI Recommendation Box -->
+                    <div id="ai-inventory-advice" class="p-4 rounded-2xl bg-sageLight/80 border border-sage/30 space-y-1.5">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-sage">
+                            <i data-lucide="lightbulb" class="w-4 h-4"></i> คำแนะนำการเติมสต็อก (AI Insight)
+                        </div>
+                        <p id="ai-advice-text" class="text-xs text-charcoal leading-relaxed">
+                            อุณหภูมิลดลงแตะ 21°C ร่วมกับช่วงสอบ แนะนำเพิ่มสต็อกเสื้อฮู้ดและสเวตเตอร์สีเอิร์ธโทน +35% ในสาขาหน้า มมส.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Chart Area -->
+                <div class="lg:col-span-8 bg-white p-5 sm:p-7 rounded-3xl border border-sandDark shadow-sm flex flex-col justify-between">
+                    <!-- Dynamic Metric Badges -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+                        <div class="p-3.5 rounded-2xl bg-cream border border-sandDark/60">
+                            <span class="text-xs text-charcoalLight block">ยอดขายพยากรณ์รวม (7 วัน)</span>
+                            <span id="metric-total-units" class="text-xl sm:text-2xl font-bold text-terracotta mt-0.5 block">482 ตัว</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-sandDark/60">
+                            <span class="text-xs text-charcoalLight block">สต็อกสำรองแนะนำ (Safety Stock)</span>
+                            <span id="metric-safety-stock" class="text-xl sm:text-2xl font-bold text-charcoal mt-0.5 block">554 ตัว</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-cream border border-sandDark/60">
+                            <span class="text-xs text-charcoalLight block">การเติบโตเทียบสัปดาห์ปกติ</span>
+                            <span id="metric-growth-pct" class="text-xl sm:text-2xl font-bold text-sage mt-0.5 block">+46.1%</span>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Canvas Container -->
+                    <div class="relative w-full h-[300px] sm:h-[340px]">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. MACHINE LEARNING CANVAS (CONDENSED TABLE) -->
+    <section id="ml-canvas" class="py-16 sm:py-20 bg-sand/40 border-y border-sandDark/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">System Architecture & Design</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-1">Machine Learning Canvas ฉบับย่อ</h2>
+                <p class="text-sm sm:text-base text-charcoalLight mt-2">
+                    กรอบการออกแบบระบบปัญญาประดิษฐ์สำหรับธุรกิจเสื้อแขนยาว ครอบคลุมตั้งแต่คุณค่าทางธุรกิจ แหล่งข้อมูล การประเมินผล ไปจนถึงการนำไปใช้งานจริง
+                </p>
+            </div>
+
+            <!-- Responsive ML Canvas Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Block 1: Value Proposition -->
+                <div class="lg:col-span-2 bg-cream p-6 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-terracotta font-semibold text-sm">
+                        <i data-lucide="target" class="w-4 h-4"></i> 1. คุณค่าทางธุรกิจ (Value Proposition)
+                    </div>
+                    <p class="text-sm text-charcoal leading-relaxed">
+                        ลดความเสี่ยงสต็อกเสื้อกันหนาวล้นคลังหลังหมดฤดูหนาว (ซึ่งในภาคอีสานมีช่วงอากาศเย็นสั้น) พร้อมเพิ่มยอดขายออนไลน์ผ่านระบบ AI Virtual Try-On ที่ช่วยให้ลูกค้าตัดสินใจซื้อได้มั่นใจขึ้น
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" onclick="filterCatalog('all', this)" class="cat-btn bg-sand-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer">ทั้งหมด (10)</button>
-                    <button type="button" onclick="filterCatalog('winter', this)" class="cat-btn bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer">กันหนาว / ไหมพรม</button>
-                    <button type="button" onclick="filterCatalog('uv', this)" class="cat-btn bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer">กันแดด UV</button>
-                    <button type="button" onclick="filterCatalog('shirt', this)" class="cat-btn bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer">เชิ้ตทำงาน</button>
-                    <button type="button" onclick="filterCatalog('recommended', this)" class="cat-btn bg-terracotta-500/15 text-terracotta-600 hover:bg-terracotta-500/25 text-xs font-bold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer">★ เหมาะกับหุ่นฉัน</button>
+                <!-- Block 2: Prediction Task -->
+                <div class="lg:col-span-2 bg-cream p-6 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-terracotta font-semibold text-sm">
+                        <i data-lucide="brain-circuit" class="w-4 h-4"></i> 2. โจทย์การเรียนรู้ของเครื่อง (ML & GenAI Tasks)
+                    </div>
+                    <ul class="text-sm text-charcoal space-y-1 list-disc list-inside">
+                        <li><strong>Demand Forecasting:</strong> Time-Series Regression พยากรณ์จำนวนเสื้อรายวัน/ราย SKU</li>
+                        <li><strong>Virtual Try-On:</strong> Conditional Image-to-Image Generation สวมเสื้อลงบนภาพลูกค้า</li>
+                    </ul>
+                </div>
+
+                <!-- Block 3: Data Sources -->
+                <div class="bg-white p-5 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-charcoal font-semibold text-sm">
+                        <i data-lucide="database" class="w-4 h-4 text-terracotta"></i> 3. แหล่งข้อมูล (Data Sources)
+                    </div>
+                    <ul class="text-xs sm:text-sm text-charcoalLight space-y-1.5">
+                        <li>• ข้อมูลยอดขาย POS หน้าร้าน & ออนไลน์</li>
+                        <li>• กรมอุตุนิยมวิทยา (อุณหภูมิต่ำสุด/ลมหนาว)</li>
+                        <li>• ปฏิทินการศึกษา มหาวิทยาลัยมหาสารคาม</li>
+                        <li>• Log การกดลองเสื้อบน AI Try-On</li>
+                    </ul>
+                </div>
+
+                <!-- Block 4: Features -->
+                <div class="bg-white p-5 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-charcoal font-semibold text-sm">
+                        <i data-lucide="layers" class="w-4 h-4 text-terracotta"></i> 4. ตัวแปรสำคัญ (Features)
+                    </div>
+                    <ul class="text-xs sm:text-sm text-charcoalLight space-y-1.5">
+                        <li>• อุณหภูมิเฉลี่ย & อุณหภูมิที่ลดลงใน 48 ชม.</li>
+                        <li>• ระดับส่วนลด (%) และประเภทโปรโมชัน</li>
+                        <li>• ระยะห่างจากวันสอบ/งานเทศกาล (วัน)</li>
+                        <li>• จำนวนครั้งที่ลูกค้าลองเสื้อรุ่นนั้นผ่าน AI</li>
+                    </ul>
+                </div>
+
+                <!-- Block 5: Offline Evaluation -->
+                <div class="bg-white p-5 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-charcoal font-semibold text-sm">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i> 5. เกณฑ์วัดผล (Evaluation)
+                    </div>
+                    <ul class="text-xs sm:text-sm text-charcoalLight space-y-1.5">
+                        <li>• <strong>MAPE &lt; 10%:</strong> ความคลาดเคลื่อนพยากรณ์</li>
+                        <li>• <strong>RMSE:</strong> วัดความแม่นยำช่วงอุณหภูมิเปลี่ยนฉับพลัน</li>
+                        <li>• <strong>FID / Human Eval:</strong> ความสมจริงของภาพลองเสื้อ</li>
+                    </ul>
+                </div>
+
+                <!-- Block 6: Decisions & Live Monitoring -->
+                <div class="bg-white p-5 rounded-3xl border border-sandDark shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-charcoal font-semibold text-sm">
+                        <i data-lucide="activity" class="w-4 h-4 text-terracotta"></i> 6. การตัดสินใจ & เฝ้าระวัง
+                    </div>
+                    <ul class="text-xs sm:text-sm text-charcoalLight space-y-1.5">
+                        <li>• แจ้งเตือนสั่งผลิต/เติมสต็อกอัตโนมัติ (Reorder Point)</li>
+                        <li>• ปรับงบยิงแอดตามพยากรณ์อากาศ 7 วัน</li>
+                        <li>• ตรวจจับ Data Drift เมื่อเทรนด์แฟชั่นเปลี่ยน</li>
+                    </ul>
                 </div>
             </div>
-
-            <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
         </div>
     </section>
 
-    <!-- 5. ML Canvas Section -->
-    <section id="canvas" class="py-16 bg-sand-100/60 border-t border-sand-200 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto space-y-6">
-            <div>
-                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">System Architecture</span>
-                <h2 class="text-2xl font-bold text-sand-900 mt-1">Machine Learning Canvas ฉบับย่อ</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-sand-800">
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
-                    <h3 class="font-bold text-sm text-terracotta-500">1. Value & Prediction</h3>
-                    <p class="leading-relaxed">วิเคราะห์ภาพถ่ายสัดส่วนร่างกาย คำนวณไซส์เสื้อ (S–XL) และประมวลผลสร้างภาพเสื้อแขนยาว AI Custom Design ตามต้องการ</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
-                    <h3 class="font-bold text-sm text-sage-600">2. Data & Learning</h3>
-                    <p class="leading-relaxed">ใช้ข้อมูลสัดส่วนลูกค้า ตารางขนาดเสื้อ และ Diffusion Models / Text-to-Image เพื่อสร้างภาพเสื้อผ้าแฟชั่นเสมือนจริง</p>
-                </div>
-                <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
-                    <h3 class="font-bold text-sm text-sand-900">3. Business & Evaluation</h3>
-                    <p class="leading-relaxed">วัดผลจากอัตราการสั่งซื้อเสื้อ Custom AI (เพิ่มยอดขาย 25%+) ความแม่นยำของไซส์ และความพึงพอใจของลูกค้า</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. Footer & Team -->
-    <footer id="team" class="bg-sand-900 text-sand-100 py-14 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            <div class="md:col-span-6 space-y-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-terracotta-500 flex items-center justify-center text-white font-bold text-sm">LS</div>
-                    <span class="font-bold text-lg text-white">Smart Long-Sleeve Retail & AI</span>
-                </div>
-                <p class="text-xs text-sand-300 leading-relaxed">
-                    โปรเจกต์สาขาเทคโนโลยีสารสนเทศ / ธุรกิจดิจิทัล มหาวิทยาลัยมหาสารคาม (MSU)
+    <!-- 5. COLD START DATA COLLECTION PLAN -->
+    <section id="cold-start" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta">Data Strategy</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-charcoal mt-1">แผนเก็บข้อมูลระยะเริ่มต้น (Cold Start Strategy)</h2>
+                <p class="text-sm sm:text-base text-charcoalLight mt-2">
+                    แนวทางแก้ปัญหาเมื่อธุรกิจยังไม่มีข้อมูลประวัติการขายขนาดใหญ่ โดยใช้ข้อมูลตัวแทนและการเก็บข้อมูลเชิงรุกร่วมกับกลุ่มเป้าหมายนิสิต มมส.
                 </p>
             </div>
-            <div class="md:col-span-6 bg-sand-800/70 border border-sand-800 rounded-2xl p-5">
-                <h3 class="font-bold text-xs text-white mb-3">คณะผู้จัดทำโครงการ (นิสิตมหาวิทยาลัยมหาสารคาม)</h3>
-                <ul class="space-y-1.5 text-xs text-sand-200">
-                    <li class="flex justify-between"><span>1. นายวายุ นามรส</span><span class="text-terracotta-500 font-mono">67010916156</span></li>
-                    <li class="flex justify-between"><span>2. นายพรเทวา ขยันกิจ</span><span class="text-terracotta-500 font-mono">67010916066</span></li>
-                    <li class="flex justify-between"><span>3. นายชานนท์ แก่นจันทร์</span><span class="text-terracotta-500 font-mono">67010916088</span></li>
-                    <li class="flex justify-between"><span>4. นายธนาศักดิ์ จอมคำสิงห์</span><span class="text-terracotta-500 font-mono">67010916139</span></li>
-                    <li class="flex justify-between"><span>5. นายณัฐวุฒิ มีแสง</span><span class="text-terracotta-500 font-mono">67010916119</span></li>
-                </ul>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Phase 1 -->
+                <div class="relative bg-white p-6 sm:p-7 rounded-3xl border border-sandDark shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-sand text-charcoal font-bold text-xs">ระยะที่ 1 (สัปดาห์ที่ 1-4)</span>
+                        <i data-lucide="cloud-download" class="w-5 h-5 text-terracotta"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">External Proxy & Weather Mapping</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed">
+                        รวบรวมข้อมูลสถิติอุณหภูมิย้อนหลัง 3 ปีของ จ.มหาสารคาม ร่วมกับ Google Trends คำค้นหา "เสื้อกันหนาว / เสื้อฮู้ด" ในภาคอีสาน เพื่อสร้าง Baseline Model เริ่มต้นก่อนเปิดขายจริง
+                    </p>
+                    <div class="pt-2 border-t border-sandDark/50 text-xs font-medium text-sage">
+                        ผลลัพธ์: โมเดลตั้งต้น (Prior Demand Curve)
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="relative bg-white p-6 sm:p-7 rounded-3xl border-2 border-terracotta/50 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-terracotta/15 text-terracotta font-bold text-xs">ระยะที่ 2 (เดือนที่ 2-3)</span>
+                        <i data-lucide="users" class="w-5 h-5 text-terracotta"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">MSU Campus Pilot & Try-On Telemetry</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed">
+                        เปิดให้กลุ่มตัวอย่างนิสิต มมส. ทดลองใช้งานเว็บแอป AI Virtual Try-On เพื่อเก็บข้อมูลความสนใจล่วงหน้า (Pre-sale Intent) ว่าเสื้อสีใด ทรงใด ถูกกดลองสวมใส่มากที่สุดก่อนสั่งผลิตล็อตใหญ่
+                    </p>
+                    <div class="pt-2 border-t border-sandDark/50 text-xs font-medium text-sage">
+                        ผลลัพธ์: ข้อมูลความนิยมรายรุ่น (Zero-Inventory Signal)
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="relative bg-white p-6 sm:p-7 rounded-3xl border border-sandDark shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-xl bg-sand text-charcoal font-bold text-xs">ระยะที่ 3 (เดือนที่ 4 เป็นต้นไป)</span>
+                        <i data-lucide="refresh-cw" class="w-5 h-5 text-terracotta"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">Continuous Learning & POS Sync</h3>
+                    <p class="text-sm text-charcoalLight leading-relaxed">
+                        เชื่อมต่อข้อมูลยอดขายจริง (POS) เข้ากับระบบพยากรณ์แบบอัตโนมัติ (Retraining Pipeline) ทุกสัปดาห์ ทำให้โมเดลเรียนรู้พฤติกรรมผู้บริโภคเฉพาะถิ่นได้แม่นยำขึ้นเรื่อยๆ
+                    </p>
+                    <div class="pt-2 border-t border-sandDark/50 text-xs font-medium text-sage">
+                        ผลลัพธ์: ระบบเติมสต็อกอัตโนมัติเต็มรูปแบบ
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TEAM & CONTACT SECTION (MSU COLLABORATION) -->
+    <footer id="contact" class="bg-charcoal text-cream pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+                <!-- Left Info -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-sand text-xs font-medium">
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-terracotta"></i>
+                        Academic-Industry Partnership
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+                        ร่วมพัฒนาและต่อยอดนวัตกรรมค้าปลีกอัจฉริยะกับทีมวิจัย MSU
+                    </h2>
+                    <p class="text-sm text-sandDark leading-relaxed max-w-xl">
+                        โครงงานบูรณาการโดยนิสิตสาขาวิชาเทคโนโลยีสารสนเทศ และสาขาวิชาธุรกิจดิจิทัล คณะวิทยาการสารสนเทศ มหาวิทยาลัยมหาสารคาม (มมส.) มุ่งเน้นการนำ AI และ Data Analytics มาช่วยผู้ประกอบการ SMEs ไทยลดต้นทุนและเพิ่มขีดความสามารถในการแข่งขัน
+                    </p>
+
+                    <div class="space-y-2.5 pt-2 text-sm text-sand">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="building-2" class="w-4 h-4 text-terracotta shrink-0"></i>
+                            <span>คณะวิทยาการสารสนเทศ มหาวิทยาลัยมหาสารคาม (ต.ขามเรียง อ.กันทรวิชัย จ.มหาสารคาม)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-terracotta shrink-0"></i>
+                            <span>msu.smartretail.ai@msu.ac.th</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="lg:col-span-6">
+                    <form id="contact-form" class="bg-white/5 p-6 sm:p-7 rounded-3xl border border-white/10 space-y-4">
+                        <h3 class="font-semibold text-lg text-white">ติดต่อสอบถาม / ขอทดสอบระบบสำหรับร้านค้า</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs text-sandDark mb-1">ชื่อ - นามสกุล / ชื่อร้านค้า</label>
+                                <input type="text" required placeholder="เช่น คุณสมชาย (ร้านเสื้อกันหนาว มมส.)" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-terracotta">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-sandDark mb-1">อีเมล หรือ เบอร์โทรศัพท์</label>
+                                <input type="text" required placeholder="name@example.com / 08X-XXX-XXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-terracotta">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-sandDark mb-1">ข้อความหรือความสนใจ</label>
+                            <textarea rows="3" required placeholder="สนใจนำระบบพยากรณ์ยอดขาย หรือ AI Virtual Try-On ไปใช้งานกับแบรนด์เสื้อผ้า..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-white/40 focus:outline-none focus:border-terracotta"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 px-5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i> ส่งข้อความถึงทีมพัฒนา MSU
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sandDark gap-4">
+                <p>© 2026 Smart Long-Sleeve Retail & AI Forecasting Project. IT & Digital Business, Mahasarakham University.</p>
+                <div class="flex items-center gap-4">
+                    <a href="#overview" class="hover:text-white transition">ด้านบนสุด</a>
+                    <a href="#virtual-tryon" class="hover:text-white transition">AI Try-On</a>
+                    <a href="#simulator" class="hover:text-white transition">Simulator</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Shopping Cart Drawer -->
-    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="toggleCart()" class="absolute inset-0 bg-black/50"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
-            <div class="p-5 border-b border-sand-200 flex items-center justify-between">
-                <h3 class="font-bold text-lg text-sand-900">ตะกร้าสินค้าของคุณ</h3>
-                <button type="button" onclick="toggleCart()" class="text-sand-800 p-1 cursor-pointer">✕</button>
-            </div>
-            <div id="cartItemsList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-            <div class="p-5 border-t border-sand-200 bg-sand-50 space-y-3">
-                <div class="flex justify-between text-base font-bold text-sand-900">
-                    <span>ยอดชำระรวม</span>
-                    <span id="cartTotalText" class="text-terracotta-500">฿0</span>
-                </div>
-                <button type="button" onclick="openCheckout()" id="checkoutBtn" disabled class="w-full bg-terracotta-500 disabled:bg-sand-300 hover:bg-terracotta-600 text-white font-semibold py-3 rounded-xl transition cursor-pointer">
-                    ดำเนินการสั่งซื้อ & ชำระเงิน
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Checkout Modal -->
-    <div id="checkoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div onclick="closeCheckout()" class="absolute inset-0 bg-black/60"></div>
-        <div class="relative bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-            <div id="checkoutFormBox" class="space-y-4">
-                <div class="flex justify-between items-center border-b border-sand-100 pb-3">
-                    <h3 class="font-bold text-lg text-sand-900">ชำระเงิน & ยืนยันคำสั่งซื้อ</h3>
-                    <button type="button" onclick="closeCheckout()" class="text-sand-800 cursor-pointer">✕</button>
-                </div>
-
-                <div class="p-4 rounded-2xl bg-sand-50 border border-sand-200 flex items-center gap-4">
-                    <canvas id="checkoutQrCanvas" width="110" height="110" class="bg-white p-1.5 rounded-xl border border-sand-200 shrink-0"></canvas>
-                    <div class="text-xs space-y-1">
-                        <span class="px-2 py-0.5 bg-terracotta-500/10 text-terracotta-600 font-semibold rounded-full">สแกน QR / โอนเงิน</span>
-                        <p class="font-bold text-sand-900 text-sm" id="chkBankName">ธนาคารกสิกรไทย (KBank)</p>
-                        <p class="font-mono font-bold text-terracotta-600 text-sm" id="chkBankAcc">123-4-56789-0</p>
-                        <p class="text-sand-800/80" id="chkBankOwner">บจก. ลองสลีฟ เอไอ รีเทล (MSU)</p>
-                    </div>
-                </div>
-
-                <form onsubmit="submitCustomerOrder(event)" class="space-y-3 text-xs">
-                    <div>
-                        <label class="block font-semibold text-sand-800 mb-1">ชื่อ-นามสกุล ผู้สั่งซื้อ</label>
-                        <input type="text" id="custName" required placeholder="กรอกชื่อ-นามสกุล" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-sand-800 mb-1">เบอร์โทรศัพท์</label>
-                        <input type="tel" id="custPhone" required placeholder="08X-XXX-XXXX" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-sand-800 mb-1">ที่อยู่จัดส่ง</label>
-                        <textarea id="custAddress" required rows="2" placeholder="กรอกที่อยู่จัดส่ง" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5"></textarea>
-                    </div>
-                    <div class="pt-3 flex justify-between items-center border-t border-sand-100">
-                        <span class="text-sm font-bold text-sand-900">ยอดสุทธิ: <span id="modalTotalText" class="text-terracotta-500">฿0</span></span>
-                        <button type="submit" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold px-5 py-2.5 rounded-xl cursor-pointer">ยืนยันการโอนเงิน</button>
-                    </div>
-                </form>
-            </div>
-
-            <div id="checkoutSuccessBox" class="hidden text-center py-6 space-y-3">
-                <div class="w-14 h-14 rounded-full bg-sage-600/15 text-sage-600 flex items-center justify-center mx-auto text-2xl font-bold">✓</div>
-                <h3 class="font-bold text-xl text-sand-900">สั่งซื้อสำเร็จ!</h3>
-                <p class="text-xs text-sand-800/80">ระบบบันทึกยอดขายและตัดสต็อกสินค้าเรียบร้อยแล้ว</p>
-                <button type="button" onclick="closeCheckout()" class="w-full bg-sand-900 text-white text-xs font-semibold py-3 rounded-xl cursor-pointer">ตกลง</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Admin Login & Dashboard Modal -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-5">
-        <div onclick="closeAdminModal()" class="absolute inset-0 bg-black/70"></div>
-        
-        <div id="adminLoginBox" class="relative bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl space-y-4">
-            <div class="flex justify-between items-center border-b border-sand-100 pb-3">
-                <h3 class="font-bold text-lg text-sand-900">เข้าสู่ระบบผู้ดูแลร้าน (Admin)</h3>
-                <button type="button" onclick="closeAdminModal()" class="text-sand-800 cursor-pointer">✕</button>
-            </div>
-            <form onsubmit="handleAdminLogin(event)" class="space-y-3 text-xs">
-                <div>
-                    <label class="block font-semibold text-sand-800 mb-1">ชื่อผู้ใช้ (Username)</label>
-                    <input type="text" id="adminUserInput" required autocomplete="off" placeholder="กรอกชื่อผู้ใช้" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-terracotta-500">
-                </div>
-                <div>
-                    <label class="block font-semibold text-sand-800 mb-1">รหัสผ่าน (Password)</label>
-                    <input type="password" id="adminPassInput" required autocomplete="off" placeholder="กรอกรหัสผ่าน" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-terracotta-500">
-                </div>
-                <p id="adminLoginError" class="hidden text-red-600 font-medium">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
-                <button type="submit" class="w-full bg-sand-900 hover:bg-terracotta-600 text-white font-semibold py-3 rounded-xl transition cursor-pointer">
-                    เข้าสู่ระบบ
-                </button>
-            </form>
-        </div>
-
-        <div id="adminDashboardBox" class="hidden relative bg-sand-50 rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-sand-200">
-            <div class="bg-sand-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
-                    <span class="px-2.5 py-1 bg-terracotta-500 rounded-lg text-xs font-bold">ADMIN</span>
-                    <h3 class="font-bold text-base sm:text-lg">ระบบจัดการร้านค้า & วิเคราะห์ข้อมูล</h3>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="logoutAdmin()" class="text-xs bg-sand-800 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">ออกจากระบบ</button>
-                    <button type="button" onclick="closeAdminModal()" class="text-xs bg-white text-sand-900 font-semibold px-3 py-1.5 rounded-lg cursor-pointer">ปิดหน้าต่าง ✕</button>
-                </div>
-            </div>
-
-            <div class="bg-white border-b border-sand-200 px-6 py-2.5 flex flex-wrap gap-2 text-xs font-semibold">
-                <button type="button" onclick="switchAdminTab('sales', this)" class="adm-tab bg-terracotta-500 text-white px-4 py-2 rounded-xl cursor-pointer">1. ยอดขาย & ออเดอร์</button>
-                <button type="button" onclick="switchAdminTab('behavior', this)" class="adm-tab bg-sand-100 text-sand-800 px-4 py-2 rounded-xl cursor-pointer">2. พฤติกรรมลูกค้า</button>
-                <button type="button" onclick="switchAdminTab('stock', this)" class="adm-tab bg-sand-100 text-sand-800 px-4 py-2 rounded-xl cursor-pointer">3. สต็อก / เปิด-ปิด / เพิ่มสินค้า</button>
-                <button type="button" onclick="switchAdminTab('payment', this)" class="adm-tab bg-sand-100 text-sand-800 px-4 py-2 rounded-xl cursor-pointer">4. บัญชีธนาคาร & QR Code</button>
-            </div>
-
-            <div class="p-6 overflow-y-auto flex-1 space-y-6">
-                <div id="tab-sales" class="adm-panel space-y-5">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
-                            <span class="text-xs text-sand-800/70">ยอดขายรวมทั้งหมด</span>
-                            <p id="admTotalSales" class="text-2xl font-bold text-terracotta-500 mt-1">฿18,450</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
-                            <span class="text-xs text-sand-800/70">จำนวนคำสั่งซื้อ</span>
-                            <p id="admOrderCount" class="text-2xl font-bold text-sand-900 mt-1">24 ออเดอร์</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
-                            <span class="text-xs text-sand-800/70">สินค้าเปิดขาย</span>
-                            <p id="admActiveCount" class="text-2xl font-bold text-sage-600 mt-1">10 รุ่น</p>
-                        </div>
-                        <div class="bg-white p-4 rounded-2xl border border-sand-200">
-                            <span class="text-xs text-sand-800/70">สต็อกคงเหลือรวม</span>
-                            <p id="admTotalStock" class="text-2xl font-bold text-sand-900 mt-1">185 ชิ้น</p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-sand-200">
-                        <h4 class="font-bold text-sm text-sand-900 mb-3">รายการคำสั่งซื้อล่าสุดของลูกค้า</h4>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs">
-                                <thead class="bg-sand-100 text-sand-900">
-                                    <tr>
-                                        <th class="p-2.5">รหัสบิล</th>
-                                        <th class="p-2.5">ชื่อลูกค้า</th>
-                                        <th class="p-2.5">รายการสินค้า</th>
-                                        <th class="p-2.5">ยอดรวม</th>
-                                        <th class="p-2.5">สถานะ</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admOrderTableBody" class="divide-y divide-sand-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="tab-behavior" class="adm-panel hidden space-y-5">
-                    <div class="grid md:grid-cols-2 gap-5">
-                        <div class="bg-white p-5 rounded-2xl border border-sand-200">
-                            <h4 class="font-bold text-sm text-sand-900 mb-3">สัดส่วนไซส์เสื้อที่ลูกค้าเลือกซื้อ (%)</h4>
-                            <div class="h-52"><canvas id="admSizeChart"></canvas></div>
-                        </div>
-                        <div class="bg-white p-5 rounded-2xl border border-sand-200">
-                            <h4 class="font-bold text-sm text-sand-900 mb-3">ปัจจัยการตัดสินใจซื้อของลูกค้า</h4>
-                            <div class="h-52"><canvas id="admDriverChart"></canvas></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="tab-stock" class="adm-panel hidden space-y-6">
-                    <div class="bg-white p-5 rounded-2xl border border-sand-200">
-                        <h4 class="font-bold text-sm text-sand-900 mb-3">+ เพิ่มสินค้าใหม่เข้าคลัง</h4>
-                        <form onsubmit="adminAddProduct(event)" class="grid sm:grid-cols-6 gap-3 text-xs">
-                            <input type="text" id="newProdName" required placeholder="ชื่อรุ่นเสื้อ" class="sm:col-span-2 border border-sand-200 rounded-xl px-3 py-2">
-                            <select id="newProdCat" class="border border-sand-200 rounded-xl px-3 py-2 bg-white">
-                                <option value="winter">กันหนาว / ไหมพรม</option>
-                                <option value="uv">กันแดด UV</option>
-                                <option value="shirt">เชิ้ตทำงาน</option>
-                            </select>
-                            <input type="number" id="newProdPrice" required placeholder="ราคา (บาท)" min="100" class="border border-sand-200 rounded-xl px-3 py-2">
-                            <input type="number" id="newProdStock" required placeholder="จำนวนสต็อก" min="1" class="border border-sand-200 rounded-xl px-3 py-2">
-                            <button type="submit" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold rounded-xl py-2 px-4 cursor-pointer">เพิ่มสินค้า</button>
-                        </form>
-                    </div>
-
-                    <div class="bg-white p-5 rounded-2xl border border-sand-200">
-                        <h4 class="font-bold text-sm text-sand-900 mb-3">จัดการสต็อก และ เปิด/ปิดการแสดงสินค้าหน้าร้าน</h4>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs">
-                                <thead class="bg-sand-100 text-sand-900">
-                                    <tr>
-                                        <th class="p-2.5">รหัส</th>
-                                        <th class="p-2.5">ชื่อสินค้า</th>
-                                        <th class="p-2.5">ราคา</th>
-                                        <th class="p-2.5">คงเหลือในสต็อก</th>
-                                        <th class="p-2.5">สถานะหน้าร้าน</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admStockTableBody" class="divide-y divide-sand-100"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="tab-payment" class="adm-panel hidden">
-                    <div class="grid md:grid-cols-12 gap-6 items-start">
-                        <div class="md:col-span-7 bg-white p-5 rounded-2xl border border-sand-200 space-y-3 text-xs">
-                            <h4 class="font-bold text-sm text-sand-900 border-b border-sand-100 pb-2">ตั้งค่าบัญชีธนาคาร & พร้อมเพย์รับชำระเงิน</h4>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">ธนาคาร</label>
-                                <input type="text" id="admBankName" value="ธนาคารกสิกรไทย (KBank)" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">เลขที่บัญชีธนาคาร</label>
-                                <input type="text" id="admBankAcc" value="123-4-56789-0" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5 font-mono">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">ชื่อบัญชี</label>
-                                <input type="text" id="admBankOwner" value="บจก. ลองสลีฟ เอไอ รีเทล (MSU)" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-sand-800 mb-1">รหัสพร้อมเพย์ สำหรับสร้าง QR</label>
-                                <input type="text" id="admPromptPay" value="089-888-8888" class="w-full border border-sand-200 rounded-xl px-3.5 py-2.5 font-mono">
-                            </div>
-                            <button type="button" onclick="savePaymentSettings()" class="bg-sand-900 hover:bg-terracotta-600 text-white font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
-                                บันทึก & อัปเดต QR Code หน้าร้าน
-                            </button>
-                            <p id="paymentSavedMsg" class="hidden text-sage-600 font-semibold">บันทึกข้อมูลบัญชีและสร้าง QR Code ใหม่เรียบร้อยแล้ว!</p>
-                        </div>
-
-                        <div class="md:col-span-5 bg-white p-6 rounded-2xl border border-sand-200 text-center space-y-3">
-                            <span class="px-3 py-1 bg-terracotta-500/10 text-terracotta-600 text-xs font-bold rounded-full">ตัวอย่าง QR Code รับเงิน</span>
-                            <div class="flex justify-center py-2">
-                                <canvas id="adminQrCanvas" width="180" height="180" class="border-2 border-sand-200 rounded-2xl p-2 bg-white"></canvas>
-                            </div>
-                            <p id="previewBankLabel" class="text-xs font-bold text-sand-900">ธนาคารกสิกรไทย • 123-4-56789-0</p>
-                            <p id="previewPromptPayLabel" class="text-[11px] text-sand-800/70 font-mono">PromptPay ID: 089-888-8888</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
+    <!-- Application JavaScript -->
     <script>
-        let products = [
-            { id: 'LS-001', name: 'เสื้อสเวตเตอร์ไหมพรมถักคอวี (Warm Knit)', category: 'winter', catLabel: 'กันหนาว / ไหมพรม', price: 690, stock: 24, active: true, fit: 'Relaxed V-Neck Fit', fabric: 'ไหมพรมคอตตอนผสมวูลสัมผัสนุ่ม', temp: '15°C - 24°C', shapes: ['balanced', 'inverted', 'pear'], shapeLabel: 'สมส่วน, ไหล่กว้าง, ทรงลูกแพร์', img: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-002', name: 'เสื้อคลุมคาร์ดิแกนทรงครอป (Minimal Cardigan)', category: 'winter', catLabel: 'กันหนาว / ไหมพรม', price: 790, stock: 18, active: true, fit: 'Cropped Slim Fit', fabric: 'ผ้าถักริบเนื้อนุ่มยืดหยุ่นสูง', temp: '18°C - 26°C', shapes: ['balanced', 'pear', 'rectangle'], shapeLabel: 'สมส่วน, ทรงลูกแพร์, ทรงตรง', img: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-003', name: 'เสื้อฮู้ดดี้กันแดด UV Air-Flow', category: 'uv', catLabel: 'กันแดด UV', price: 590, stock: 30, active: true, fit: 'Regular Zip Hoodie', fabric: 'ไมโครไฟเบอร์ระบายอากาศ UPF50+', temp: '28°C - 38°C', shapes: ['balanced', 'rectangle', 'inverted', 'pear'], shapeLabel: 'ทุกสัดส่วน', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-004', name: 'เชิ้ตออกซ์ฟอร์ดทรงสมาร์ท (Oxford Work)', category: 'shirt', catLabel: 'เชิ้ตทำงาน', price: 620, stock: 22, active: true, fit: 'Smart Tailored Fit', fabric: 'Combed Oxford Cotton 100%', temp: '23°C - 32°C', shapes: ['balanced', 'rectangle', 'inverted'], shapeLabel: 'สมส่วน, ทรงตรง, ไหล่กว้าง', img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-005', name: 'สเวตเตอร์ผ้าฟลีซคอกลม (Nordic Fleece)', category: 'winter', catLabel: 'กันหนาว / ไหมพรม', price: 750, stock: 15, active: true, fit: 'Comfort Crewneck Fit', fabric: 'ผ้าฟลีซบุขนด้านในให้ความอบอุ่น', temp: '14°C - 21°C', shapes: ['rectangle', 'balanced'], shapeLabel: 'ทรงตรง, สมส่วน', img: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-006', name: 'เชิ้ตลินินแขนยาวมินิมอล (Breeze Linen)', category: 'shirt', catLabel: 'เชิ้ตทำงาน', price: 650, stock: 19, active: true, fit: 'Relaxed Resort Fit', fabric: 'Natural Linen 55% ผสมคอตตอน', temp: '25°C - 34°C', shapes: ['inverted', 'rectangle', 'balanced'], shapeLabel: 'ไหล่กว้าง, ทรงตรง, สมส่วน', img: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-007', name: 'เสื้อคอเต่าผ้าร่องเข้ารูป (Ribbed Turtleneck)', category: 'winter', catLabel: 'กันหนาว / ไหมพรม', price: 550, stock: 20, active: true, fit: 'Slim Stretch Fit', fabric: 'Modal Cotton Rib ยืดหยุ่นกระชับ', temp: '15°C - 22°C', shapes: ['balanced', 'rectangle'], shapeLabel: 'สมส่วน, ทรงตรง', img: 'https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-008', name: 'ฮู้ดดี้ซิปหน้าโอเวอร์ไซส์ (Street Terry)', category: 'winter', catLabel: 'กันหนาว / ไหมพรม', price: 890, stock: 12, active: true, fit: 'Oversized Drop-Shoulder', fabric: 'French Terry 400 GSM หนานุ่ม', temp: '15°C - 23°C', shapes: ['pear', 'inverted'], shapeLabel: 'ทรงลูกแพร์, ไหล่กว้าง', img: 'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-009', name: 'เสื้อแขนยาวผ้าคอตตอนซอฟต์ (Daily Tee)', category: 'uv', catLabel: 'กันแดด UV', price: 450, stock: 25, active: true, fit: 'Regular Everyday Fit', fabric: 'Supima Cotton 100% ระบายอากาศดี', temp: '24°C - 33°C', shapes: ['balanced', 'rectangle', 'pear', 'inverted'], shapeLabel: 'ทุกสัดส่วน', img: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80' },
-            { id: 'LS-010', name: 'แจ็คเก็ตเชิ้ตผ้าลูกฟูก (Corduroy Overshirt)', category: 'shirt', catLabel: 'เชิ้ตทำงาน', price: 1190, stock: 10, active: true, fit: 'Structured Overshirt', fabric: '8-Wale Corduroy อยู่ทรงสวย', temp: '19°C - 27°C', shapes: ['rectangle', 'inverted'], shapeLabel: 'ทรงตรง, ไหล่กว้าง', img: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80' }
-        ];
+        // Initialize Lucide Icons
+        lucide.createIcons();
 
-        let orders = [
-            { id: '#ORD-1024', customer: 'นายธีรภัทร วงศ์ษา', items: 'LS-001 (M) x1, LS-003 (L) x1', total: 1280, status: 'ชำระเงินแล้ว' },
-            { id: '#ORD-1023', customer: 'น.ส.พิมพ์ชนก ศรีสุข', items: 'LS-002 (S) x1', total: 790, status: 'ชำระเงินแล้ว' },
-            { id: '#ORD-1022', customer: 'นายณัฐพล แก้วมณี', items: 'LS-004 (L) x2', total: 1240, status: 'จัดส่งแล้ว' }
-        ];
+        // Utility: Custom Toast Message Box (No alert())
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColors = {
+                info: 'bg-charcoal text-cream border-charcoalLight',
+                success: 'bg-sage text-white border-sage',
+                error: 'bg-terracotta text-white border-terracottaDark'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-lg text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${bgColors[type] || bgColors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
 
-        let paymentConfig = {
-            bank: 'ธนาคารกสิกรไทย (KBank)',
-            acc: '123-4-56789-0',
-            owner: 'บจก. ลองสลีฟ เอไอ รีเทล (MSU)',
-            promptpay: '089-888-8888'
-        };
-
-        let currentShape = 'balanced';
-        let recommendedSize = 'M';
-        let selectedSizes = {};
-        products.forEach(p => selectedSizes[p.id] = 'M');
-        let cart = [];
-        let isAdminLoggedIn = false;
-        let bodyStream = null;
-
-        // AI Image Generation System
-        const aiMockShirts = {
-            knit: {
-                terracotta: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80',
-                sage: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80',
-                indigo: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80',
-                sand: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
-                black: 'https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80'
-            },
-            fleece: {
-                terracotta: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80',
-                sage: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
-                indigo: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
-                sand: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
-                black: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'
-            },
-            hoodie: {
-                terracotta: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
-                sage: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
-                indigo: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80',
-                sand: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
-                black: 'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80'
-            },
-            linen: {
-                terracotta: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
-                sage: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
-                indigo: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
-                sand: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
-                black: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80'
-            }
-        };
-
-        let currentAiGeneratedItem = null;
-
-        function generateAIShirt() {
-            const style = document.getElementById('genStyle').value;
-            const color = document.getElementById('genColor').value;
-            const prompt = document.getElementById('genPrompt').value || 'ลายปักมินิมอล';
-
-            const loader = document.getElementById('aiGenLoader');
-            const resultBox = document.getElementById('aiGeneratedResultBox');
-            const genImg = document.getElementById('aiGenImg');
-            const btn = document.getElementById('btnGenAI');
-
-            loader.classList.remove('hidden');
-            resultBox.classList.remove('hidden');
-            btn.disabled = true;
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
 
             setTimeout(() => {
-                const imgUrl = aiMockShirts[style][color] || aiMockShirts.knit.terracotta;
-                genImg.src = imgUrl;
-
-                const styleNames = { knit: 'ไหมพรมถัก', fleece: 'สเวตเตอร์ฟลีซ', hoodie: 'เสื้อฮู้ดดี้', linen: 'เชิ้ตลินิน' };
-                const colorNames = { terracotta: 'ส้มอิฐ', sage: 'เขียวเซจ', indigo: 'สีกรมท่า', sand: 'สีครีมทราย', black: 'สีดำชาร์โคล' };
-
-                document.getElementById('aiGenTitle').innerText = `เสื้อแขนยาว AI Custom: ${styleNames[style]} (${colorNames[color]})`;
-                loader.classList.add('hidden');
-                btn.disabled = false;
-
-                currentAiGeneratedItem = {
-                    id: 'AI-CUSTOM',
-                    name: `เสื้อแขนยาว AI Custom (${styleNames[style]} - ${prompt})`,
-                    price: 890,
-                    size: recommendedSize,
-                    qty: 1
-                };
-            }, 2500);
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
         }
 
-        function addCustomGenToCart() {
-            if (!currentAiGeneratedItem) return;
-            const exist = cart.find(c => c.id === currentAiGeneratedItem.id && c.size === currentAiGeneratedItem.size);
-            if (exist) {
-                exist.qty++;
-            } else {
-                cart.push({ ...currentAiGeneratedItem });
-            }
-            updateCartUI();
-            toggleCart(true);
-        }
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
 
-        // Live Camera & Photo Upload
-        async function toggleBodyCamera() {
-            const box = document.getElementById('liveCameraContainer');
-            const viewBox = document.getElementById('scannerViewportBox');
-            const video = document.getElementById('bodyVideoStream');
-            if (!box.classList.contains('hidden')) {
-                if (bodyStream) bodyStream.getTracks().forEach(t => t.stop());
-                box.classList.add('hidden');
-                viewBox.classList.remove('hidden');
+        // =========================================================================
+        // SECTION 2: AI VIRTUAL TRY-ON STUDIO (GEMINI IMAGE GENERATION API)
+        // =========================================================================
+        const apiKey = ""; // Runtime-provided API Key for Gemini
+        let uploadedImageBase64 = null;
+        let uploadedImageMimeType = "image/jpeg";
+        let selectedGarmentPrompt = "Oversized Warm Terracotta & Cream Fleece Hoodie with minimalist streetwear aesthetic";
+        let selectedGarmentName = "MSU Cozy Fleece Hoodie";
+
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('user-photo-input');
+        const uploadPlaceholder = document.getElementById('upload-placeholder');
+        const uploadPreviewWrapper = document.getElementById('upload-preview-wrapper');
+        const userPhotoPreview = document.getElementById('user-photo-preview');
+        const removePhotoBtn = document.getElementById('remove-photo-btn');
+        const useSampleBtn = document.getElementById('use-sample-btn');
+        const generateTryonBtn = document.getElementById('generate-tryon-btn');
+
+        // Handle File Upload
+        function handleImageFile(file) {
+            if (!file || !file.type.startsWith('image/')) {
+                showToast('กรุณาอัปโหลดไฟล์รูปภาพที่ถูกต้อง (JPG, PNG, WEBP)', 'error');
                 return;
             }
-            try {
-                bodyStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-                video.srcObject = bodyStream;
-                box.classList.remove('hidden');
-                viewBox.classList.add('hidden');
-            } catch (err) {
-                alert('ไม่สามารถเปิดกล้องได้ กรุณากดปุ่ม "อัปโหลดรูป" แทนครับ');
-            }
-        }
-
-        function captureBodyPhoto() {
-            const video = document.getElementById('bodyVideoStream');
-            const canvas = document.createElement('canvas');
-            canvas.width = video.videoWidth || 640;
-            canvas.height = video.videoHeight || 480;
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            processScannedImage(canvas.toDataURL('image/png'));
-            toggleBodyCamera();
-        }
-
-        function handleBodyPhotoUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
+            uploadedImageMimeType = file.type;
             const reader = new FileReader();
-            reader.onload = ev => processScannedImage(ev.target.result);
+            reader.onload = (e) => {
+                const fullDataUrl = e.target.result;
+                uploadedImageBase64 = fullDataUrl.split(',')[1];
+                userPhotoPreview.src = fullDataUrl;
+                uploadPlaceholder.classList.add('hidden');
+                uploadPreviewWrapper.classList.remove('hidden');
+                showToast('อัปโหลดรูปภาพเรียบร้อยแล้ว เลือกเสื้อและกดลองสวมใส่ได้เลย!', 'success');
+            };
             reader.readAsDataURL(file);
         }
 
-        function processScannedImage(dataUrl) {
-            document.getElementById('scannedBodyImg').src = dataUrl;
-            document.getElementById('scannerViewportBox').classList.remove('hidden');
-            document.getElementById('scanSubLabel').innerText = 'ภาพถ่ายของคุณ
+        dropZone.addEventListener('click', (e) => {
+            if (e.target !== removePhotoBtn && !removePhotoBtn.contains(e.target)) {
+                fileInput.click();
+            }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-terracotta', 'bg-terracotta/5');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-terracotta', 'bg-terracotta/5');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-terracotta', 'bg-terracotta/5');
+            if (e.dataTransfer.files.length > 0) {
+                handleImageFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleImageFile(e.target.files[0]);
+            }
+        });
+
+        removePhotoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            uploadedImageBase64 = null;
+            fileInput.value = '';
+            userPhotoPreview.src = '';
+            uploadPreviewWrapper.classList.add('hidden');
+            uploadPlaceholder.classList.remove('hidden');
+        });
+
+        // Generate a clean synthetic portrait on an offscreen canvas if user wants a quick sample model
+        useSampleBtn.addEventListener('click', async () => {
+            showToast('กำลังเตรียมภาพนายแบบจำลอง...', 'info');
+            try {
+                // Generate a sample person portrait first using gemini-3.1-flash-lite-image so we have a real base64 portrait
+                const samplePrompt = "Studio half-body portrait photo of a friendly Thai university student wearing a plain white t-shirt, warm minimalist soft cream background, natural daylight, high quality photography";
+                const sampleUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+                const resp = await fetchWithBackoff(sampleUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: samplePrompt }] }],
+                        generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+                    })
+                });
+                const data = await resp.json();
+                const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+                if (part && part.inlineData?.data) {
+                    uploadedImageBase64 = part.inlineData.data;
+                    uploadedImageMimeType = part.inlineData.mimeType || 'image/png';
+                    userPhotoPreview.src = `data:${uploadedImageMimeType};base64,${uploadedImageBase64}`;
+                    uploadPlaceholder.classList.add('hidden');
+                    uploadPreviewWrapper.classList.remove('hidden');
+                    showToast('โหลดภาพนายแบบจำลองสำเร็จ! กดปุ่มลองสวมใส่ด้วย AI ได้เลย', 'success');
+                } else {
+                    throw new Error('No image returned');
+                }
+            } catch (err) {
+                showToast('ไม่สามารถสร้างภาพตัวอย่างได้ในขณะนี้ กรุณาอัปโหลดรูปภาพของคุณเอง', 'error');
+            }
+        });
+
+        // Garment Card Selection
+        const garmentCards = document.querySelectorAll('.garment-card');
+        garmentCards.forEach(card => {
+            card.addEventListener('click', () => {
+                garmentCards.forEach(c => {
+                    c.classList.remove('active', 'border-2', 'border-terracotta', 'bg-terracotta/5');
+                    c.classList.add('border', 'border-sandDark', 'bg-white');
+                });
+                card.classList.remove('border', 'border-sandDark', 'bg-white');
+                card.classList.add('active', 'border-2', 'border-terracotta', 'bg-terracotta/5');
+                selectedGarmentPrompt = card.dataset.garment;
+                selectedGarmentName = card.dataset.name;
+            });
+        });
+
+        // Exponential Backoff Fetch Helper
+        async function fetchWithBackoff(url, options, maxRetries = 4) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                const response = await fetch(url, options);
+                if (response.ok) return response;
+                if (response.status === 429 || response.status >= 500) {
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                } else {
+                    return response;
+                }
+            }
+            return fetch(url, options);
+        }
+
+        // Execute Virtual Try-On via Gemini 3.1 Flash Image (Image-to-Image Editing)
+        generateTryonBtn.addEventListener('click', async () => {
+            if (!uploadedImageBase64) {
+                showToast('กรุณาอัปโหลดรูปภาพของคุณ หรือกด "ใช้ภาพนายแบบจำลอง" ก่อนครับ', 'error');
+                return;
+            }
+
+            const customStyle = document.getElementById('custom-style-prompt').value.trim();
+            const statusBadge = document.getElementById('tryon-status-badge');
+            const emptyState = document.getElementById('tryon-empty-state');
+            const loadingState = document.getElementById('tryon-loading-state');
+            const resultState = document.getElementById('tryon-result-state');
+            const actionBar = document.getElementById('tryon-action-bar');
+
+            // Set Loading UI
+            generateTryonBtn.disabled = true;
+            statusBadge.textContent = 'กำลังประมวลผล AI...';
+            statusBadge.className = 'px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold animate-pulse';
+            emptyState.classList.add('hidden');
+            resultState.classList.add('hidden');
+            actionBar.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+
+            const promptText = `Virtual try-on fashion edit: Keep the exact same person, face, hairstyle, skin tone, pose, and body proportions from the provided input image, but dress them realistically in a ${selectedGarmentPrompt}. Ensure natural fabric folds, realistic sleeves covering the arms, accurate lighting, and seamless fit. ${customStyle ? 'Additional styling/setting request: ' + customStyle : 'Maintain a clean, natural, high-resolution lookbook photo aesthetic.'}`;
+
+            try {
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{
+                        role: "user",
+                        parts: [
+                            { text: promptText },
+                            {
+                                inlineData: {
+                                    mimeType: uploadedImageMimeType,
+                                    data: uploadedImageBase64
+                                }
+                            }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['TEXT', 'IMAGE']
+                    }
+                };
+
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const imagePart = result?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+
+                if (imagePart && imagePart.inlineData?.data) {
+                    const outMime = imagePart.inlineData.mimeType || 'image/png';
+                    const outDataUrl = `data:${outMime};base64,${imagePart.inlineData.data}`;
+
+                    document.getElementById('compare-before-img').src = `data:${uploadedImageMimeType};base64,${uploadedImageBase64}`;
+                    document.getElementById('compare-after-img').src = outDataUrl;
+                    document.getElementById('selected-garment-label').textContent = selectedGarmentName;
+                    document.getElementById('download-tryon-btn').href = outDataUrl;
+
+                    loadingState.classList.add('hidden');
+                    resultState.classList.remove('hidden');
+                    actionBar.classList.remove('hidden');
+                    statusBadge.textContent = 'สร้างภาพสำเร็จ';
+                    statusBadge.className = 'px-3 py-1 rounded-full bg-sageLight text-sage text-xs font-semibold';
+                    showToast('AI สร้างภาพทดลองสวมใส่เสื้อแขนยาวสำเร็จ!', 'success');
+                } else {
+                    throw new Error('Model did not return an inline image.');
+                }
+            } catch (error) {
+                loadingState.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                statusBadge.textContent = 'เกิดข้อผิดพลาด';
+                statusBadge.className = 'px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-semibold';
+                showToast('ไม่สามารถสร้างภาพได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง', 'error');
+            } finally {
+                generateTryonBtn.disabled = false;
+            }
+        });
+
+        // =========================================================================
+        // SECTION 3: INTERACTIVE SALES FORECASTING SIMULATOR (CHART.JS)
+        // =========================================================================
+        const tempSlider = document.getElementById('temp-slider');
+        const promoSlider = document.getElementById('promo-slider');
+        const eventSelect = document.getElementById('event-select');
+        const tryonBoostToggle = document.getElementById('tryon-boost-toggle');
+
+        const tempValueEl = document.getElementById('temp-value');
+        const promoValueEl = document.getElementById('promo-value');
+        const totalUnitsEl = document.getElementById('metric-total-units');
+        const safetyStockEl = document.getElementById('metric-safety-stock');
+        const growthPctEl = document.getElementById('metric-growth-pct');
+        const adviceTextEl = document.getElementById('ai-advice-text');
+
+        const daysLabels = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์', 'อาทิตย์'];
+        const baselineDaily = [42, 40, 45, 44, 52, 56, 51]; // 330 units total baseline
+
+        const ctx = document.getElementById('forecastChart').getContext('2d');
+        const forecastChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: daysLabels,
+                datasets: [
+                    {
+                        label: 'ยอดขายพยากรณ์ (AI Forecast)',
+                        data: [],
+                        borderColor: '#C86D51',
+                        backgroundColor: 'rgba(200, 109, 81, 0.14)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#C86D51',
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.35
+                    },
+                    {
+                        label: 'ยอดขายฐานปกติ (Baseline)',
+                        data: baselineDaily,
+                        borderColor: '#8C827A',
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.35
+                    },
+                    {
+                        label: 'ระดับสต็อกแนะนำ (Recommended Stock)',
+                        data: [],
+                        borderColor: '#6B8E78',
+                        backgroundColor: 'rgba(107, 142, 120, 0.08)',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        fill: false,
+                        tension: 0.35
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: {
+                            font: { family: 'Prompt', size: 12 },
+                            color: '#2C2825',
+                            usePointStyle: true,
+                            boxWidth: 8
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#2C2825',
+                        titleFont: { family: 'Prompt', size: 13 },
+                        bodyFont: { family: 'Prompt', size: 12 },
+                        padding: 12,
+                        cornerRadius: 12,
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label}: ${context.parsed.y} ตัว`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Prompt', size: 12 }, color: '#5C554F' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#EDE7DF' },
+                        ticks: {
+                            font: { family: 'Prompt', size: 11 },
+                            color: '#5C554F',
+                            callback: (val) => val + ' ตัว'
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateForecastSimulation() {
+            const temp = parseInt(tempSlider.value, 10);
+            const promo = parseInt(promoSlider.value, 10);
+            const eventMultiplier = parseFloat(eventSelect.value);
+            const hasTryonBoost = tryonBoostToggle.checked;
+
+            tempValueEl.textContent = `${temp}°C`;
+            promoValueEl.textContent = `${promo}%`;
+
+            // Temperature elasticity: cooler than 26°C drives long-sleeve demand sharply
+            let tempFactor = 1.0;
+            if (temp < 26) {
+                tempFactor = 1 + ((26 - temp) * 0.055); // +5.5% per degree below 26C
+            } else {
+                tempFactor = Math.max(0.65, 1 - ((temp - 26) * 0.035));
+            }
+
+            const promoFactor = 1 + (promo * 0.011); // +1.1% per 1% discount
+            const tryonFactor = hasTryonBoost ? 1.18 : 1.0;
+
+            const predictedDaily = baselineDaily.map((base, idx) => {
+                // Weekend surge slightly higher
+                const weekendWeight = (idx >= 4) ? 1.06 : 1.0;
+                return Math.round(base * tempFactor * promoFactor * eventMultiplier * tryonFactor * weekendWeight);
+            });
+
+            const recommendedDaily = predictedDaily.map(val => Math.ceil(val * 1.15)); // +15% safety buffer
+
+            const totalBaseline = baselineDaily.reduce((a, b) => a + b, 0);
+            const totalPredicted = predictedDaily.reduce((a, b) => a + b, 0);
+            const totalStock = recommendedDaily.reduce((a, b) => a + b, 0);
+            const growthPct = (((totalPredicted - totalBaseline) / totalBaseline) * 100).toFixed(1);
+
+            totalUnitsEl.textContent = `${totalPredicted.toLocaleString()} ตัว`;
+            safetyStockEl.textContent = `${totalStock.toLocaleString()} ตัว`;
+            growthPctEl.textContent = `${growthPct >= 0 ? '+' : ''}${growthPct}%`;
+            growthPctEl.className = `text-xl sm:text-2xl font-bold mt-0.5 block ${growthPct >= 0 ? 'text-sage' : 'text-terracotta'}`;
+
+            // Update AI Actionable Advice
+            if (temp <= 20) {
+                adviceTextEl.textContent = `อากาศหนาวเย็น (${temp}°C) ความต้องการเสื้อกันหนาวพุ่งสูง! แนะนำเพิ่มสต็อกเสื้อฮู้ดผ้าฟลีซและแจ็คเก็ตกันลม +${Math.max(20, Math.round(growthPct))}% พร้อมยิงแอดเจาะกลุ่มนิสิต มมส.`;
+            } else if (temp >= 30) {
+                adviceTextEl.textContent = `อุณหภูมิค่อนข้างสูง (${temp}°C) แนะนำลดการสั่งผลิตเสื้อหนา เปลี่ยนไปโปรโมตเสื้อเชิ้ตลินินแขนยาวกันแดด และใช้ส่วนลด ${promo}% กระตุ้นยอดขาย`;
+            } else {
+                adviceTextEl.textContent = `อุณหภูมิ ${temp}°C เย็นสบายกำลังดี แนะนำเน้นคอลเลกชันสเวตเตอร์ไหมพรมและเสื้อคลุมมินิมอล พร้อมเปิดฟีเจอร์ AI Virtual Try-On บนหน้าเพจร้าน`;
+            }
+
+            forecastChart.data.datasets[0].data = predictedDaily;
+            forecastChart.data.datasets[2].data = recommendedDaily;
+            forecastChart.update();
+        }
+
+        tempSlider.addEventListener('input', updateForecastSimulation);
+        promoSlider.addEventListener('input', updateForecastSimulation);
+        eventSelect.addEventListener('change', updateForecastSimulation);
+        tryonBoostToggle.addEventListener('change', updateForecastSimulation);
+
+        // Initial Chart Render
+        updateForecastSimulation();
+
+        // =========================================================================
+        // SECTION 6: CONTACT FORM HANDLER
+        // =========================================================================
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('ส่งข้อมูลเรียบร้อยแล้ว! ทีมงานนิสิต IT/Digital Business มมส. จะติดต่อกลับโดยเร็วที่สุด', 'success');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
