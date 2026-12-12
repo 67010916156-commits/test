@@ -290,13 +290,20 @@
           </p>
         </div>
         <div class="text-xs text-espresso-700 bg-sand-100 border border-sand-200 px-4 py-2.5 rounded-2xl">
-          โหมด: <strong id="aiModeBadge" class="text-espresso-900">Gemini Image AI + Smart Canvas Fallback</strong>
+          โหมด: <strong id="aiModeBadge" class="text-espresso-900">Gemini Image AI (Real AI Try-On)</strong>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left Column: Input Controls & Garment Selection -->
         <div class="lg:col-span-5 rounded-3xl bg-sand-100 border border-sand-200 p-6 space-y-6">
+          <!-- Gemini API Key Input for External / Vercel Hosting -->
+          <div>
+            <label for="geminiApiKeyInput" class="block text-sm font-semibold text-espresso-900 mb-1.5">0. Gemini API Key (สำหรับใช้งานจริงบน Vercel / เว็บภายนอก)</label>
+            <input id="geminiApiKeyInput" type="password" placeholder="วาง Gemini API Key ที่นี่ (หรือเว้นว่างหากรันในระบบที่มี Key อยู่แล้ว)" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-300 text-xs text-espresso-900 focus:outline-none focus:border-terracotta-600" />
+            <p class="text-[11px] text-espresso-700 mt-1">ระบบจะเรียกใช้โมเดล AI สร้างภาพสวมใส่เสื้อจริงโดยคงหน้า ท่าทาง และฉากหลังเดิม</p>
+          </div>
+
           <!-- Step 1: Upload Photo -->
           <div>
             <label class="block text-sm font-semibold text-espresso-900 mb-2">1. รูปภาพต้นฉบับของลูกค้า</label>
@@ -337,9 +344,14 @@
           <!-- Strict Preservation Note -->
           <div class="rounded-2xl bg-sand-50 border border-sand-200 p-3.5 text-xs text-espresso-700 space-y-1">
             <p class="font-semibold text-espresso-900">กฎการเจนภาพ (Strict Element Preservation):</p>
-            <p>• เปลี่ยนเฉพาะเสื้อผ้าบนร่างกายผู้สวมใส่ให้เป็นเสื้อกันหนาว/แขนยาวที่เลือก</p>
+            <p>• เปลี่ยนเฉพาะเสื้อผ้าบนร่างกายผู้สวมใส่ให้เป็นเสื้อกันหนาว/แขนยาวที่เลือก หรือตามรูปเสื้อที่แนบ</p>
             <p>• ห้ามเปลี่ยนใบหน้า ทรงผม ท่าทาง มือ เครื่องประดับ ฉากหลัง และแสงโดยรวมของภาพเดิม</p>
           </div>
+
+          <label class="flex items-center gap-2 text-xs text-espresso-700 cursor-pointer select-none">
+            <input id="allowFallbackCheckbox" type="checkbox" class="rounded border-sand-300 text-terracotta-600 focus:ring-terracotta-500" />
+            <span>อนุญาตให้สร้างภาพจำลองสำรอง (Canvas) เฉพาะกรณีที่ยังไม่ได้ใส่ API Key หรือเชื่อมต่อ AI ไม่สำเร็จ</span>
+          </label>
 
           <!-- Generate CTA Button -->
           <button id="generateTryOnBtn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-terracotta-600 text-white font-semibold text-sm sm:text-base hover:bg-terracotta-500 shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50">
@@ -1024,17 +1036,22 @@
      * while strictly preserving all other elements of the original photo.
      */
     async function generateWithGeminiImage(srcDataUrl, garment, refGarmentDataUrl) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${apiKey}`;
+      const userApiKey = document.getElementById('geminiApiKeyInput')?.value?.trim() || "";
+      const apiKey = userApiKey;
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
 
       const [metaPart, base64Data] = srcDataUrl.split(',');
       const mimeMatch = metaPart.match(/data:(.*?);base64/);
       const mimeType = mimeMatch ? mimeMatch[1] : 'image/png';
 
+      const garmentInstruction = refGarmentDataUrl
+        ? `Put the exact winter jacket / hoodie / long-sleeve garment shown in the garment reference image onto the person's body.`
+        : `Put "${garment.name}" (${garment.englishName}) onto the person's body.`;
+
       const promptText = [
-        `Edit this photo so the person is wearing "${garment.name}" (${garment.englishName}).`,
-        `Replace ONLY the clothing worn on the person's body with this long-sleeve / winter garment.`,
-        `STRICT CONSTRAINT: Do NOT change any other elements in the image whatsoever—keep the exact same face, facial expression, hair, pose, hands, accessories, lighting, and background from the original photo.`
+        `${garmentInstruction}`,
+        `Replace ONLY the clothing worn on the person's upper body with realistic fabric folds, natural lighting, and proper fit.`,
+        `STRICT CONSTRAINT: Do NOT draw a flat cutout or sticker. Do NOT change the person's face, facial expression, hair, pose, hands, accessories, room/background, or lighting from the original photo.`
       ].join(' ');
 
       const parts = [
@@ -1082,6 +1099,7 @@
     const resultStatusText = document.getElementById('resultStatusText');
     const downloadResultBtn = document.getElementById('downloadResultBtn');
     const addToCartSimBtn = document.getElementById('addToCartSimBtn');
+    const allowFallbackCheckbox = document.getElementById('allowFallbackCheckbox');
 
     generateTryOnBtn.addEventListener('click', async () => {
       if (!sourceImageDataUrl) {
@@ -1090,7 +1108,7 @@
       }
 
       generateTryOnBtn.disabled = true;
-      generateBtnLabel.textContent = 'กำลังประมวลผลภาพ...';
+      generateBtnLabel.textContent = 'กำลังเจนภาพด้วย AI...';
       loadingOverlay.classList.remove('hidden');
       resultStatusText.textContent = `กำลังเจนเสื้อ "${selectedGarment.name}" โดยคงองค์ประกอบเดิม...`;
 
@@ -1100,11 +1118,14 @@
           finalImageUrl = await generateWithGeminiImage(sourceImageDataUrl, selectedGarment, garmentRefDataUrl);
           resultStatusText.textContent = `เจนสำเร็จด้วย AI • คงองค์ประกอบเดิมและสวม "${selectedGarment.name}"`;
           showToast('เจนภาพสวมใส่เสื้อกันหนาวสำเร็จแล้ว');
-        } catch (_apiErr) {
-          // Seamless local fallback when runtime API key / network is unavailable
-          finalImageUrl = await renderFallbackGarmentTransfer(sourceImageDataUrl, selectedGarment);
-          resultStatusText.textContent = `แสดงผลจำลองเสื้อ "${selectedGarment.name}" (คงองค์ประกอบฉากหลังและตัวตนเดิม)`;
-          showToast('สร้างภาพจำลองการสวมใส่เสื้อเรียบร้อยแล้ว');
+        } catch (apiErr) {
+          if (allowFallbackCheckbox?.checked) {
+            finalImageUrl = await renderFallbackGarmentTransfer(sourceImageDataUrl, selectedGarment);
+            resultStatusText.textContent = `แสดงผลโหมดสำรอง (Canvas) • กรุณาใส่ Gemini API Key เพื่อเจนภาพ AI จริง`;
+            showToast('ใช้งานโหมดสำรองชั่วคราว (ใส่ API Key เพื่อเจนภาพ AI จริง)', false);
+          } else {
+            throw apiErr;
+          }
         }
 
         lastGeneratedDataUrl = finalImageUrl;
@@ -1113,8 +1134,8 @@
         resultEmptyState.classList.add('hidden');
         downloadResultBtn.disabled = false;
       } catch (err) {
-        showToast('เกิดข้อผิดพลาดในการสร้างภาพ กรุณาลองใหม่อีกครั้ง', false);
-        resultStatusText.textContent = 'ไม่สามารถสร้างภาพได้ในขณะนี้';
+        showToast('ยังไม่ได้ใส่ Gemini API Key หรือเชื่อมต่อ AI ไม่สำเร็จ กรุณาใส่ API Key ในช่องด้านบน', false);
+        resultStatusText.textContent = 'รอ Gemini API Key สำหรับเจนภาพ AI จริง (หรือติ๊กอนุญาตโหมดสำรอง)';
       } finally {
         loadingOverlay.classList.add('hidden');
         generateTryOnBtn.disabled = false;
