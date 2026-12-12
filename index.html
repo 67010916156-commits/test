@@ -253,10 +253,34 @@
 
   <!-- Admin View -->
   <section id="admin-view" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-2xl font-bold">ระบบจัดการหลังบ้าน (Admin)</h2>
-      <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-white border border-[#D8CBB8] text-sm font-medium">← กลับหน้าร้าน</button>
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="px-2.5 py-0.5 rounded-md bg-[#A85A3A] text-white text-xs font-medium">Admin Back-Office</span>
+        <h2 class="text-2xl font-bold mt-1">ระบบจัดการหลังบ้านและรายการคำสั่งซื้อ</h2>
+      </div>
+      <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-white border border-[#D8CBB8] hover:bg-[#EFE8DD] text-sm font-medium">← กลับหน้าร้าน</button>
     </div>
+
+    <!-- Admin Summary Stats -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="glass-card p-4 rounded-2xl">
+        <p class="text-xs text-[#7A6B5D]">สินค้าทั้งหมด</p>
+        <p id="stat-total-products" class="text-2xl font-bold mt-1">0 รุ่น</p>
+      </div>
+      <div class="glass-card p-4 rounded-2xl">
+        <p class="text-xs text-[#7A6B5D]">สต็อกคงเหลือ</p>
+        <p id="stat-total-stock" class="text-2xl font-bold mt-1">0 ตัว</p>
+      </div>
+      <div class="glass-card p-4 rounded-2xl">
+        <p class="text-xs text-[#7A6B5D]">คำสั่งซื้อทั้งหมด</p>
+        <p id="stat-total-orders" class="text-2xl font-bold mt-1">0 รายการ</p>
+      </div>
+      <div class="glass-card p-4 rounded-2xl">
+        <p class="text-xs text-[#7A6B5D]">ยอดขายรวม</p>
+        <p id="stat-total-revenue" class="text-2xl font-bold text-[#A85A3A] mt-1">฿0</p>
+      </div>
+    </div>
+
     <div class="grid lg:grid-cols-12 gap-6">
       <div class="lg:col-span-4 glass-card p-5 rounded-2xl h-fit">
         <h3 class="font-bold text-base mb-4">➕ เพิ่ม / แก้ไขสินค้า</h3>
@@ -282,23 +306,45 @@
           <button type="submit" class="w-full py-2.5 rounded-xl bg-[#A85A3A] text-white text-sm font-medium">บันทึกสินค้า</button>
         </form>
       </div>
-      <div class="lg:col-span-8 glass-card p-5 rounded-2xl overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead>
-            <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
-              <th class="py-2">รูป</th><th class="py-2">ชื่อรุ่น</th><th class="py-2">ราคา</th><th class="py-2">สต็อก</th><th class="py-2 text-right">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="admin-product-table" class="divide-y divide-[#EFE8DD]"></tbody>
-        </table>
+
+      <div class="lg:col-span-8 space-y-6">
+        <div class="glass-card p-5 rounded-2xl overflow-x-auto">
+          <h3 class="font-bold text-base mb-3">รายการสินค้าและสต็อก</h3>
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
+                <th class="py-2">รูป</th><th class="py-2">ชื่อรุ่น</th><th class="py-2">ราคา</th><th class="py-2">สต็อก</th><th class="py-2 text-right">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-product-table" class="divide-y divide-[#EFE8DD]"></tbody>
+          </table>
+        </div>
+
+        <!-- Customer Orders Table -->
+        <div class="glass-card p-5 rounded-2xl overflow-x-auto">
+          <h3 class="font-bold text-base mb-3">🧾 ประวัติคำสั่งซื้อและการชำระเงินของลูกค้า</h3>
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-[#E5DAC8] text-xs text-[#7A6B5D]">
+                <th class="py-2">รหัสออเดอร์</th>
+                <th class="py-2">ผู้รับ / ที่อยู่</th>
+                <th class="py-2">รายการสินค้า</th>
+                <th class="py-2">ช่องทางชำระเงิน</th>
+                <th class="py-2 text-right">ยอดสุทธิ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-table" class="divide-y divide-[#EFE8DD]"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Modals & Drawers -->
+  <!-- Admin Login Modal -->
   <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6">
       <h3 class="font-bold text-lg">เข้าสู่ระบบแอดมิน</h3>
+      <p class="text-xs text-[#7A6B5D] mt-1">รหัสผ่านทดสอบ: <b>admin1234</b></p>
       <input type="password" id="admin-password-input" value="admin1234" class="w-full px-3.5 py-2.5 rounded-xl border border-[#D8CBB8] text-sm mt-4">
       <div class="flex gap-2 mt-4">
         <button onclick="verifyAdminLogin()" class="flex-1 py-2.5 rounded-xl bg-[#2C2520] text-white text-sm font-medium">เข้าสู่ระบบ</button>
@@ -307,18 +353,70 @@
     </div>
   </div>
 
+  <!-- Cart & Payment Drawer -->
   <div id="cart-drawer" class="hidden fixed inset-0 z-50 bg-black/40 flex justify-end">
-    <div class="bg-[#FAF7F2] w-full max-w-md h-full p-6 flex flex-col justify-between">
+    <div class="bg-[#FAF7F2] w-full max-w-md h-full p-5 sm:p-6 flex flex-col justify-between overflow-y-auto custom-scroll">
       <div>
-        <div class="flex items-center justify-between pb-4 border-b border-[#E5DAC8]">
-          <h3 class="font-bold text-lg">🛍️ ตะกร้าสินค้า</h3>
-          <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-[#EFE8DD]">✕</button>
+        <div class="flex items-center justify-between pb-3 border-b border-[#E5DAC8]">
+          <h3 class="font-bold text-lg">🛍️ ตะกร้าสินค้า & ชำระเงิน</h3>
+          <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-[#EFE8DD] hover:bg-[#E2D6C5]">✕</button>
         </div>
-        <div id="cart-items-list" class="py-4 space-y-3 max-h-[60vh] overflow-y-auto"></div>
+        <div id="cart-items-list" class="py-3 space-y-2.5 max-h-44 overflow-y-auto custom-scroll"></div>
       </div>
-      <div class="border-t border-[#E5DAC8] pt-4 space-y-3">
-        <div class="flex justify-between text-sm"><span>ยอดรวม</span><span id="cart-subtotal" class="font-bold">฿0</span></div>
-        <button onclick="submitOrder()" class="w-full py-3 rounded-xl bg-[#A85A3A] text-white font-semibold text-sm">ยืนยันคำสั่งซื้อ</button>
+
+      <!-- Shipping & Payment Section -->
+      <div class="border-t border-[#E5DAC8] pt-3 space-y-3">
+        <div class="flex justify-between items-center text-sm bg-white px-3.5 py-2.5 rounded-xl border border-[#E5DAC8]">
+          <span class="font-medium">ยอดชำระทั้งหมด</span>
+          <span id="cart-subtotal" class="font-bold text-base text-[#A85A3A]">฿0</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-[#2C2520]">📍 ข้อมูลผู้รับสินค้า</p>
+          <input type="text" id="checkout-name" placeholder="ชื่อ-นามสกุล ผู้รับ *" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white">
+          <input type="tel" id="checkout-phone" placeholder="เบอร์โทรศัพท์ติดต่อ *" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white">
+          <input type="text" id="checkout-address" placeholder="ที่อยู่จัดส่ง (เช่น หอพัก มมส. / บ้านเลขที่) *" class="w-full px-3 py-2 rounded-xl border border-[#D8CBB8] text-xs bg-white">
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-[#2C2520]">💳 เลือกช่องทางการชำระเงิน</p>
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button type="button" onclick="selectPaymentMethod('PromptPay QR')" id="pay-btn-qr" class="pay-method-btn py-2 px-1.5 rounded-xl border-2 border-[#A85A3A] bg-[#F5E6DF] text-[#A85A3A] font-semibold">
+              📱 PromptPay
+            </button>
+            <button type="button" onclick="selectPaymentMethod('โอนผ่านธนาคาร')" id="pay-btn-bank" class="pay-method-btn py-2 px-1.5 rounded-xl border border-[#D8CBB8] bg-white text-[#5C4F43] font-medium">
+              🏦 โอนธนาคาร
+            </button>
+            <button type="button" onclick="selectPaymentMethod('เก็บเงินปลายทาง (COD)')" id="pay-btn-cod" class="pay-method-btn py-2 px-1.5 rounded-xl border border-[#D8CBB8] bg-white text-[#5C4F43] font-medium">
+              🚚 ปลายทาง
+            </button>
+          </div>
+
+          <!-- Dynamic Payment Details Box -->
+          <div id="payment-details-box" class="bg-white p-3 rounded-xl border border-[#E5DAC8] text-xs space-y-2">
+            <!-- Filled dynamically by JS -->
+          </div>
+        </div>
+
+        <button onclick="submitOrder()" class="w-full py-3 rounded-xl bg-[#A85A3A] hover:bg-[#8E492D] text-white font-semibold text-sm shadow-md transition">
+          ✅ ยืนยันคำสั่งซื้อและแจ้งชำระเงิน
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Confirmation Receipt Modal -->
+  <div id="order-receipt-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#E5DAC8] space-y-4">
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto mb-2">✓</div>
+        <h3 class="font-bold text-xl text-[#2C2520]">สั่งซื้อสินค้าสำเร็จ!</h3>
+        <p class="text-xs text-[#7A6B5D]">บันทึกคำสั่งซื้อเข้าสู่ระบบร้านค้าเรียบร้อยแล้ว</p>
+      </div>
+      <div id="receipt-details" class="bg-[#FAF7F2] p-4 rounded-2xl border border-[#E5DAC8] text-xs space-y-2 text-[#3D332A]"></div>
+      <div class="flex gap-2">
+        <button onclick="closeReceiptModal()" class="flex-1 py-2.5 rounded-xl bg-[#2C2520] text-white text-xs font-semibold">ตกลง</button>
+        <button onclick="closeReceiptModal(); openAdminModal();" class="px-4 py-2.5 rounded-xl bg-[#EFE8DD] text-[#2C2520] text-xs font-semibold">ดูในหน้าแอดมิน</button>
       </div>
     </div>
   </div>
@@ -392,12 +490,31 @@
     ];
 
     let products = JSON.parse(localStorage.getItem('knitsense_vton_products')) || defaultProducts;
-    let cart = [];
+    let orders = JSON.parse(localStorage.getItem('knitsense_vton_orders')) || [
+      {
+        id: 'ORD-1001',
+        customer: 'น.ส.กัญญารัตน์ (089-xxx-xxxx)',
+        address: 'หอพักใน มมส. (ขามเรียง)',
+        items: 'Cream Varsity Hoodie (x1)',
+        payment: 'PromptPay QR (ชำระแล้ว)',
+        total: 890,
+        date: '12/12/2026'
+      }
+    ];
+    let cart = JSON.parse(localStorage.getItem('knitsense_vton_cart')) || [];
     let currentCategory = 'ทั้งหมด';
+    let selectedPayment = 'PromptPay QR';
+    let uploadedSlipName = '';
     let selectedPersonBlob = null;
     let selectedPersonPreviewUrl = null;
     let selectedGarmentId = products[0]?.id || 'p1';
     let forecastChartInstance = null;
+
+    function persistData() {
+      localStorage.setItem('knitsense_vton_products', JSON.stringify(products));
+      localStorage.setItem('knitsense_vton_orders', JSON.stringify(orders));
+      localStorage.setItem('knitsense_vton_cart', JSON.stringify(cart));
+    }
 
     window.showToast = (msg) => {
       const t = document.getElementById('toast');
@@ -522,7 +639,6 @@
         const garmentRes = await fetch(garment.image);
         const garmentBlob = await garmentRes.blob();
 
-        // CASE 1: Gemini API Key (AIza...) -> Exact Image Editing
         if (token.startsWith('AIza')) {
           document.getElementById('loading-subtext').textContent = 'กำลังเรียกใช้ Gemini Dual-Image Editing...';
           const personB64 = await blobToBase64(selectedPersonBlob);
@@ -553,7 +669,6 @@
           return;
         }
 
-        // CASE 2: Hugging Face Free Token (hf_...) or Free Public Queue -> IDM-VTON Real Try-On
         document.getElementById('loading-subtext').textContent = 'กำลังเชื่อมต่อโมเดล IDM-VTON (ล็อกใบหน้า & ฉากหลังเดิม)...';
         const clientOptions = token.startsWith('hf_') ? { hf_token: token } : {};
         const client = await Client.connect("yisol/IDM-VTON", clientOptions);
@@ -595,32 +710,191 @@
       showToast('สวมเสื้อจริงสำเร็จ! ใบหน้าและฉากหลังเดิมคงอยู่ 100%');
     }
 
-    // ==================== CART, ADMIN & CHART ====================
+    // ==================== CART, PAYMENT & ORDERS ====================
     window.addToCart = (id) => {
       const prod = products.find(p => p.id === id);
       if (!prod) return;
+      if (prod.stock <= 0) return showToast('ขออภัย สินค้ารุ่นนี้หมดชั่วคราว');
       const ex = cart.find(c => c.id === id);
-      if (ex) ex.qty++; else cart.push({ ...prod, qty: 1 });
-      document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      if (ex) {
+        if (ex.qty >= prod.stock) return showToast('จำนวนสินค้าในตะกร้าครบตามสต็อกที่มีแล้ว');
+        ex.qty++;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, image: prod.image, qty: 1 });
+      }
+      persistData();
       renderCart();
       showToast(`เพิ่ม ${prod.name} ลงตะกร้าแล้ว`);
     };
-    window.addSelectedTryOnToCart = () => { addToCart(selectedGarmentId); toggleCart(); };
-    window.toggleCart = () => document.getElementById('cart-drawer').classList.toggle('hidden');
+
+    window.addSelectedTryOnToCart = () => {
+      addToCart(selectedGarmentId);
+      toggleCart();
+    };
+
+    window.toggleCart = () => {
+      const drawer = document.getElementById('cart-drawer');
+      drawer.classList.toggle('hidden');
+      if (!drawer.classList.contains('hidden')) {
+        renderCart();
+        renderPaymentBox();
+      }
+    };
+
+    window.selectPaymentMethod = (method) => {
+      selectedPayment = method;
+      const map = {
+        'PromptPay QR': 'pay-btn-qr',
+        'โอนผ่านธนาคาร': 'pay-btn-bank',
+        'เก็บเงินปลายทาง (COD)': 'pay-btn-cod'
+      };
+      document.querySelectorAll('.pay-method-btn').forEach(b => {
+        b.className = 'pay-method-btn py-2 px-1.5 rounded-xl border border-[#D8CBB8] bg-white text-[#5C4F43] font-medium';
+      });
+      const activeBtn = document.getElementById(map[method]);
+      if (activeBtn) {
+        activeBtn.className = 'pay-method-btn py-2 px-1.5 rounded-xl border-2 border-[#A85A3A] bg-[#F5E6DF] text-[#A85A3A] font-semibold';
+      }
+      renderPaymentBox();
+    };
+
+    window.handleSlipUpload = (e) => {
+      const f = e.target.files[0];
+      uploadedSlipName = f ? f.name : '';
+    };
+
+    function renderPaymentBox() {
+      const box = document.getElementById('payment-details-box');
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      if (selectedPayment === 'PromptPay QR') {
+        const qrUrl = `https://promptpay.io/0891234567/${total || 0}.png`;
+        box.innerHTML = `
+          <div class="flex items-center gap-3">
+            <img src="${qrUrl}" alt="PromptPay QR" class="w-20 h-20 rounded-lg border border-[#E5DAC8] bg-white p-1 shrink-0">
+            <div class="space-y-1">
+              <p class="font-bold text-[#2C2520]">สแกนจ่าย PromptPay (KnitSense Store)</p>
+              <p class="text-[#7A6B5D]">ยอดโอน: <b class="text-[#A85A3A]">฿${total.toLocaleString()}</b></p>
+              <label class="inline-block mt-1 px-2.5 py-1 rounded-lg bg-[#EFE8DD] hover:bg-[#E4D9C8] cursor-pointer text-[11px] font-medium">
+                📎 แนบสลิปโอนเงิน
+                <input type="file" accept="image/*" class="hidden" onchange="handleSlipUpload(event)">
+              </label>
+            </div>
+          </div>
+        `;
+      } else if (selectedPayment === 'โอนผ่านธนาคาร') {
+        box.innerHTML = `
+          <div class="space-y-1">
+            <p class="font-bold text-[#2C2520]">ธนาคารกสิกรไทย (KBank)</p>
+            <p class="text-[#5C4F43]">เลขบัญชี: <b>123-4-56789-0</b> • ชื่อบัญชี: <b>บจก. นิตเซนส์ สโตร์</b></p>
+            <label class="inline-block mt-1 px-2.5 py-1 rounded-lg bg-[#EFE8DD] hover:bg-[#E4D9C8] cursor-pointer text-[11px] font-medium">
+              📎 แนบสลิปโอนเงิน
+              <input type="file" accept="image/*" class="hidden" onchange="handleSlipUpload(event)">
+            </label>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="font-bold text-[#2C2520]">🚚 ชำระเงินปลายทาง (Cash on Delivery)</p>
+          <p class="text-[#7A6B5D]">เตรียมชำระเงินสด <b>฿${total.toLocaleString()}</b> กับพนักงานขนส่งเมื่อได้รับสินค้า</p>
+        `;
+      }
+    }
+
     function renderCart() {
+      document.getElementById('cart-badge').textContent = cart.reduce((s, i) => s + i.qty, 0);
       const list = document.getElementById('cart-items-list');
+      if (cart.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-[#7A6B5D] py-6">ยังไม่มีสินค้าในตะกร้า</p>`;
+        document.getElementById('cart-subtotal').textContent = '฿0';
+        renderPaymentBox();
+        return;
+      }
       let sum = 0;
       list.innerHTML = cart.map((i, idx) => {
         sum += i.price * i.qty;
-        return `<div class="flex justify-between items-center bg-white p-3 rounded-xl border text-xs">
-          <div><b>${i.name}</b><br>฿${i.price.toLocaleString()} x ${i.qty}</div>
-          <button onclick="cart.splice(${idx},1); renderCart();" class="text-red-500">ลบ</button>
+        return `<div class="flex justify-between items-center bg-white p-2.5 rounded-xl border border-[#E5DAC8] text-xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${i.image}" class="w-10 h-10 rounded-lg object-cover shrink-0">
+            <div class="truncate">
+              <b class="block truncate">${i.name}</b>
+              <span class="text-[#A85A3A]">฿${i.price.toLocaleString()} x ${i.qty}</span>
+            </div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-red-500 hover:underline px-2 shrink-0">ลบ</button>
         </div>`;
       }).join('');
       document.getElementById('cart-subtotal').textContent = `฿${sum.toLocaleString()}`;
+      renderPaymentBox();
     }
-    window.submitOrder = () => { cart = []; renderCart(); toggleCart(); showToast('สั่งซื้อเรียบร้อย!'); };
 
+    window.removeFromCart = (idx) => {
+      cart.splice(idx, 1);
+      persistData();
+      renderCart();
+    };
+
+    window.submitOrder = () => {
+      if (cart.length === 0) {
+        showToast('กรุณาเลือกสินค้าลงตะกร้าก่อนสั่งซื้อครับ');
+        return;
+      }
+      const name = document.getElementById('checkout-name').value.trim();
+      const phone = document.getElementById('checkout-phone').value.trim();
+      const address = document.getElementById('checkout-address').value.trim();
+
+      if (!name || !address) {
+        showToast('กรุณากรอกชื่อผู้รับและที่อยู่จัดส่งก่อนยืนยันครับ');
+        return;
+      }
+
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const itemsSummary = cart.map(i => `${i.name} (x${i.qty})`).join(', ');
+      const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+      const paymentLabel = uploadedSlipName ? `${selectedPayment} (แนบสลิปแล้ว)` : selectedPayment;
+
+      // Deduct stock
+      cart.forEach(item => {
+        const prod = products.find(p => p.id === item.id);
+        if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+      });
+
+      const newOrder = {
+        id: orderId,
+        customer: phone ? `${name} (${phone})` : name,
+        address: address,
+        items: itemsSummary,
+        payment: paymentLabel,
+        total: total,
+        date: new Date().toLocaleDateString('th-TH')
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      uploadedSlipName = '';
+      persistData();
+      renderCart();
+      renderCatalog();
+      renderAdminTable();
+      toggleCart();
+
+      // Show Receipt Modal
+      document.getElementById('receipt-details').innerHTML = `
+        <div class="flex justify-between"><span>รหัสคำสั่งซื้อ:</span><b class="text-[#A85A3A]">${newOrder.id}</b></div>
+        <div class="flex justify-between"><span>ผู้รับสินค้า:</span><b>${newOrder.customer}</b></div>
+        <div><span>ที่อยู่จัดส่ง:</span> <b>${newOrder.address}</b></div>
+        <div><span>รายการสินค้า:</span> <b>${newOrder.items}</b></div>
+        <div class="flex justify-between"><span>ช่องทางชำระเงิน:</span><b>${newOrder.payment}</b></div>
+        <div class="flex justify-between pt-2 border-t border-[#E5DAC8] text-sm"><span>ยอดชำระสุทธิ:</span><b class="text-[#A85A3A]">฿${newOrder.total.toLocaleString()}</b></div>
+      `;
+      document.getElementById('order-receipt-modal').classList.remove('hidden');
+    };
+
+    window.closeReceiptModal = () => {
+      document.getElementById('order-receipt-modal').classList.add('hidden');
+    };
+
+    // ==================== ADMIN BACK-OFFICE ====================
     window.openAdminModal = () => document.getElementById('admin-modal').classList.remove('hidden');
     window.closeAdminModal = () => document.getElementById('admin-modal').classList.add('hidden');
     window.verifyAdminLogin = () => {
@@ -650,19 +924,39 @@
       const image = document.getElementById('prod-image-url').value || defaultProducts[0].image;
       const description = document.getElementById('prod-desc').value || name;
       products.unshift({ id: 'p-' + Date.now(), name, category, price, stock, image, description });
-      localStorage.setItem('knitsense_vton_products', JSON.stringify(products));
+      persistData();
       e.target.reset();
       renderAdminTable();
       showToast('เพิ่มสินค้าแล้ว');
     };
+    window.deleteAdminProduct = (idx) => {
+      products.splice(idx, 1);
+      persistData();
+      renderAdminTable();
+    };
     function renderAdminTable() {
+      document.getElementById('stat-total-products').textContent = `${products.length} รุ่น`;
+      document.getElementById('stat-total-stock').textContent = `${products.reduce((s, p) => s + p.stock, 0)} ตัว`;
+      document.getElementById('stat-total-orders').textContent = `${orders.length} รายการ`;
+      document.getElementById('stat-total-revenue').textContent = `฿${orders.reduce((s, o) => s + o.total, 0).toLocaleString()}`;
+
       document.getElementById('admin-product-table').innerHTML = products.map((p, idx) => `
         <tr>
           <td class="py-2"><img src="${p.image}" class="w-10 h-10 rounded object-cover"></td>
           <td class="py-2 font-medium">${p.name}</td>
-          <td class="py-2">฿${p.price}</td>
+          <td class="py-2">฿${p.price.toLocaleString()}</td>
           <td class="py-2">${p.stock}</td>
-          <td class="py-2 text-right"><button onclick="products.splice(${idx},1); renderAdminTable();" class="text-red-600 text-xs">ลบ</button></td>
+          <td class="py-2 text-right"><button onclick="deleteAdminProduct(${idx})" class="text-red-600 text-xs">ลบ</button></td>
+        </tr>
+      `).join('');
+
+      document.getElementById('admin-orders-table').innerHTML = orders.map(o => `
+        <tr>
+          <td class="py-2.5 font-bold text-xs text-[#A85A3A]">${o.id}<br><span class="text-[10px] text-[#7A6B5D] font-normal">${o.date || ''}</span></td>
+          <td class="py-2.5 text-xs"><b>${o.customer}</b><br><span class="text-[#7A6B5D]">${o.address || '-'}</span></td>
+          <td class="py-2.5 text-xs">${o.items}</td>
+          <td class="py-2.5 text-xs"><span class="px-2 py-0.5 rounded-full bg-[#EFE8DD] text-[#4A3F35]">${o.payment || 'โอนชำระ'}</span></td>
+          <td class="py-2.5 text-right font-bold text-[#2C2520]">฿${o.total.toLocaleString()}</td>
         </tr>
       `).join('');
     }
@@ -688,6 +982,7 @@
       document.getElementById('ai-token-input').value = savedToken;
       renderCatalog();
       renderTryOnGarments();
+      renderCart();
       updateForecastChart();
     });
   </script>
