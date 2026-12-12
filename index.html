@@ -44,6 +44,13 @@
         .ai-laser-line {
             animation: scanLaser 3.2s ease-in-out infinite;
         }
+        @keyframes pulseBorder {
+            0%, 100% { border-color: rgba(200, 109, 81, 0.4); }
+            50% { border-color: rgba(200, 109, 81, 1); }
+        }
+        .ai-pulse-box {
+            animation: pulseBorder 2s infinite;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-terracotta-500 selection:text-white">
@@ -59,7 +66,7 @@
 
             <div class="hidden md:flex items-center space-x-6 text-sm font-medium text-sand-800 whitespace-nowrap">
                 <a href="#overview" class="hover:text-terracotta-500 transition">ภาพรวม</a>
-                <a href="#body-scan" class="hover:text-terracotta-500 transition">สแกนหุ่น & เลือกไซส์</a>
+                <a href="#body-scan" class="hover:text-terracotta-500 transition">สแกนหุ่น & AI เจนรูปเสื้อ</a>
                 <a href="#inventory" class="hover:text-terracotta-500 transition">คลังสินค้า (10 รุ่น)</a>
                 <a href="#canvas" class="hover:text-terracotta-500 transition">ML Canvas</a>
             </div>
@@ -89,14 +96,14 @@
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-sand-900 leading-tight">
                     Smart Long-Sleeve Retail <br>
-                    <span class="text-terracotta-500">& AI Body-Fit Intelligence</span>
+                    <span class="text-terracotta-500">& AI Image Generator Studio</span>
                 </h1>
                 <p class="text-base text-sand-800/80 leading-relaxed font-light">
-                    แพลตฟอร์มค้าปลีกเสื้อแขนยาวอัจฉริยะที่ช่วยถ่ายภาพวิเคราะห์โครงสร้างรูปร่างและคำนวณไซส์เสื้อที่พอดีตัว (<code class="bg-sand-200 px-1.5 py-0.5 rounded text-xs font-semibold">S / M / L / XL</code>) พร้อมคลังเสื้อแขนยาว 10 รุ่นและระบบหลังบ้านสำหรับผู้ดูแลร้าน
+                    แพลตฟอร์มค้าปลีกเสื้อแขนยาวอัจฉริยะที่ผสาน <strong>AI Image Generator</strong> ให้ลูกค้าออกแบบ-เจนภาพเสื้อตามใจชอบ ควบคู่กับระบบวิเคราะห์สัดส่วนร่างกาย คำนวณไซส์ และคลังสินค้า 10 รุ่นครบวงจร
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <a href="#body-scan" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-medium px-6 py-3 rounded-xl shadow-md transition">
-                        ถ่ายรูปสแกนหุ่น & เลือกไซส์
+                        สแกนหุ่น & เจนเสื้อ AI
                     </a>
                     <a href="#inventory" class="bg-white hover:bg-sand-100 text-sand-900 border border-sand-200 font-medium px-6 py-3 rounded-xl transition">
                         ดูคลังสินค้า (10 รุ่น)
@@ -107,32 +114,32 @@
             <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sand-200 shadow-lg space-y-3 text-xs">
                 <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-2.5">ความสามารถหลักของระบบ</h3>
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">1. ถ่ายภาพสแกนรูปร่าง & คำนวณไซส์</strong>
-                    <span class="text-sand-800/75">เปิดกล้องถ่ายภาพหรืออัปโหลดรูป เพื่อวิเคราะห์สัดส่วนร่างกายและแนะนำทรงเสื้อที่เหมาะสม</span>
+                    <strong class="text-sand-900 text-sm block">1. AI Long-Sleeve Image Generator ✨</strong>
+                    <span class="text-sand-800/75">ให้ AI ออกแบบและเจนภาพเสื้อแขนยาวตามสไตล์ลูกค้า พร้อมสั่งผลิตพิเศษได้ทันที</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">2. คลังเสื้อแขนยาว 10 รุ่น & สั่งซื้อออนไลน์</strong>
-                    <span class="text-sand-800/75">คัดกรองเสื้อตามรูปร่างและสภาพอากาศ พร้อมระบบชำระเงิน QR Code และเลขบัญชี</span>
+                    <strong class="text-sand-900 text-sm block">2. ถ่ายภาพสแกนรูปร่าง & คำนวณไซส์</strong>
+                    <span class="text-sand-800/75">เปิดกล้องหรืออัปโหลดรูป เพื่อวิเคราะห์สัดส่วนร่างกายและแนะนำไซส์ที่พอดีที่สุด</span>
                 </div>
                 <div class="p-3.5 rounded-2xl bg-sand-50 border border-sand-100">
-                    <strong class="text-sand-900 text-sm block">3. ระบบจัดการหลังบ้าน (Admin Dashboard)</strong>
-                    <span class="text-sand-800/75">ดูยอดขาย พฤติกรรมลูกค้า ปรับสต็อก เปิด-ปิดสินค้า และตั้งค่าบัญชีรับเงิน</span>
+                    <strong class="text-sand-900 text-sm block">3. คลังสินค้า & ระบบหลังบ้าน (Admin)</strong>
+                    <span class="text-sand-800/75">คลังสินค้า 10 รุ่น ตะกร้าสินค้า QR Code และระบบจัดการสต็อกเปิด-ปิดขายสินค้า</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- 3. AI Body Scan & Smart Size Section -->
+    <!-- 3. AI Body Scan & AI Image Generator Studio -->
     <section id="body-scan" class="py-16 bg-sand-100/80 border-y border-sand-200 px-4 sm:px-6 lg:px-8">
         <div class="max-w-6xl mx-auto">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">AI Vision & Smart Sizing</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">ถ่ายภาพวิเคราะห์รูปร่าง & คำนวณไซส์เสื้อ</h2>
-                <p class="text-sm text-sand-800/80 mt-2">ถ่ายรูปหรืออัปโหลดภาพร่างกายเพื่อวิเคราะห์ทรงเสื้อแขนยาวที่เหมาะกับคุณ พร้อมคำนวณไซส์ที่พอดีที่สุด</p>
+                <span class="text-xs font-bold tracking-wider uppercase text-terracotta-500">AI Vision & Image Generator Studio</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sand-900 mt-1">ห้องสแกนรูปร่าง & ออกแบบเสื้อผ้าด้วย AI</h2>
+                <p class="text-sm text-sand-800/80 mt-2">วิเคราะห์รูปร่าง คำนวณไซส์เสื้อ หรือใช้ AI เจนรูปภาพเสื้อแขนยาวในฝันของคุณเพื่อสั่งผลิตพิเศษ</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <!-- Left: Camera & Rich AI Body Scan Viewport -->
+                <!-- Left: AI Camera & Body Scan Viewport -->
                 <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sand-100 pb-3">
                         <h3 class="font-bold text-base text-sand-900">1. ถ่ายภาพ / อัปโหลดรูปวิเคราะห์หุ่น</h3>
@@ -147,7 +154,7 @@
                         </div>
                     </div>
 
-                    <!-- Live Camera Box (Hidden when off) -->
+                    <!-- Live Camera Box -->
                     <div id="liveCameraContainer" class="hidden relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] shadow-inner">
                         <video id="bodyVideoStream" autoplay playsinline class="w-full h-full object-cover"></video>
                         <div class="absolute inset-0 border-2 border-dashed border-white/60 m-6 rounded-2xl pointer-events-none flex items-end justify-center pb-2">
@@ -163,23 +170,20 @@
                         </div>
                     </div>
 
-                    <!-- Rich AI Visual Scanner Viewport (แสดงพรีวิวขนาดใหญ่เต็มกรอบตั้งแต่ต้น และอัปเดตรูปที่ถ่าย/อัปโหลดลงตรงนี้) -->
+                    <!-- AI Visual Scanner Viewport -->
                     <div id="scannerViewportBox" class="relative rounded-2xl overflow-hidden bg-sand-900 aspect-[4/3] border border-sand-200 shadow-inner group">
                         <img id="scannedBodyImg" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=85" alt="AI Body Scan Preview" class="w-full h-full object-cover object-top transition duration-500">
-                        
-                        <!-- Dark Gradient Vignette for Readability -->
                         <div class="absolute inset-0 bg-gradient-to-t from-sand-900/90 via-sand-900/20 to-sand-900/35 pointer-events-none"></div>
 
-                        <!-- AI Corner Reticles -->
+                        <!-- Reticles -->
                         <div class="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-terracotta-500 rounded-tl-md pointer-events-none"></div>
                         <div class="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-terracotta-500 rounded-tr-md pointer-events-none"></div>
                         <div class="absolute bottom-20 left-4 w-6 h-6 border-b-2 border-l-2 border-terracotta-500 rounded-bl-md pointer-events-none"></div>
                         <div class="absolute bottom-20 right-4 w-6 h-6 border-b-2 border-r-2 border-terracotta-500 rounded-br-md pointer-events-none"></div>
 
-                        <!-- Animated AI Laser Line -->
                         <div class="ai-laser-line absolute inset-x-6 h-0.5 bg-gradient-to-r from-transparent via-terracotta-500 to-transparent shadow-[0_0_12px_#C86D51] pointer-events-none"></div>
 
-                        <!-- AI Body Proportion Keypoints Overlay -->
+                        <!-- Keypoints -->
                         <div class="absolute inset-x-12 top-[30%] flex justify-between items-center pointer-events-none opacity-85">
                             <span class="w-2.5 h-2.5 rounded-full bg-terracotta-500 ring-4 ring-terracotta-500/30"></span>
                             <div class="flex-1 border-t border-dashed border-white/60 mx-1.5 text-center">
@@ -195,7 +199,6 @@
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 ring-4 ring-emerald-400/30"></span>
                         </div>
 
-                        <!-- Top Status Badge -->
                         <div class="absolute top-3.5 inset-x-4 flex justify-between items-center pointer-events-none">
                             <span id="scanStatusBadge" class="bg-black/65 backdrop-blur-md text-white text-[11px] font-medium px-3 py-1 rounded-full flex items-center gap-1.5 border border-white/15">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -206,7 +209,6 @@
                             </span>
                         </div>
 
-                        <!-- Bottom Detection Info Bar -->
                         <div class="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 border border-sand-200 shadow-lg flex items-center justify-between gap-3">
                             <div>
                                 <p class="text-[11px] font-bold text-terracotta-600 uppercase tracking-wider" id="scanSubLabel">ภาพตัวอย่างต้นแบบ • พร้อมวิเคราะห์สัดส่วน</p>
@@ -248,50 +250,118 @@
                     </div>
                 </div>
 
-                <!-- Right: Smart Size Calculator -->
-                <div class="lg:col-span-6 bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
-                    <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-3">2. คำนวณไซส์เสื้ออัตโนมัติ (Smart Size)</h3>
-                    <div class="grid grid-cols-2 gap-3 text-xs">
-                        <div>
-                            <label class="block font-semibold text-sand-800 mb-1">เพศ (Gender)</label>
-                            <select id="sizeGender" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
-                                <option value="female">ผู้หญิง (Female)</option>
-                                <option value="male">ผู้ชาย (Male)</option>
-                            </select>
+                <!-- Right: AI Image Generator & Smart Size Calculator -->
+                <div class="lg:col-span-6 space-y-6">
+                    <!-- Feature: AI Long-Sleeve Image Generator (สร้างรูปภาพเสื้อ AI) -->
+                    <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4 ai-pulse-box border-2">
+                        <div class="flex items-center justify-between border-b border-sand-100 pb-3">
+                            <div>
+                                <span class="px-2 py-0.5 bg-terracotta-500/10 text-terracotta-600 text-[10px] font-bold rounded-md uppercase tracking-wider">AI Feature</span>
+                                <h3 class="font-bold text-base text-sand-900 mt-0.5">✨ AI Long-Sleeve Image Generator</h3>
+                            </div>
+                            <span class="text-xs text-sand-800/60">ออกแบบเสื้อเองด้วย AI</span>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-sand-800 mb-1">สไตล์การสวมใส่ (Fit)</label>
-                            <select id="sizeFitPref" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
-                                <option value="regular" selected>ใส่สบายมาตรฐาน (Regular)</option>
-                                <option value="slim">เข้ารูปพอดีตัว (Slim Fit)</option>
-                                <option value="oversized">ทรงหลวมโอเวอร์ไซส์ (Oversized)</option>
-                            </select>
+
+                        <!-- Generation Controls -->
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">ประเภทเสื้อแขนยาว</label>
+                                <select id="genStyle" class="w-full border border-sand-200 rounded-xl px-3 py-2 bg-sand-50">
+                                    <option value="knit">ไหมพรมถัก (Knitted Sweater)</option>
+                                    <option value="fleece">สเวตเตอร์บุนุ่ม (Fleece Crewneck)</option>
+                                    <option value="hoodie">ฮู้ดดี้สตรีท (Street Hoodie)</option>
+                                    <option value="linen">เชิ้ตลินินสบายๆ (Linen Shirt)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">โทนสีหลัก</label>
+                                <select id="genColor" class="w-full border border-sand-200 rounded-xl px-3 py-2 bg-sand-50">
+                                    <option value="terracotta">ส้มอิฐอบอุ่น (Terracotta)</option>
+                                    <option value="sage">เขียวเซจมินิมอล (Forest Sage)</option>
+                                    <option value="indigo">กรมท่าสุขุม (Deep Indigo)</option>
+                                    <option value="sand">ครีมทรายธรรมชาติ (Warm Sand)</option>
+                                    <option value="black">ดำชาร์โคลเท่ๆ (Charcoal Black)</option>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block font-semibold text-sand-800 mb-1">ลวดลาย / รายละเอียดพิเศษ</label>
+                                <input type="text" id="genPrompt" value="ลายแมวกวักนำโชคสไตล์มินิมอล มีโลโก้ MSU เล็กๆ ที่อกซ้าย" placeholder="เช่น ลายปักดอกไม้, ลายทางมินิมอล, ข้อความปักมินิมอล" class="w-full border border-sand-200 rounded-xl px-3 py-2">
+                            </div>
                         </div>
-                        <div>
-                            <label class="block font-semibold text-sand-800 mb-1">ส่วนสูง (ซม.)</label>
-                            <input type="number" id="sizeHeight" value="165" min="130" max="210" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-sand-800 mb-1">น้ำหนัก (กก.)</label>
-                            <input type="number" id="sizeWeight" value="55" min="30" max="160" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
-                        </div>
-                        <div class="col-span-2">
-                            <label class="block font-semibold text-sand-800 mb-1">รอบอกจริง (นิ้ว) — <span class="font-normal text-sand-800/60">เว้นว่างได้ ระบบจะประเมินให้อัตโนมัติ</span></label>
-                            <input type="number" id="sizeChest" placeholder="เช่น 34, 36, 40" min="26" max="60" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
+
+                        <button type="button" onclick="generateAIShirt()" id="btnGenAI" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold py-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-2 text-sm shadow-md">
+                            <span>✨</span> เจนภาพเสื้อแขนยาวด้วย AI (Generate Shirt)
+                        </button>
+
+                        <!-- Generated Result Box -->
+                        <div id="aiGeneratedResultBox" class="hidden border border-sand-200 rounded-2xl p-3 bg-sand-50 space-y-3">
+                            <div class="relative aspect-[3/4] bg-sand-900 rounded-xl overflow-hidden shadow-inner flex items-center justify-center">
+                                <!-- Mock generated image -->
+                                <img id="aiGenImg" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80" alt="AI Generated Shirt" class="w-full h-full object-cover">
+                                <div id="aiGenLoader" class="absolute inset-0 bg-sand-900/90 flex flex-col items-center justify-center text-white hidden">
+                                    <span class="w-10 h-10 border-4 border-terracotta-500 border-t-transparent rounded-full animate-spin"></span>
+                                    <span class="text-xs font-semibold mt-3 animate-pulse">Diffusion Model Generating...</span>
+                                    <span class="text-[10px] text-sand-300/80 mt-1">กำลังประมวลผลลวดลายและเนื้อผ้า</span>
+                                </div>
+                                <span class="absolute top-2.5 left-2.5 bg-terracotta-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">AI GENERATED</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="font-bold text-xs text-sand-900" id="aiGenTitle">เสื้อแขนยาว AI Custom Design</p>
+                                    <p class="text-[11px] text-terracotta-500 font-bold">฿890 <span class="text-[10px] text-sand-800/60 font-normal">(สั่งผลิตพิเศษ Custom Order)</span></p>
+                                </div>
+                                <button type="button" onclick="addCustomGenToCart()" class="bg-sand-900 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
+                                    + สั่งซื้อเสื้อตัวนี้
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="p-5 rounded-2xl bg-sand-900 text-white flex flex-wrap items-center justify-between gap-4">
-                        <div>
-                            <span class="text-[11px] uppercase tracking-wider text-terracotta-500 font-semibold">ไซส์เสื้อที่ AI แนะนำสำหรับคุณ</span>
-                            <div class="flex items-baseline gap-3 mt-1">
-                                <span id="recSizeBadge" class="text-4xl font-bold text-white">M</span>
-                                <span id="recSizeSpecs" class="text-xs text-sand-300">รอบอกเสื้อ 40" • ยาว 25.5" • BMI 20.2</span>
+                    <!-- Smart Size Calculator -->
+                    <div class="bg-white p-6 rounded-3xl border border-sand-200 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-sand-900 border-b border-sand-100 pb-3">2. คำนวณไซส์เสื้ออัตโนมัติ (Smart Size)</h3>
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">เพศ (Gender)</label>
+                                <select id="sizeGender" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
+                                    <option value="female">ผู้หญิง (Female)</option>
+                                    <option value="male">ผู้ชาย (Male)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">สไตล์การสวมใส่ (Fit)</label>
+                                <select id="sizeFitPref" onchange="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5 bg-sand-50">
+                                    <option value="regular" selected>ใส่สบายมาตรฐาน (Regular)</option>
+                                    <option value="slim">เข้ารูปพอดีตัว (Slim Fit)</option>
+                                    <option value="oversized">ทรงหลวมโอเวอร์ไซส์ (Oversized)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">ส่วนสูง (ซม.)</label>
+                                <input type="number" id="sizeHeight" value="165" min="130" max="210" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
+                            </div>
+                            <div>
+                                <label class="block font-semibold text-sand-800 mb-1">น้ำหนัก (กก.)</label>
+                                <input type="number" id="sizeWeight" value="55" min="30" max="160" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
+                            </div>
+                            <div class="col-span-2">
+                                <label class="block font-semibold text-sand-800 mb-1">รอบอกจริง (นิ้ว) — <span class="font-normal text-sand-800/60">เว้นว่างได้ ระบบจะประเมินให้อัตโนมัติ</span></label>
+                                <input type="number" id="sizeChest" placeholder="เช่น 34, 36, 40" min="26" max="60" oninput="calculateSmartSize()" class="w-full border border-sand-200 rounded-xl px-3 py-2.5">
                             </div>
                         </div>
-                        <button type="button" onclick="applyRecommendedSizeToAll()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-3 rounded-xl transition shrink-0 cursor-pointer">
-                            ใช้ไซส์นี้กับสินค้าทั้งร้าน
-                        </button>
+
+                        <div class="p-5 rounded-2xl bg-sand-900 text-white flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-wider text-terracotta-500 font-semibold">ไซส์เสื้อที่ AI แนะนำสำหรับคุณ</span>
+                                <div class="flex items-baseline gap-3 mt-1">
+                                    <span id="recSizeBadge" class="text-4xl font-bold text-white">M</span>
+                                    <span id="recSizeSpecs" class="text-xs text-sand-300">รอบอกเสื้อ 40" • ยาว 25.5" • BMI 20.2</span>
+                                </div>
+                            </div>
+                            <button type="button" onclick="applyRecommendedSizeToAll()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold px-4 py-3 rounded-xl transition shrink-0 cursor-pointer">
+                                ใช้ไซส์นี้กับสินค้าทั้งร้าน
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -333,15 +403,15 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-sand-800">
                 <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
                     <h3 class="font-bold text-sm text-terracotta-500">1. Value & Prediction</h3>
-                    <p class="leading-relaxed">วิเคราะห์ภาพถ่ายสัดส่วนร่างกายและคำนวณไซส์เสื้อแขนยาวที่พอดีตัว (S–XL) ลดปัญหาการสั่งซื้อผิดไซส์</p>
+                    <p class="leading-relaxed">วิเคราะห์ภาพถ่ายสัดส่วนร่างกาย คำนวณไซส์เสื้อ (S–XL) และประมวลผลสร้างภาพเสื้อแขนยาว AI Custom Design ตามต้องการ</p>
                 </div>
                 <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
                     <h3 class="font-bold text-sm text-sage-600">2. Data & Learning</h3>
-                    <p class="leading-relaxed">ใช้ข้อมูลสัดส่วนลูกค้า (ส่วนสูง น้ำหนัก รอบอก) ตารางขนาดเสื้อแต่ละรุ่น และประวัติคำสั่งซื้อมาปรับปรุงโมเดล</p>
+                    <p class="leading-relaxed">ใช้ข้อมูลสัดส่วนลูกค้า ตารางขนาดเสื้อ และ Diffusion Models / Text-to-Image เพื่อสร้างภาพเสื้อผ้าแฟชั่นเสมือนจริง</p>
                 </div>
                 <div class="bg-white p-6 rounded-3xl border border-sand-200 space-y-2">
                     <h3 class="font-bold text-sm text-sand-900">3. Business & Evaluation</h3>
-                    <p class="leading-relaxed">วัดผลจากความแม่นยำในการแนะนำไซส์ (F1-Score &gt; 85%) และระบบจัดการสต็อกแบบเรียลไทม์สำหรับร้านค้า</p>
+                    <p class="leading-relaxed">วัดผลจากอัตราการสั่งซื้อเสื้อ Custom AI (เพิ่มยอดขาย 25%+) ความแม่นยำของไซส์ และความพึงพอใจของลูกค้า</p>
                 </div>
             </div>
         </div>
@@ -649,6 +719,88 @@
         let isAdminLoggedIn = false;
         let bodyStream = null;
 
+        // AI Image Generation System
+        const aiMockShirts = {
+            knit: {
+                terracotta: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80',
+                sage: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80',
+                indigo: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80',
+                sand: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=80',
+                black: 'https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80'
+            },
+            fleece: {
+                terracotta: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80',
+                sage: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
+                indigo: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+                sand: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+                black: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'
+            },
+            hoodie: {
+                terracotta: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+                sage: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&w=800&q=80',
+                indigo: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80',
+                sand: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80',
+                black: 'https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80'
+            },
+            linen: {
+                terracotta: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
+                sage: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+                indigo: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
+                sand: 'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80',
+                black: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80'
+            }
+        };
+
+        let currentAiGeneratedItem = null;
+
+        function generateAIShirt() {
+            const style = document.getElementById('genStyle').value;
+            const color = document.getElementById('genColor').value;
+            const prompt = document.getElementById('genPrompt').value || 'ลายปักมินิมอล';
+
+            const loader = document.getElementById('aiGenLoader');
+            const resultBox = document.getElementById('aiGeneratedResultBox');
+            const genImg = document.getElementById('aiGenImg');
+            const btn = document.getElementById('btnGenAI');
+
+            loader.classList.remove('hidden');
+            resultBox.classList.remove('hidden');
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const imgUrl = aiMockShirts[style][color] || aiMockShirts.knit.terracotta;
+                genImg.src = imgUrl;
+
+                const styleNames = { knit: 'ไหมพรมถัก', fleece: 'สเวตเตอร์ฟลีซ', hoodie: 'เสื้อฮู้ดดี้', linen: 'เชิ้ตลินิน' };
+                const colorNames = { terracotta: 'ส้มอิฐ', sage: 'เขียวเซจ', indigo: 'สีกรมท่า', sand: 'สีครีมทราย', black: 'สีดำชาร์โคล' };
+
+                document.getElementById('aiGenTitle').innerText = `เสื้อแขนยาว AI Custom: ${styleNames[style]} (${colorNames[color]})`;
+                loader.classList.add('hidden');
+                btn.disabled = false;
+
+                currentAiGeneratedItem = {
+                    id: 'AI-CUSTOM',
+                    name: `เสื้อแขนยาว AI Custom (${styleNames[style]} - ${prompt})`,
+                    price: 890,
+                    size: recommendedSize,
+                    qty: 1
+                };
+            }, 2500);
+        }
+
+        function addCustomGenToCart() {
+            if (!currentAiGeneratedItem) return;
+            const exist = cart.find(c => c.id === currentAiGeneratedItem.id && c.size === currentAiGeneratedItem.size);
+            if (exist) {
+                exist.qty++;
+            } else {
+                cart.push({ ...currentAiGeneratedItem });
+            }
+            updateCartUI();
+            toggleCart(true);
+        }
+
+        // Live Camera & Photo Upload
         async function toggleBodyCamera() {
             const box = document.getElementById('liveCameraContainer');
             const viewBox = document.getElementById('scannerViewportBox');
@@ -690,456 +842,4 @@
         function processScannedImage(dataUrl) {
             document.getElementById('scannedBodyImg').src = dataUrl;
             document.getElementById('scannerViewportBox').classList.remove('hidden');
-            document.getElementById('scanSubLabel').innerText = 'ภาพถ่ายของคุณ • วิเคราะห์สัดส่วนเรียบร้อยแล้ว';
-            const labels = {
-                balanced: 'โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)',
-                rectangle: 'โครงสร้างรูปร่าง: หุ่นทรงตรง (Rectangle)',
-                inverted: 'โครงสร้างรูปร่าง: ช่วงไหล่กว้าง (Inverted)',
-                pear: 'โครงสร้างรูปร่าง: ทรงลูกแพร์ (Pear Shape)'
-            };
-            document.getElementById('scanDetectedLabel').innerText = labels[currentShape];
-            renderCatalog('all');
-        }
-
-        function calculateSmartSize() {
-            const gender = document.getElementById('sizeGender').value;
-            const fit = document.getElementById('sizeFitPref').value;
-            const h = parseFloat(document.getElementById('sizeHeight').value) || 165;
-            const w = parseFloat(document.getElementById('sizeWeight').value) || 55;
-            const chestInput = parseFloat(document.getElementById('sizeChest').value);
-
-            const bmi = (w / ((h / 100) ** 2)).toFixed(1);
-            let estChest = chestInput || (gender === 'male' ? 34 + (w - 50) * 0.25 : 32 + (w - 45) * 0.25);
-
-            let size = 'M';
-            if (estChest < 35) size = 'S';
-            else if (estChest < 38.5) size = 'M';
-            else if (estChest < 42) size = 'L';
-            else size = 'XL';
-
-            const orderArr = ['S', 'M', 'L', 'XL'];
-            let idx = orderArr.indexOf(size);
-            if (fit === 'slim' && idx > 0) idx--;
-            if (fit === 'oversized' && idx < 3) idx++;
-            recommendedSize = orderArr[idx];
-
-            const chestSpecs = { S: '38"', M: '40"', L: '43"', XL: '46"' };
-            const lenSpecs = { S: '24.5"', M: '25.5"', L: '27"', XL: '28"' };
-
-            document.getElementById('recSizeBadge').innerText = recommendedSize;
-            document.getElementById('recSizeSpecs').innerText = `รอบอกเสื้อ ${chestSpecs[recommendedSize]} • ยาว ${lenSpecs[recommendedSize]} • BMI ${bmi}`;
-        }
-
-        function applyRecommendedSizeToAll() {
-            products.forEach(p => selectedSizes[p.id] = recommendedSize);
-            renderCatalog('all');
-            document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        const shapeAdvices = {
-            balanced: 'เหมาะกับเสื้อคอเต่าผ้าร่องเข้ารูป คาร์ดิแกนติดกระดุม หรือเสื้อเชิ้ตลินินที่ช่วยเน้นสัดส่วนช่วงเอวให้ดูชัดเจนและสมส่วน',
-            rectangle: 'เหมาะกับเสื้อไหมพรมถักมีเท็กซ์เจอร์ สเวตเตอร์ผ้าฟลีซ หรือแจ็คเก็ตผ้าลูกฟูก เพื่อเพิ่มมิติให้ช่วงลำตัวดูสมส่วน',
-            inverted: 'เหมาะกับเสื้อคอวี (V-Neck) หรือเชิ้ตลินินเนื้อนุ่มทิ้งตัว เพื่อลดความกว้างช่วงบ่าและดึงสายตาลงมาช่วงลำตัว',
-            pear: 'เหมาะกับเสื้อฮู้ดดี้ทรงโอเวอร์ไซส์ หรือคาร์ดิแกนสีสว่าง เพื่อสร้างสมดุลระหว่างช่วงไหล่และสะโพก'
-        };
-
-        const shapeLabelsMap = {
-            balanced: 'โครงสร้างรูปร่าง: หุ่นสมส่วน (Hourglass)',
-            rectangle: 'โครงสร้างรูปร่าง: หุ่นทรงตรง (Rectangle)',
-            inverted: 'โครงสร้างรูปร่าง: ช่วงไหล่กว้าง (Inverted)',
-            pear: 'โครงสร้างรูปร่าง: ทรงลูกแพร์ (Pear Shape)'
-        };
-
-        function selectBodyShape(shape, btn) {
-            currentShape = shape;
-            document.querySelectorAll('.shape-btn').forEach(b => {
-                b.className = 'shape-btn text-left p-3 rounded-2xl border border-sand-200 hover:bg-sand-50 text-xs cursor-pointer';
-            });
-            btn.className = 'shape-btn text-left p-3 rounded-2xl border-2 border-terracotta-500 bg-terracotta-500/5 text-xs cursor-pointer';
-            document.getElementById('shapeAdviceText').innerText = shapeAdvices[shape];
-            document.getElementById('scanDetectedLabel').innerText = shapeLabelsMap[shape];
-            renderCatalog('all');
-        }
-
-        function renderCatalog(filter = 'all') {
-            const grid = document.getElementById('catalogGrid');
-            let list = products.filter(p => p.active);
-            if (filter === 'winter' || filter === 'uv' || filter === 'shirt') {
-                list = list.filter(p => p.category === filter);
-            } else if (filter === 'recommended') {
-                list = list.filter(p => p.shapes.includes(currentShape));
-            }
-
-            grid.innerHTML = list.map(p => {
-                const isMatch = p.shapes.includes(currentShape);
-                return `
-                <div class="bg-white rounded-3xl border border-sand-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                    <div>
-                        <div class="relative h-64 bg-sand-100 overflow-hidden">
-                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover">
-                            <span class="absolute top-3.5 left-3.5 bg-sand-900/85 text-white text-xs font-semibold px-3 py-1 rounded-full">${p.catLabel}</span>
-                            ${isMatch ? `<span class="absolute top-3.5 right-3.5 bg-terracotta-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-sm">★ เหมาะกับหุ่นคุณ</span>` : ''}
-                        </div>
-                        <div class="p-6 space-y-2.5">
-                            <div class="flex justify-between items-start gap-3">
-                                <div>
-                                    <span class="text-xs font-mono text-sand-800/60">${p.id} • คงเหลือ ${p.stock} ชิ้น</span>
-                                    <h3 class="font-bold text-lg text-sand-900 mt-0.5">${p.name}</h3>
-                                </div>
-                                <span class="font-bold text-xl text-terracotta-500 shrink-0">฿${p.price.toLocaleString()}</span>
-                            </div>
-                            <div class="text-xs text-sand-800/85 space-y-1 pt-1">
-                                <p><strong>ทรงเสื้อ:</strong> ${p.fit}</p>
-                                <p><strong>เนื้อผ้า:</strong> ${p.fabric}</p>
-                                <p><strong>อุณหภูมิแนะนำ:</strong> ${p.temp}</p>
-                                <p><strong>รูปร่างที่เหมาะ:</strong> ${p.shapeLabel}</p>
-                            </div>
-                            <div class="pt-3 flex items-center justify-between border-t border-sand-100">
-                                <div class="flex items-center gap-1.5">
-                                    <span class="text-xs font-medium text-sand-800/75 mr-1">เลือกไซส์:</span>
-                                    ${['S', 'M', 'L', 'XL'].map(sz => `
-                                        <button type="button" onclick="pickProductSize('${p.id}', '${sz}')" class="w-8 h-8 rounded-lg text-xs font-bold border transition cursor-pointer ${selectedSizes[p.id] === sz ? 'bg-sand-900 text-white border-sand-900' : 'bg-sand-50 text-sand-800 border-sand-200 hover:bg-sand-100'}">${sz}</button>
-                                    `).join('')}
-                                </div>
-                                ${selectedSizes[p.id] === recommendedSize ? `<span class="text-xs text-sage-600 font-semibold">✓ ไซส์แนะนำ</span>` : ''}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="px-6 py-4 bg-sand-50 border-t border-sand-100 flex items-center justify-between">
-                        <span class="text-xs text-sage-600 font-semibold">${p.stock > 0 ? '● เข้ากับสัดส่วนของคุณ' : '✕ สินค้าหมด'}</span>
-                        <button type="button" ${p.stock <= 0 ? 'disabled' : ''} onclick="addToCart('${p.id}')" class="bg-terracotta-500 disabled:bg-sand-300 hover:bg-terracotta-600 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition cursor-pointer">
-                            + เพิ่มลงตะกร้า
-                        </button>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function filterCatalog(cat, btn) {
-            document.querySelectorAll('.cat-btn').forEach(b => {
-                b.className = 'cat-btn bg-white border border-sand-200 text-sand-800 hover:bg-sand-100 text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer';
-            });
-            btn.className = 'cat-btn bg-sand-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full transition whitespace-nowrap cursor-pointer';
-            renderCatalog(cat);
-        }
-
-        function pickProductSize(id, sz) {
-            selectedSizes[id] = sz;
-            renderCatalog('all');
-        }
-
-        function addToCart(id) {
-            const p = products.find(x => x.id === id);
-            if (!p || p.stock <= 0) return;
-            const sz = selectedSizes[id] || 'M';
-            const exist = cart.find(c => c.id === id && c.size === sz);
-            if (exist) {
-                if (exist.qty < p.stock) exist.qty++;
-            } else {
-                cart.push({ id: p.id, name: p.name, price: p.price, size: sz, qty: 1 });
-            }
-            updateCartUI();
-            toggleCart(true);
-        }
-
-        function updateCartUI() {
-            const qty = cart.reduce((s, i) => s + i.qty, 0);
-            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            document.getElementById('cartBadge').innerText = qty;
-            document.getElementById('cartTotalText').innerText = '฿' + total.toLocaleString();
-            document.getElementById('modalTotalText').innerText = '฿' + total.toLocaleString();
-            document.getElementById('checkoutBtn').disabled = cart.length === 0;
-
-            const list = document.getElementById('cartItemsList');
-            if (cart.length === 0) {
-                list.innerHTML = `<p class="text-center text-xs text-sand-800/60 py-10">ยังไม่มีสินค้าในตะกร้า</p>`;
-                return;
-            }
-            list.innerHTML = cart.map((item, idx) => `
-                <div class="flex justify-between items-center p-3.5 rounded-2xl bg-sand-50 border border-sand-100 text-xs">
-                    <div>
-                        <p class="font-bold text-sand-900">${item.name}</p>
-                        <p class="text-sand-800/70">ไซส์ ${item.size} • ฿${item.price.toLocaleString()}</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 bg-white border border-sand-200 rounded font-bold cursor-pointer">-</button>
-                        <span class="font-bold">${item.qty}</span>
-                        <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 bg-white border border-sand-200 rounded font-bold cursor-pointer">+</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function changeCartQty(idx, d) {
-            cart[idx].qty += d;
-            if (cart[idx].qty <= 0) cart.splice(idx, 1);
-            updateCartUI();
-        }
-
-        function toggleCart(open = null) {
-            const el = document.getElementById('cartDrawer');
-            if (open === true) el.classList.remove('hidden');
-            else el.classList.toggle('hidden');
-        }
-
-        function openCheckout() {
-            toggleCart(false);
-            document.getElementById('chkBankName').innerText = paymentConfig.bank;
-            document.getElementById('chkBankAcc').innerText = paymentConfig.acc;
-            document.getElementById('chkBankOwner').innerText = paymentConfig.owner;
-            drawMockQR('checkoutQrCanvas', paymentConfig.promptpay);
-            document.getElementById('checkoutFormBox').classList.remove('hidden');
-            document.getElementById('checkoutSuccessBox').classList.add('hidden');
-            document.getElementById('checkoutModal').classList.remove('hidden');
-        }
-
-        function closeCheckout() {
-            document.getElementById('checkoutModal').classList.add('hidden');
-        }
-
-        function submitCustomerOrder(e) {
-            e.preventDefault();
-            const custName = document.getElementById('custName').value;
-            const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const itemSummary = cart.map(i => `${i.id} (${i.size}) x${i.qty}`).join(', ');
-
-            cart.forEach(item => {
-                const prod = products.find(p => p.id === item.id);
-                if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
-            });
-
-            orders.unshift({
-                id: '#ORD-' + Math.floor(1025 + Math.random() * 8900),
-                customer: custName,
-                items: itemSummary,
-                total: total,
-                status: 'ชำระเงินแล้ว (QR)'
-            });
-
-            cart = [];
-            updateCartUI();
-            renderCatalog('all');
-            refreshAdminData();
-            document.getElementById('checkoutFormBox').classList.add('hidden');
-            document.getElementById('checkoutSuccessBox').classList.remove('hidden');
-        }
-
-        function openAdminModal() {
-            document.getElementById('adminModal').classList.remove('hidden');
-            if (isAdminLoggedIn) {
-                document.getElementById('adminLoginBox').classList.add('hidden');
-                document.getElementById('adminDashboardBox').classList.remove('hidden');
-                refreshAdminData();
-            } else {
-                document.getElementById('adminLoginBox').classList.remove('hidden');
-                document.getElementById('adminDashboardBox').classList.add('hidden');
-            }
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const u = document.getElementById('adminUserInput').value.trim();
-            const p = document.getElementById('adminPassInput').value.trim();
-            if (u === 'admin888' && p === '8888') {
-                isAdminLoggedIn = true;
-                document.getElementById('adminLoginError').classList.add('hidden');
-                document.getElementById('adminLoginBox').classList.add('hidden');
-                document.getElementById('adminDashboardBox').classList.remove('hidden');
-                document.getElementById('adminNavText').innerText = 'Admin Dashboard';
-                refreshAdminData();
-                initAdminCharts();
-            } else {
-                document.getElementById('adminLoginError').classList.remove('hidden');
-            }
-        }
-
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            document.getElementById('adminNavText').innerText = 'Admin Login';
-            document.getElementById('adminUserInput').value = '';
-            document.getElementById('adminPassInput').value = '';
-            closeAdminModal();
-        }
-
-        function switchAdminTab(tabName, btn) {
-            document.querySelectorAll('.adm-tab').forEach(b => {
-                b.className = 'adm-tab bg-sand-100 text-sand-800 px-4 py-2 rounded-xl cursor-pointer';
-            });
-            btn.className = 'adm-tab bg-terracotta-500 text-white px-4 py-2 rounded-xl cursor-pointer';
-            document.querySelectorAll('.adm-panel').forEach(p => p.classList.add('hidden'));
-            document.getElementById('tab-' + tabName).classList.remove('hidden');
-        }
-
-        function refreshAdminData() {
-            const totalSales = orders.reduce((s, o) => s + o.total, 0) + 15140;
-            const activeCount = products.filter(p => p.active).length;
-            const totalStock = products.reduce((s, p) => s + p.stock, 0);
-
-            document.getElementById('admTotalSales').innerText = '฿' + totalSales.toLocaleString();
-            document.getElementById('admOrderCount').innerText = (orders.length + 21) + ' ออเดอร์';
-            document.getElementById('admActiveCount').innerText = activeCount + ' รุ่น';
-            document.getElementById('admTotalStock').innerText = totalStock + ' ชิ้น';
-
-            document.getElementById('admOrderTableBody').innerHTML = orders.map(o => `
-                <tr>
-                    <td class="p-2.5 font-mono font-bold text-terracotta-600">${o.id}</td>
-                    <td class="p-2.5 font-medium">${o.customer}</td>
-                    <td class="p-2.5 text-sand-800/80">${o.items}</td>
-                    <td class="p-2.5 font-bold">฿${o.total.toLocaleString()}</td>
-                    <td class="p-2.5"><span class="px-2 py-0.5 bg-sage-600/15 text-sage-600 rounded-full font-semibold">${o.status}</span></td>
-                </tr>
-            `).join('');
-
-            document.getElementById('admStockTableBody').innerHTML = products.map((p, idx) => `
-                <tr>
-                    <td class="p-2.5 font-mono font-bold">${p.id}</td>
-                    <td class="p-2.5 font-medium">${p.name}</td>
-                    <td class="p-2.5">฿${p.price.toLocaleString()}</td>
-                    <td class="p-2.5">
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="adjustStock(${idx}, -1)" class="w-6 h-6 bg-sand-100 rounded font-bold cursor-pointer">-</button>
-                            <span class="w-8 text-center font-bold">${p.stock}</span>
-                            <button type="button" onclick="adjustStock(${idx}, 1)" class="w-6 h-6 bg-sand-100 rounded font-bold cursor-pointer">+</button>
-                        </div>
-                    </td>
-                    <td class="p-2.5">
-                        <button type="button" onclick="toggleProductStatus(${idx})" class="px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${p.active ? 'bg-sage-600 text-white' : 'bg-sand-200 text-sand-800'}">
-                            ${p.active ? '● เปิดขายอยู่' : '○ ปิดการขาย'}
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-
-            drawMockQR('adminQrCanvas', paymentConfig.promptpay);
-        }
-
-        function adjustStock(idx, delta) {
-            products[idx].stock = Math.max(0, products[idx].stock + delta);
-            refreshAdminData();
-            renderCatalog('all');
-        }
-
-        function toggleProductStatus(idx) {
-            products[idx].active = !products[idx].active;
-            refreshAdminData();
-            renderCatalog('all');
-        }
-
-        function adminAddProduct(e) {
-            e.preventDefault();
-            const name = document.getElementById('newProdName').value;
-            const cat = document.getElementById('newProdCat').value;
-            const price = parseInt(document.getElementById('newProdPrice').value);
-            const stock = parseInt(document.getElementById('newProdStock').value);
-            const newId = 'LS-' + String(products.length + 1).padStart(3, '0');
-
-            const catNames = { winter: 'กันหนาว / ไหมพรม', uv: 'กันแดด UV', shirt: 'เชิ้ตทำงาน' };
-            products.unshift({
-                id: newId,
-                name: name,
-                category: cat,
-                catLabel: catNames[cat] || 'เสื้อแขนยาว',
-                price: price,
-                stock: stock,
-                active: true,
-                fit: 'Regular Modern Fit',
-                fabric: 'Premium Cotton Blend',
-                temp: cat === 'winter' ? '16°C - 24°C' : '24°C - 35°C',
-                shapes: ['balanced', 'rectangle', 'inverted', 'pear'],
-                shapeLabel: 'ทุกสัดส่วน',
-                img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80'
-            });
-
-            selectedSizes[newId] = recommendedSize;
-            e.target.reset();
-            refreshAdminData();
-            renderCatalog('all');
-        }
-
-        function savePaymentSettings() {
-            paymentConfig.bank = document.getElementById('admBankName').value;
-            paymentConfig.acc = document.getElementById('admBankAcc').value;
-            paymentConfig.owner = document.getElementById('admBankOwner').value;
-            paymentConfig.promptpay = document.getElementById('admPromptPay').value;
-
-            document.getElementById('previewBankLabel').innerText = `${paymentConfig.bank} • ${paymentConfig.acc}`;
-            document.getElementById('previewPromptPayLabel').innerText = `PromptPay ID: ${paymentConfig.promptpay}`;
-            drawMockQR('adminQrCanvas', paymentConfig.promptpay);
-
-            const msg = document.getElementById('paymentSavedMsg');
-            msg.classList.remove('hidden');
-            setTimeout(() => msg.classList.add('hidden'), 3000);
-        }
-
-        function drawMockQR(canvasId, seedText) {
-            const c = document.getElementById(canvasId);
-            if (!c) return;
-            const ctx = c.getContext('2d');
-            const size = c.width;
-            const cells = 21;
-            const cellSize = size / cells;
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, size, size);
-            ctx.fillStyle = '#2C251F';
-
-            let hash = 0;
-            for (let i = 0; i < seedText.length; i++) hash = (hash * 31 + seedText.charCodeAt(i)) % 100000;
-
-            for (let r = 0; r < cells; r++) {
-                for (let col = 0; col < cells; col++) {
-                    const inTopLeft = r < 7 && col < 7;
-                    const inTopRight = r < 7 && col >= cells - 7;
-                    const inBotLeft = r >= cells - 7 && col < 7;
-
-                    if (inTopLeft || inTopRight || inBotLeft) {
-                        const lr = inBotLeft ? r - (cells - 7) : r;
-                        const lc = inTopRight ? col - (cells - 7) : col;
-                        if (lr === 0 || lr === 6 || lc === 0 || lc === 6 || (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4)) {
-                            ctx.fillRect(col * cellSize, r * cellSize, cellSize, cellSize);
-                        }
-                    } else {
-                        const val = (r * 17 + col * 31 + hash) % 7;
-                        if (val < 3) ctx.fillRect(col * cellSize, r * cellSize, cellSize, cellSize);
-                    }
-                }
-            }
-        }
-
-        let adminChartsInitialized = false;
-        function initAdminCharts() {
-            if (adminChartsInitialized) return;
-            adminChartsInitialized = true;
-
-            new Chart(document.getElementById('admSizeChart'), {
-                type: 'doughnut',
-                data: {
-                    labels: ['ไซส์ S (15%)', 'ไซส์ M (44%)', 'ไซส์ L (31%)', 'ไซส์ XL (10%)'],
-                    datasets: [{ data: [15, 44, 31, 10], backgroundColor: ['#D1C3B2', '#C86D51', '#587265', '#2C251F'] }]
-                },
-                options: { responsive: true, maintainAspectRatio: false }
-            });
-
-            new Chart(document.getElementById('admDriverChart'), {
-                type: 'bar',
-                data: {
-                    labels: ['ใช้ AI คำนวณไซส์', 'ดูอุณหภูมิอากาศ', 'เช็กรูปร่างที่เหมาะ', 'โปรโมชัน'],
-                    datasets: [{ label: 'สัดส่วนลูกค้า (%)', data: [42, 28, 20, 10], backgroundColor: '#C86D51', borderRadius: 8 }]
-                },
-                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-            });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            calculateSmartSize();
-            renderCatalog('all');
-            updateCartUI();
-            drawMockQR('adminQrCanvas', paymentConfig.promptpay);
-        });
-    </script>
-</body>
-</html>
+            document.getElementById('scanSubLabel').innerText = 'ภาพถ่ายของคุณ
